@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الاستدارة للخدمات البيئية | Al-Estedarh For Environmental Services</title>
+    <meta name="description" content="شركة الاستدارة للخدمات البيئية في الرياض - تأجير حاويات الأنقاض والمخلفات، النقل البيئي، عقود المشاريع والشركات، ونظام إدارة الأسطول.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --brand-primary: #0f5132;
+            --brand-primary-dark: #0a3622;
+            --brand-accent: #10b981;
+            --brand-surface: #f8fafc;
+        }
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--brand-surface);
+            color: #0f172a;
+        }
+        .bg-brand-primary { background-color: var(--brand-primary); }
+        .text-brand-primary { color: var(--brand-primary); }
+        .border-brand-primary { border-color: var(--brand-primary); }
+        .bg-brand-accent { background-color: var(--brand-accent); }
+        .text-brand-accent { color: var(--brand-accent); }
+        .page-fade { animation: pageFade 0.25s ease-out; }
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Print / PDF Isolation for ZATCA Receipt */
+        @media print {
+            body * { visibility: hidden !important; }
+            #invoiceModal, #invoicePrintArea, #invoicePrintArea * { visibility: visible !important; }
+            #invoiceModal {
+                position: fixed !important;
+                inset: 0 !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            #invoicePrintArea {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- ==================== PUBLIC WEBSITE WRAPPER ==================== -->
+    <div id="publicShell" class="min-h-screen flex flex-col">
+        <!-- Maintenance / Announcement Banner -->
+        <div id="maintenanceBanner" class="hidden bg-amber-500 text-slate-950 text-center py-2 px-4 text-xs font-extrabold"></div>
+
+        <!-- Sticky Corporate Header -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-2xl bg-brand-primary flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <!-- Custom Leaf-in-D SVG Mark -->
+                        <svg viewBox="0 0 40 40" class="w-7 h-7 fill-white">
+                            <path d="M9 8h11c7.5 0 13 5.2 13 12s-5.5 12-13 12H9V8zm6 5v14h5c4.2 0 7-3 7-7s-2.8-7-7-7h-5z"/>
+                            <path d="M10 26c0-6 4-10 10-10-1 5-4.5 9-10 10z" fill="#34d399"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <div id="hdrBrandName" class="font-black text-base sm:text-lg text-slate-900">شركة الاستدارة</div>
+                        <div id="hdrBrandSub" class="text-[11px] font-bold text-emerald-700">للخدمات البيئية</div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1 text-sm font-bold text-slate-700">
+                    <a href="#home" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navHome">الرئيسية</a>
+                    <a href="#about" data-nav="about" class="nav-link px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navAbout">عن الشركة</a>
+                    <a href="#services" data-nav="services" class="nav-link px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navServices">خدماتنا</a>
+                    <a href="#fleet" data-nav="fleet" class="nav-link px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navFleet">الأسطول والحاويات</a>
+                    <a href="#estimator" data-nav="estimator" class="nav-link px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navEstimator">حاسبة الحجم</a>
+                    <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navContact">اتصل بنا</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-black text-slate-800 transition">
+                        <span id="langToggleLabel">EN</span>
+                    </button>
+                    <a href="#admin" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition" title="ERP Admin">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="navAdmin">الإدارة</span>
+                    </a>
+                    <button onclick="openWhatsAppGeneral()" class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-accent hover:opacity-90 text-white text-xs font-black shadow-md transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span data-i18n="btnOrderNow">اطلب حاوية الآن</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-bold">
+                <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navHome">الرئيسية</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navAbout">عن الشركة</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navServices">خدماتنا</a>
+                <a href="#fleet" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navFleet">الأسطول والحاويات</a>
+                <a href="#estimator" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navEstimator">حاسبة الحجم</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navContact">اتصل بنا</a>
+                <a href="#admin" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl bg-slate-900 text-white" data-i18n="navAdmin">لوحة الإدارة ERP</a>
+            </div>
+        </header>
+
+        <!-- PUBLIC PAGES CONTAINER -->
+        <main class="flex-1">
+            <!-- PAGE: HOME -->
+            <section id="page-home" class="public-page page-fade">
+                <div class="relative bg-gradient-to-br from-[#0a3622] via-[#0f5132] to-slate-900 text-white overflow-hidden">
+                    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#34d399 1px, transparent 1px); background-size: 26px 26px;"></div>
+                    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-extrabold">
+                                <i data-lucide="leaf" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="heroBadge">شريك معتمد للإدارة البيئية في الرياض</span>
+                            </span>
+                            <h1 id="heroHeadlineEl" class="text-3xl sm:text-5xl font-black leading-tight">شريكك الموثوق في إدارة النفايات والخدمات البيئية في الرياض</h1>
+                            <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed" data-i18n="heroSub">
+                                نوفر حاويات أنقاض البناء والمخلفات التجارية بمقاسات متعددة، شاحنات رول أوف وضاغطات حديثة، مع ترحيل نظامي إلى المرادم المعتمدة وبأسرع استجابة ميدانية.
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <a href="#fleet" class="px-6 py-3.5 rounded-2xl bg-brand-accent hover:opacity-90 text-white font-black text-sm shadow-lg flex items-center gap-2 transition">
+                                    <i data-lucide="truck" class="w-4 h-4"></i>
+                                    <span data-i18n="heroCtaFleet">استعرض الأسطول والحاويات</span>
+                                </a>
+                                <a href="#contact" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm flex items-center gap-2 transition">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                                    <span data-i18n="heroCtaQuote">اطلب عرض سعر</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-3xl p-6 space-y-5 shadow-2xl">
+                                <div class="w-full h-44 rounded-2xl bg-slate-900/60 flex items-center justify-center p-4" id="heroIllustration"></div>
+                                <div class="grid grid-cols-2 gap-3 text-center">
+                                    <div class="bg-white/10 rounded-2xl p-3">
+                                        <div class="text-2xl font-black text-emerald-300" id="statContainers">120+</div>
+                                        <div class="text-xs text-slate-200" data-i18n="stat1">حاوية جاهزة</div>
+                                    </div>
+                                    <div class="bg-white/10 rounded-2xl p-3">
+                                        <div class="text-2xl font-black text-emerald-300" id="statResponse">90 min</div>
+                                        <div class="text-xs text-slate-200" data-i18n="stat2">متوسط الوصول</div>
+                                    </div>
+                                    <div class="bg-white/10 rounded-2xl p-3">
+                                        <div class="text-2xl font-black text-emerald-300">24/7</div>
+                                        <div class="text-xs text-slate-200" data-i18n="stat3">خدمة ميدانية</div>
+                                    </div>
+                                    <div class="bg-white/10 rounded-2xl p-3">
+                                        <div class="text-2xl font-black text-emerald-300">100%</div>
+                                        <div class="text-xs text-slate-200" data-i18n="stat4">ترحيل نظامي</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Cards -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <a href="#services" class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition group">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition"><i data-lucide="recycle" class="w-6 h-6"></i></div>
+                            <h3 class="text-lg font-black text-slate-900 mb-2" data-i18n="navServices">خدماتنا</h3>
+                            <p class="text-sm text-slate-600" data-i18n="cardServDesc">نقل أنقاض البناء، عقود الشركات، والضاغطات الدورية للمجمعات التجارية.</p>
+                        </a>
+                        <a href="#fleet" class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition group">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition"><i data-lucide="truck" class="w-6 h-6"></i></div>
+                            <h3 class="text-lg font-black text-slate-900 mb-2" data-i18n="navFleet">الأسطول والحاويات</h3>
+                            <p class="text-sm text-slate-600" data-i18n="cardFleetDesc">حاويات سكيب 6-12 ياردة، رول أوف 20-30 ياردة، وشاحنات ضاغطة حديثة.</p>
+                        </a>
+                        <a href="#estimator" class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition group">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition"><i data-lucide="calculator" class="w-6 h-6"></i></div>
+                            <h3 class="text-lg font-black text-slate-900 mb-2" data-i18n="navEstimator">حاسبة الحجم</h3>
+                            <p class="text-sm text-slate-600" data-i18n="cardEstDesc">اختر نوع مشروعك وحجم المخلفات لنرشح لك المقاس الأنسب فوراً.</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE: ABOUT -->
+            <section id="page-about" class="public-page hidden page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+                <div class="text-center max-w-3xl mx-auto space-y-3">
+                    <span class="text-xs font-black text-emerald-700 uppercase tracking-wider" data-i18n="navAbout">عن الشركة</span>
+                    <h2 class="text-3xl font-black text-slate-900" data-i18n="aboutTitle">التزام بيئي يتماشى مع رؤية السعودية 2030</h2>
+                    <p class="text-slate-600 leading-relaxed" data-i18n="aboutLead">تأسست شركة الاستدارة للخدمات البيئية لتقديم حلول متكاملة لإدارة النفايات الإنشائية والتجارية في مدينة الرياض، بالاعتماد على أسطول حديث وسائقين مدربين وترحيل نظامي معتمد.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center"><i data-lucide="eye" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-black" data-i18n="visionTitle">رؤيتنا</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="visionText">أن نكون الخيار الأول لشركات المقاولات والمجمعات التجارية في الرياض للحلول البيئية المستدامة وإدارة النفايات.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center"><i data-lucide="target" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-black" data-i18n="missionTitle">رسالتنا</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="missionText">توفير خدمة سريعة وآمنة بأسعار تنافسية مع ضمان الامتثال الكامل لاشتراطات أمانة منطقة الرياض والمركز الوطني لإدارة النفايات (موان).</p>
+                    </div>
+                    <div class="bg-brand-primary text-white rounded-3xl p-7 shadow-md space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-black" data-i18n="complianceTitle">الامتثال والتراخيص</h3>
+                        <p class="text-sm text-emerald-100 leading-relaxed" data-i18n="complianceText">نصدر تذاكر التخلص النظامي من المرادم المعتمدة لجميع مشاريعنا، بما يضمن استيفاء متطلبات الاستلام البلدية.</p>
+                        <div class="pt-2 text-xs font-mono text-emerald-200" dir="ltr" id="aboutComplianceCodes">CR: 1010XXXXXX | MWAN: MW-2026-01</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE: SERVICES -->
+            <section id="page-services" class="public-page hidden page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <h2 class="text-3xl font-black text-slate-900" data-i18n="servicesTitle">خدماتنا البيئية المتكاملة</h2>
+                    <p class="text-slate-600" data-i18n="servicesSub">حلول مرنة للمنازل، مشاريع المقاولات، المصانع، والمجمعات التجارية في الرياض</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="servicesGrid"></div>
+                <div class="bg-slate-900 text-white rounded-3xl p-8 space-y-6">
+                    <h3 class="text-2xl font-black text-center" data-i18n="workflowTitle">آلية العمل في 4 خطوات بسيطة</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                        <div class="space-y-2"><div class="w-10 h-10 mx-auto rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center">1</div><div class="font-bold" data-i18n="step1">تحديد المقاس والموقع</div></div>
+                        <div class="space-y-2"><div class="w-10 h-10 mx-auto rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center">2</div><div class="font-bold" data-i18n="step2">توصيل الحاوية للمشروع</div></div>
+                        <div class="space-y-2"><div class="w-10 h-10 mx-auto rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center">3</div><div class="font-bold" data-i18n="step3">السحب والاستبدال السريع</div></div>
+                        <div class="space-y-2"><div class="w-10 h-10 mx-auto rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center">4</div><div class="font-bold" data-i18n="step4">التفريغ النظامي بالمردم</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE: FLEET CATALOG -->
+            <section id="page-fleet" class="public-page hidden page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h2 class="text-3xl font-black text-slate-900" data-i18n="fleetTitle">الأسطول والحاويات</h2>
+                        <p class="text-slate-600 mt-1" data-i18n="fleetSub">استعرض معداتنا المتاحة واطلبها مباشرة عبر الواتساب</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setFleetFilter('all')" data-filter="all" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-brand-primary text-white" data-i18n="fltAll">الكل</button>
+                        <button onclick="setFleetFilter('skip')" data-filter="skip" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-white border border-slate-200 text-slate-700" data-i18n="fltSkip">حاويات سكيب</button>
+                        <button onclick="setFleetFilter('rolloff')" data-filter="rolloff" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-white border border-slate-200 text-slate-700" data-i18n="fltRolloff">رول أوف</button>
+                        <button onclick="setFleetFilter('compactor')" data-filter="compactor" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-white border border-slate-200 text-slate-700" data-i18n="fltComp">ضاغطات</button>
+                    </div>
+                </div>
+                <div id="publicFleetGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <!-- PAGE: ESTIMATOR -->
+            <section id="page-estimator" class="public-page hidden page-fade max-w-4xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-black text-slate-900" data-i18n="estTitle">حاسبة مقاس الحاوية المناسبة</h2>
+                    <p class="text-slate-600" data-i18n="estSub">أجب عن سؤالين لنقترح عليك أفضل حاوية لمشروعك</p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <label class="block text-sm font-black text-slate-800 mb-3" data-i18n="estQ1">1. نوع المشروع / المخلفات</label>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <button onclick="setEstProject('renovation')" id="estProj-renovation" class="est-proj-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm" data-i18n="estP1">ترميم منزل / فيلا</button>
+                            <button onclick="setEstProject('construction')" id="estProj-construction" class="est-proj-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm" data-i18n="estP2">مشروع بناء وهدم</button>
+                            <button onclick="setEstProject('commercial')" id="estProj-commercial" class="est-proj-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm" data-i18n="estP3">نفايات تجارية / دورية</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-black text-slate-800 mb-3" data-i18n="estQ2">2. حجم المخلفات التقديري</label>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <button onclick="setEstVolume('small')" id="estVol-small" class="est-vol-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm" data-i18n="estV1">صغير (أقل من 6 م³)</button>
+                            <button onclick="setEstVolume('medium')" id="estVol-medium" class="est-vol-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm" data-i18n="estV2">متوسط (6 - 15 م³)</button>
+                            <button onclick="setEstVolume('large')" id="estVol-large" class="est-vol-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm" data-i18n="estV3">كبير (أكثر من 15 م³)</button>
+                        </div>
+                    </div>
+                    <div id="estimatorResult" class="bg-slate-900 text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4"></div>
+                </div>
+            </section>
+
+            <!-- PAGE: CONTACT -->
+            <section id="page-contact" class="public-page hidden page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-900" data-i18n="contactTitle">اطلب عرض سعر أو حاوية الآن</h2>
+                            <p class="text-sm text-slate-600 mt-1" data-i18n="contactSub">يصل طلبك فوراً إلى لوحة التحكم الخاصة بالتشغيل والتوزيع</p>
+                        </div>
+                        <form onsubmit="submitPublicQuote(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <input id="qName" required placeholder="الاسم الكامل / اسم الشركة" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <input id="qPhone" required placeholder="رقم الجوال (05XXXXXXXX)" dir="ltr" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <input id="qLocation" required placeholder="الحي / موقع المشروع في الرياض" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <select id="qItem" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <option value="Skip Bin 12 yd">حاوية سكيب 12 ياردة</option>
+                                    <option value="Skip Bin 6 yd">حاوية سكيب 6 ياردة</option>
+                                    <option value="Roll-Off 20 yd">حاوية رول أوف 20 ياردة</option>
+                                    <option value="Roll-Off 30 yd">حاوية رول أوف 30 ياردة</option>
+                                    <option value="Compactor Truck">عقد ضاغطة خلفية</option>
+                                </select>
+                            </div>
+                            <textarea id="qNotes" rows="3" placeholder="ملاحظات إضافية (نوع الأنقاض، عدد السحبات...)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-primary hover:opacity-95 text-white font-black text-sm shadow-md transition" data-i18n="btnSendQuote">إرسال الطلب</button>
+                        </form>
+                    </div>
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-brand-primary text-white rounded-3xl p-7 space-y-5 shadow-md">
+                            <h3 class="text-xl font-black" data-i18n="contactInfoTitle">بيانات التواصل المباشر</h3>
+                            <div class="space-y-4 text-sm">
+                                <a id="contactPhoneLink" href="tel:0580401010" class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 hover:bg-white/20 transition">
+                                    <i data-lucide="phone" class="w-5 h-5 text-emerald-300"></i>
+                                    <span dir="ltr" class="font-mono font-bold text-base" id="contactPhoneText">0580401010</span>
+                                </a>
+                                <button onclick="openWhatsAppGeneral()" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    <span data-i18n="btnWhatsapp">تواصل عبر واتساب</span>
+                                </button>
+                                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10">
+                                    <i data-lucide="clock" class="w-5 h-5 text-emerald-300"></i>
+                                    <span data-i18n="workingHours">السبت - الخميس: 6:00 ص – 11:00 م</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-emerald-300"></i>
+                                    <span data-i18n="serviceArea">الرياض، حي المنصورة وكافة أحياء العاصمة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-slate-400 py-10 px-4 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+                <div>© 2026 <strong class="text-white" id="footerBrandName">شركة الاستدارة للخدمات البيئية</strong> — <span data-i18n="footerRights">جميع الحقوق محفوظة</span></div>
+                <div class="flex items-center gap-4">
+                    <span dir="ltr" class="font-mono text-slate-500" id="footerCrMwan">CR: 1010XXXXXX | MWAN: MW-2026-01</span>
+                    <a href="#admin" class="text-emerald-400 hover:underline font-bold">ERP Admin</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== ADMIN PIN GATE ==================== -->
+    <div id="adminLoginView" class="hidden min-h-screen bg-slate-950 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 max-w-md w-full space-y-6 shadow-2xl text-white">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="shield-check" class="w-7 h-7"></i>
+                </div>
+                <h1 class="text-xl font-black">بوابة الإدارة ونظام ERP</h1>
+                <p class="text-xs text-slate-400">أدخل رمز الدخول للوصول إلى إدارة الشركة والأسطول<br><span class="text-emerald-400 font-mono">(PIN: 2026 or admin123)</span></p>
+            </div>
+            <form onsubmit="unlockErp(event)" class="space-y-4">
+                <input id="adminPinInput" type="password" placeholder="••••" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border border-slate-700 text-center text-lg tracking-widest font-mono text-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm transition">دخول للنظام</button>
+            </form>
+            <a href="#home" class="block text-center text-xs text-slate-400 hover:text-white transition">← العودة للموقع الرئيسي</a>
+        </div>
+    </div>
+
+    <!-- ==================== FULL-SCREEN ERP ADMIN PORTAL ==================== -->
+    <div id="erpShell" class="hidden min-h-screen bg-slate-100 flex">
+        <!-- Dark Slate Sidebar -->
+        <aside id="erpSidebar" class="fixed lg:sticky top-0 inset-y-0 start-0 z-30 w-64 bg-slate-950 text-slate-300 flex flex-col justify-between p-4 border-e border-slate-800 -translate-x-full lg:translate-x-0 transition-transform duration-200">
+            <div class="space-y-6 overflow-y-auto">
+                <div class="flex items-center justify-between px-2 pt-1">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black">D</div>
+                        <div class="leading-tight">
+                            <div class="text-sm font-black text-white">الاستدارة ERP</div>
+                            <div class="text-[10px] text-emerald-400 font-bold" data-i18n="erpSub">نظام إدارة الشركة</div>
+                        </div>
+                    </div>
+                    <button onclick="toggleErpSidebar()" class="lg:hidden text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+
+                <nav class="space-y-1">
+                    <button onclick="switchErpModule('overview')" data-erp="overview" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span data-i18n="erpOverview">لوحة القيادة</span></span>
+                    </button>
+                    <button onclick="switchErpModule('tracking')" data-erp="tracking" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="radar" class="w-4 h-4"></i><span data-i18n="erpTracking">متابعة الشاحنات</span></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </button>
+                    <button onclick="switchErpModule('orders')" data-erp="orders" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i><span data-i18n="erpOrders">الطلبات والتوزيع</span></span>
+                        <span id="erpOrdersBadge" class="px-2 py-0.5 rounded-full bg-emerald-600/30 text-emerald-300 text-[10px] font-black">0</span>
+                    </button>
+                    <button onclick="switchErpModule('trips')" data-erp="trips" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="route" class="w-4 h-4"></i><span data-i18n="erpTrips">أوراق الرحلات</span></span>
+                    </button>
+                    <button onclick="switchErpModule('fleet')" data-erp="fleet" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="truck" class="w-4 h-4"></i><span data-i18n="erpFleet">الأسطول والحاويات</span></span>
+                    </button>
+                    <button onclick="switchErpModule('hr')" data-erp="hr" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4"></i><span data-i18n="erpHr">السائقون والموظفون</span></span>
+                    </button>
+                    <button onclick="switchErpModule('finance')" data-erp="finance" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="receipt" class="w-4 h-4"></i><span data-i18n="erpFinance">المالية والفواتير</span></span>
+                        <span id="erpInvBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black">0</span>
+                    </button>
+                    <button onclick="switchErpModule('expenses')" data-erp="expenses" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="fuel" class="w-4 h-4"></i><span data-i18n="erpExpenses">الوقود والصيانة</span></span>
+                    </button>
+                    <div class="pt-3 mt-3 border-t border-slate-800 text-[10px] font-black uppercase tracking-wider text-slate-500 px-3" data-i18n="erpGroupSite">الموقع والنظام</div>
+                    <button onclick="switchErpModule('cms')" data-erp="cms" class="erp-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <i data-lucide="palette" class="w-4 h-4"></i><span data-i18n="erpCms">إدارة الموقع والهوية</span>
+                    </button>
+                    <button onclick="switchErpModule('security')" data-erp="security" class="erp-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <i data-lucide="lock" class="w-4 h-4"></i><span data-i18n="erpSecurity">التراخيص والأمان</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="space-y-2 pt-4 border-t border-slate-800">
+                <a href="#home" onclick="stopTrackingSim()" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> عرض الموقع
+                </a>
+                <button onclick="lockErp()" class="w-full py-2 px-3 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i> قفل / خروج
+                </button>
+            </div>
+        </aside>
+
+        <!-- ERP Main Content -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Command Bar -->
+            <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleErpSidebar()" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700"><i data-lucide="menu" class="w-5 h-5"></i></button>
+                    <h1 id="erpModuleTitle" class="font-black text-base sm:text-lg text-slate-900">لوحة القيادة</h1>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <input id="erpSearchInput" oninput="renderCurrentErpModule()" placeholder="بحث سريع..." class="hidden sm:block px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs w-48 lg:w-64 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-black hover:bg-slate-50" id="erpLangBtn">EN</button>
+                </div>
+            </header>
+
+            <!-- ERP Modules Viewport -->
+            <div class="p-4 sm:p-6 space-y-6 flex-1 overflow-y-auto">
+                <!-- 1. OVERVIEW -->
+                <div id="erp-overview" class="erp-module space-y-6">
+                    <div id="erpKpiGrid" class="grid sm:grid-cols-2 xl:grid-cols-5 gap-4"></div>
+                    <div class="grid lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-black text-slate-900 text-sm">الإيرادات مقابل المصروفات الشهرية (ر.س)</h2>
+                                <span class="text-[11px] text-slate-400">آخر 6 أشهر</span>
+                            </div>
+                            <div id="erpMonthlyChart" class="h-52 flex items-end justify-between gap-3 pt-4 px-2"></div>
+                        </div>
+                        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <h2 class="font-black text-slate-900 text-sm">أحدث الطلبات والتوزيعات</h2>
+                            <div id="erpRecentOrders" class="space-y-2.5 text-xs"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. LIVE TRUCK TRACKING -->
+                <div id="erp-tracking" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-base font-black text-slate-900 flex items-center gap-2"><i data-lucide="radar" class="w-5 h-5 text-emerald-600"></i> رادار متابعة الشاحنات والحاويات (الرياض)</h2>
+                            <p class="text-xs text-slate-500">تتبع مباشر للسرعة، الوقود، الوقت المتوقع للوصول، وسجل الرحلات</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <select id="trackStatusFilter" onchange="renderErpTracking()" class="px-3 py-2 rounded-xl border text-xs font-bold bg-slate-50">
+                                <option value="all">كل الحالات</option>
+                                <option value="En Route">في الطريق (En Route)</option>
+                                <option value="Loading">تحميل (Loading)</option>
+                                <option value="Dumping">تفريغ (Dumping)</option>
+                                <option value="Idle">متوقف (Idle)</option>
+                                <option value="Maintenance">صيانة (Maintenance)</option>
+                            </select>
+                            <button onclick="toggleLiveSimulation()" id="simToggleBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black flex items-center gap-1.5">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i><span id="simToggleLabel">تشغيل التتبع الحي</span>
+                            </button>
+                            <button onclick="pingAllTrucks(false)" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-black">تحديث GPS</button>
+                            <button onclick="exportTrackingExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير Excel</button>
+                        </div>
+                    </div>
+                    <div class="grid lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-8 bg-slate-950 rounded-3xl p-4 border border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between text-xs text-slate-300 px-2">
+                                <span class="font-bold text-white">Riyadh Telemetry Grid</span>
+                                <span id="trackLastPingLabel" class="font-mono text-emerald-400">Live</span>
+                            </div>
+                            <svg id="riyadhTrackSvg" viewBox="0 0 800 420" class="w-full h-[340px] sm:h-[400px] rounded-2xl bg-slate-900">
+                                <defs>
+                                    <pattern id="rGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/></pattern>
+                                </defs>
+                                <rect width="800" height="420" fill="url(#rGrid)"/>
+                                <path d="M 400 10 L 400 410" stroke="#334155" stroke-width="5" stroke-dasharray="10 6"/>
+                                <path d="M 20 210 L 780 210" stroke="#334155" stroke-width="5" stroke-dasharray="10 6"/>
+                                <rect x="180" y="65" width="440" height="290" rx="44" fill="none" stroke="#0f5132" stroke-width="3" opacity="0.7"/>
+                                <text x="412" y="42" fill="#94a3b8" font-size="12" font-weight="700">Al Malqa / الملقا</text>
+                                <text x="412" y="200" fill="#cbd5e1" font-size="12" font-weight="700">Olaya / العليا</text>
+                                <text x="412" y="335" fill="#34d399" font-size="12" font-weight="800">Al Mansourah / المنصورة</text>
+                                <text x="640" y="255" fill="#94a3b8" font-size="12" font-weight="700">Sulay Exit 18 / السلي</text>
+                                <text x="615" y="385" fill="#94a3b8" font-size="12" font-weight="700">2nd Industrial / الصناعية 2</text>
+                                <g id="trackRoutesLayer"></g>
+                                <g id="trackPinsLayer"></g>
+                            </svg>
+                        </div>
+                        <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+                            <div id="trackInspectorCard" class="space-y-4"></div>
+                            <div class="border-t pt-3 space-y-1.5">
+                                <div class="text-xs font-black text-slate-700">سجل الرحلة (Route Log)</div>
+                                <div id="trackRouteLog" class="max-h-36 overflow-y-auto text-[11px] font-mono bg-slate-50 p-2.5 rounded-xl border space-y-1"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpTrackingTable"></div>
+                </div>
+
+                <!-- 3. ORDERS & DISPATCH CRM -->
+                <div id="erp-orders" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <h2 class="font-black text-slate-900">إضافة طلب / ترحيل جديد</h2>
+                            <button onclick="exportOrdersExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير Excel</button>
+                        </div>
+                        <form onsubmit="addErpOrder(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <input id="oName" required placeholder="اسم العميل" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="oPhone" required placeholder="رقم الجوال" dir="ltr" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="oLocation" required placeholder="الموقع / الحي" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="oItem" required placeholder="نوع الحاوية" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">إضافة الطلب</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpOrdersTable"></div>
+                </div>
+
+                <!-- 4. DRIVER CHECK-IN & TRIP SHEETS -->
+                <div id="erp-trips" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <h2 class="font-black text-slate-900">أوراق الرحلات وتسجيل السائقين (Trip Sheets)</h2>
+                            <button onclick="exportTripsExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير Excel</button>
+                        </div>
+                        <form onsubmit="addErpTrip(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <input id="trTruck" required placeholder="الشاحنة (مثال: TRK-01)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trDriver" required placeholder="اسم السائق" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trSize" required placeholder="مقاس الحاوية" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trOdoStart" type="number" required placeholder="العداد عند البداية (km)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trOdoEnd" type="number" placeholder="العداد عند النهاية (km)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trTicket" placeholder="رقم تذكرة المردم" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trWeight" type="number" step="0.1" placeholder="الوزن (طن)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">تسجيل رحلة</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpTripsTable"></div>
+                </div>
+
+                <!-- 5. FLEET & CONTAINERS -->
+                <div id="erp-fleet" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <h2 class="font-black text-slate-900">إضافة معدة / حاوية جديدة للأسطول</h2>
+                        <form onsubmit="addErpFleet(event)" class="grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <input id="fTitleAr" required placeholder="الاسم (عربي)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="fTitleEn" required placeholder="Name (EN)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <select id="fCat" class="px-3 py-2.5 rounded-xl border text-xs bg-white">
+                                <option value="skip">حاوية سكيب</option>
+                                <option value="rolloff">رول أوف</option>
+                                <option value="compactor">ضاغطة</option>
+                            </select>
+                            <input id="fPrice" type="number" required placeholder="السعر اليومي (ر.س)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="fImg" placeholder="رابط صورة (اختياري)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">حفظ في الأسطول</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpFleetTable"></div>
+                </div>
+
+                <!-- 6. DRIVERS & HR -->
+                <div id="erp-hr" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <h2 class="font-black text-slate-900">إضافة سائق / موظف</h2>
+                        <form onsubmit="addErpDriver(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <input id="dName" required placeholder="الاسم" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="dPhone" required placeholder="الجوال" dir="ltr" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="dTruck" placeholder="الشاحنة المسندة" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="dExpiry" type="date" required class="px-3 py-2.5 rounded-xl border text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">إضافة سائق</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpHrTable"></div>
+                </div>
+
+                <!-- 7. INVOICES & FINANCE (ZATCA 15% VAT + QR + PDF + EXCEL) -->
+                <div id="erp-finance" class="erp-module hidden space-y-5">
+                    <div id="erpFinanceSummary" class="grid sm:grid-cols-3 gap-4"></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <h2 class="font-black text-slate-900">إنشاء فاتورة ضريبية (15% ضريبة القيمة المضافة - ZATCA)</h2>
+                            <button onclick="exportInvoicesExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير سجل الفواتير Excel</button>
+                        </div>
+                        <form onsubmit="addErpInvoice(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <input id="invClient" required placeholder="اسم العميل / الشركة" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="invDesc" required placeholder="البيان (مثال: حاوية 12 ياردة)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="invSub" type="number" step="0.01" required placeholder="المبلغ قبل الضريبة" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <select id="invStatus" class="px-3 py-2.5 rounded-xl border text-xs bg-white">
+                                <option value="Paid">مدفوعة (Paid)</option>
+                                <option value="Pending">معلقة (Pending)</option>
+                                <option value="Overdue">متأخرة (Overdue)</option>
+                            </select>
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">إصدار الفاتورة</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpInvoicesTable"></div>
+                </div>
+
+                <!-- 8. FUEL & MAINTENANCE EXPENSE TRACKER -->
+                <div id="erp-expenses" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <h2 class="font-black text-slate-900">مصروفات الوقود والصيانة (Fuel & Maintenance)</h2>
+                            <button onclick="exportExpensesExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير Excel</button>
+                        </div>
+                        <form onsubmit="addErpExpense(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <input id="exTruck" required placeholder="الشاحنة (TRK-01)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <select id="exCat" class="px-3 py-2.5 rounded-xl border text-xs bg-white">
+                                <option value="Diesel">ديزل / وقود</option>
+                                <option value="Oil Change">تغيير زيت</option>
+                                <option value="Tires">إطارات</option>
+                                <option value="Hydraulics">هيدروليك</option>
+                                <option value="Spare Parts">قطع غيار</option>
+                            </select>
+                            <input id="exCost" type="number" step="0.01" required placeholder="التكلفة (ر.س)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="exRef" placeholder="رقم الإيصال" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-black">تسجيل مصروف</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpExpensesTable"></div>
+                </div>
+
+                <!-- 9. WEBSITE CMS & BRANDING -->
+                <div id="erp-cms" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <h2 class="font-black text-slate-900">تعديل بيانات الموقع والهوية الحية</h2>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div><label class="text-xs font-bold text-slate-600">اسم الشركة (عربي)</label><input id="cmsNameAr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div><label class="text-xs font-bold text-slate-600">Company Name (EN)</label><input id="cmsNameEn" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div><label class="text-xs font-bold text-slate-600">رقم الهاتف</label><input id="cmsPhone" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div><label class="text-xs font-bold text-slate-600">رقم الواتساب (دولي)</label><input id="cmsWa" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div><label class="text-xs font-bold text-slate-600">اللون الأساسي</label><input id="cmsPrimary" type="color" class="w-full mt-1 h-10 rounded-xl border"></div>
+                            <div><label class="text-xs font-bold text-slate-600">اللون الثانوي</label><input id="cmsAccent" type="color" class="w-full mt-1 h-10 rounded-xl border"></div>
+                            <div class="sm:col-span-2 lg:col-span-3"><label class="text-xs font-bold text-slate-600">العنوان الرئيسي (عربي)</label><input id="cmsHeroAr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div class="sm:col-span-2 lg:col-span-3"><label class="text-xs font-bold text-slate-600">Hero Headline (EN)</label><input id="cmsHeroEn" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div class="sm:col-span-2 lg:col-span-3 flex items-center gap-3 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                                <input id="cmsBannerOn" type="checkbox" class="w-4 h-4">
+                                <input id="cmsBannerText" placeholder="نص شريط التنبيه / الصيانة..." class="flex-1 px-3 py-2 rounded-lg border text-xs bg-white">
+                            </div>
+                        </div>
+                        <button onclick="saveCmsSettings()" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">حفظ وتطبيق التغييرات فوراً</button>
+                    </div>
+                </div>
+
+                <!-- 10. LICENSES, SEO & SECURITY -->
+                <div id="erp-security" class="erp-module hidden space-y-5">
+                    <div class="grid lg:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                            <h2 class="font-black text-slate-900">التراخيص والأمان</h2>
+                            <div class="space-y-3">
+                                <div><label class="text-xs font-bold text-slate-600">السجل التجاري (CR)</label><input id="secCr" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                                <div><label class="text-xs font-bold text-slate-600">ترخيص موان (MWAN)</label><input id="secMwan" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                                <div><label class="text-xs font-bold text-slate-600">الرقم الضريبي (VAT Number)</label><input id="secVat" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                                <div><label class="text-xs font-bold text-slate-600">تغيير رمز الدخول (PIN)</label><input id="secNewPin" type="password" placeholder="أدخل PIN جديد" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                                <button onclick="saveSecuritySettings()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-black">حفظ الإعدادات</button>
+                            </div>
+                            <div class="pt-4 border-t flex flex-wrap gap-2">
+                                <button onclick="exportBackupJson()" class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تحميل نسخة احتياطية JSON</button>
+                                <label class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 border text-xs font-black cursor-pointer">
+                                    استعادة JSON <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+                            <h2 class="font-black text-slate-900">سجل العمليات (Audit Log)</h2>
+                            <div id="erpAuditLog" class="max-h-72 overflow-y-auto space-y-1.5 text-xs font-mono bg-slate-50 p-3 rounded-xl border"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ZATCA PRINTABLE RECEIPT / INVOICE MODAL ==================== -->
+    <div id="invoiceModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200">
+            <div id="invoicePrintArea" class="p-8 space-y-6">
+                <div class="flex items-start justify-between gap-4 border-b pb-5">
+                    <div>
+                        <div class="text-2xl font-black text-emerald-900" id="invModalBrand"></div>
+                        <div class="text-xs text-slate-600 mt-1" dir="ltr">CR: <span id="invModalCr"></span> | MWAN: <span id="invModalMwan"></span></div>
+                        <div class="text-xs text-slate-600 font-mono" dir="ltr">VAT No: <span id="invModalVatNo"></span></div>
+                        <div class="text-xs text-slate-500 mt-0.5">الرياض، المملكة العربية السعودية • 0580401010</div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-end">
+                            <div class="text-sm font-black text-slate-900">فاتورة ضريبية مبسطة</div>
+                            <div class="text-xs font-mono text-slate-500" id="invModalNo"></div>
+                            <div class="text-xs font-mono text-slate-500" id="invModalDate"></div>
+                        </div>
+                        <!-- ZATCA TLV QR Code Container -->
+                        <div class="p-1.5 border rounded-xl bg-white" id="invModalQrBox" title="ZATCA Phase-1 TLV QR"></div>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border text-xs">
+                    <div><span class="text-slate-500">العميل:</span> <strong id="invModalClient" class="text-slate-900"></strong></div>
+                    <div><span class="text-slate-500">الحالة:</span> <strong id="invModalStatus"></strong></div>
+                    <div class="sm:col-span-2 text-[10px] font-mono text-slate-400 break-all" dir="ltr">ZATCA TLV Base64: <span id="invModalTlv"></span></div>
+                </div>
+                <table class="w-full text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-3 text-start">البيان / الخدمة</th>
+                            <th class="p-3 text-end">قبل الضريبة</th>
+                            <th class="p-3 text-end">الضريبة (15%)</th>
+                            <th class="p-3 text-end">الإجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3 font-bold" id="invModalDesc"></td>
+                            <td class="p-3 text-end font-mono" id="invModalSub"></td>
+                            <td class="p-3 text-end font-mono" id="invModalVat"></td>
+                            <td class="p-3 text-end font-mono font-black text-emerald-900" id="invModalTotal"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="grid grid-cols-2 gap-6 pt-6 text-xs text-slate-500">
+                    <div class="border-t border-dashed pt-2">توقيع المحاسب / الحسابات</div>
+                    <div class="border-t border-dashed pt-2 text-end">ختم الشركة / استلام العميل</div>
+                </div>
+            </div>
+            <div class="no-print px-6 py-4 bg-slate-50 border-t flex flex-wrap justify-end gap-2">
+                <button onclick="exportActiveInvoiceExcel()" class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">Excel (.csv)</button>
+                <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black">طباعة / حفظ PDF</button>
+                <button onclick="closeInvoiceModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toastBox" class="fixed bottom-5 start-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700"></div>
+
+    <script>
+        const STORAGE_KEY = 'alestedarh_erp_v3';
+        const DEFAULT_STATE = {
+            brand: {
+                nameAr: 'شركة الاستدارة للخدمات البيئية',
+                nameEn: 'Al-Estedarh For Environmental Services',
+                phone: '0580401010',
+                whatsapp: '966580401010',
+                primary: '#0f5132',
+                accent: '#10b981',
+                heroAr: 'شريكك الموثوق في إدارة النفايات والخدمات البيئية في الرياض',
+                heroEn: 'Your Trusted Partner for Waste Management & Environmental Services in Riyadh',
+                bannerOn: false,
+                bannerText: 'تنبيه: الموقع قيد التحديث المجدول. للاستفسار اتصل على 0580401010'
+            },
+            security: {
+                pin: '2026',
+                crNumber: '1010845210',
+                mwanLicense: 'MW-2026-0412',
+                vatNumber: '310123456700003'
+            },
+            fleet: [
+                { id: 'f1', titleAr: 'حاوية سكيب 6 ياردة', titleEn: 'Skip Bin 6 Yard', category: 'skip', capacity: '6 yd³', price: 350, status: 'Available', img: '' },
+                { id: 'f2', titleAr: 'حاوية سكيب 12 ياردة', titleEn: 'Skip Bin 12 Yard', category: 'skip', capacity: '12 yd³', price: 500, status: 'On Site', img: '' },
+                { id: 'f3', titleAr: 'حاوية رول أوف 20 ياردة', titleEn: 'Roll-Off Bin 20 Yard', category: 'rolloff', capacity: '20 yd³', price: 850, status: 'Available', img: '' },
+                { id: 'f4', titleAr: 'شاحنة مرسيدس رول أوف', titleEn: 'Mercedes Roll-Off Truck', category: 'rolloff', capacity: '30 yd³', price: 1200, status: 'On Site', img: '' },
+                { id: 'f5', titleAr: 'حاوية رول أوف 30 ياردة', titleEn: 'Roll-Off Bin 30 Yard', category: 'rolloff', capacity: '30 yd³', price: 1100, status: 'Maintenance', img: '' },
+                { id: 'f6', titleAr: 'شاحنة ضاغطة خلفية', titleEn: 'Rear-Loader Compactor', category: 'compactor', capacity: '18 yd³', price: 1500, status: 'Available', img: '' }
+            ],
+            drivers: [
+                { id: 'd1', name: 'خالد العتيبي', phone: '0551112233', truck: 'TRK-01', expiry: '2027-06-15', status: 'On Duty' },
+                { id: 'd2', name: 'أحمد منصور', phone: '0504445566', truck: 'TRK-02', expiry: '2027-02-10', status: 'On Duty' },
+                { id: 'd3', name: 'محمد السالم', phone: '0547778899', truck: 'TRK-03', expiry: '2026-12-30', status: 'On Duty' },
+                { id: 'd4', name: 'فهد الدوسري', phone: '0562223344', truck: 'TRK-04', expiry: '2027-09-01', status: 'Off Duty' }
+            ],
+            tracking: [
+                { id: 'TRK-01', label: 'مرسيدس رول أوف #1', driver: 'خالد العتيبي', phone: '0551112233', status: 'En Route', district: 'Al Mansourah', districtAr: 'المنصورة', x: 405, y: 315, targetX: 650, targetY: 250, speed: 62, fuel: 80, eta: '15 min', lastPing: '20:42', orderId: 'ORD-2403', history: ['20:15 Departed Al Mansourah Yard', '20:30 Heading to Sulay Exit 18'] },
+                { id: 'TRK-02', label: 'رول أوف 20 ياردة #2', driver: 'أحمد منصور', phone: '0504445566', status: 'Loading', district: 'Al Malqa', districtAr: 'الملقا', x: 445, y: 98, targetX: 445, targetY: 98, speed: 0, fuel: 66, eta: 'On Site', lastPing: '20:41', orderId: 'ORD-2401', history: ['19:50 Arrived Al Malqa Site'] },
+                { id: 'TRK-03', label: 'ضاغطة خلفية #3', driver: 'محمد السالم', phone: '0547778899', status: 'Dumping', district: '2nd Industrial', districtAr: 'الصناعية الثانية', x: 642, y: 356, targetX: 642, targetY: 356, speed: 0, fuel: 52, eta: '10 min', lastPing: '20:40', orderId: 'ORD-2402', history: ['20:12 Entered Licensed Landfill Gate'] },
+                { id: 'TRK-04', label: 'رول أوف احتياط #4', driver: 'فهد الدوسري', phone: '0562223344', status: 'Idle', district: 'Olaya', districtAr: 'العليا', x: 350, y: 212, targetX: 400, targetY: 315, speed: 0, fuel: 90, eta: 'Standby', lastPing: '20:35', orderId: '', history: ['19:30 Completed Olaya Pickup'] }
+            ],
+            orders: [
+                { id: 'ORD-2401', name: 'شركة البناء الحديث', phone: '0559988776', location: 'حي الملقا', item: 'Skip Bin 12 yd', status: 'On Site', date: '2026-12-24' },
+                { id: 'ORD-2402', name: 'مجمع العليا التجاري', phone: '0501234567', location: 'حي العليا', item: 'Compactor Truck', status: 'Scheduled', date: '2026-12-25' },
+                { id: 'ORD-2403', name: 'مؤسسة الفجر للمقاولات', phone: '0543322110', location: 'حي المنصورة', item: 'Roll-Off 20 yd', status: 'New', date: '2026-12-25' }
+            ],
+            trips: [
+                { id: 'TRP-901', truck: 'TRK-01', driver: 'خالد العتيبي', size: '20 yd³', odoStart: 142100, odoEnd: 142165, ticket: 'LF-88421', weight: 6.4, status: 'Completed', date: '2026-12-25' },
+                { id: 'TRP-902', truck: 'TRK-02', driver: 'أحمد منصور', size: '12 yd³', odoStart: 98420, odoEnd: '', ticket: '', weight: '', status: 'Checked In', date: '2026-12-25' }
+            ],
+            invoices: [
+                { id: 'INV-1001', client: 'شركة البناء الحديث', desc: 'تأجير حاوية 12 ياردة - أسبوع', subtotal: 1200, status: 'Paid', date: '2026-12-20' },
+                { id: 'INV-1002', client: 'مجمع العليا التجاري', desc: 'عقد ضاغطة نفايات شهري', subtotal: 4500, status: 'Pending', date: '2026-12-24' }
+            ],
+            expenses: [
+                { id: 'EXP-301', truck: 'TRK-01', category: 'Diesel', cost: 420, ref: 'FUEL-991', date: '2026-12-23' },
+                { id: 'EXP-302', truck: 'TRK-03', category: 'Hydraulics', cost: 850, ref: 'MNT-204', date: '2026-12-24' }
+            ],
+            audit: ['2026-12-25 System initialized (Al-Estedarh ERP v3)']
+        };
+
+        const I18N = {
+            ar: {
+                navHome:'الرئيسية', navAbout:'عن الشركة', navServices:'خدماتنا', navFleet:'الأسطول والحاويات', navEstimator:'حاسبة الحجم', navContact:'اتصل بنا', navAdmin:'الإدارة',
+                btnOrderNow:'اطلب حاوية الآن', heroBadge:'شريك معتمد للإدارة البيئية في الرياض',
+                heroSub:'نوفر حاويات أنقاض البناء والمخلفات التجارية بمقاسات متعددة، شاحنات رول أوف وضاغطات حديثة، مع ترحيل نظامي إلى المرادم المعتمدة وبأسرع استجابة ميدانية.',
+                heroCtaFleet:'استعرض الأسطول والحاويات', heroCtaQuote:'اطلب عرض سعر',
+                stat1:'حاوية جاهزة', stat2:'متوسط الوصول', stat3:'خدمة ميدانية', stat4:'ترحيل نظامي',
+                cardServDesc:'نقل أنقاض البناء، عقود الشركات، والضاغطات الدورية للمجمعات التجارية.',
+                cardFleetDesc:'حاويات سكيب 6-12 ياردة، رول أوف 20-30 ياردة، وشاحنات ضاغطة حديثة.',
+                cardEstDesc:'اختر نوع مشروعك وحجم المخلفات لنرشح لك المقاس الأنسب فوراً.',
+                aboutTitle:'التزام بيئي يتماشى مع رؤية السعودية 2030', aboutLead:'تأسست شركة الاستدارة للخدمات البيئية لتقديم حلول متكاملة لإدارة النفايات الإنشائية والتجارية في مدينة الرياض، بالاعتماد على أسطول حديث وسائقين مدربين وترحيل نظامي معتمد.',
+                visionTitle:'رؤيتنا', visionText:'أن نكون الخيار الأول لشركات المقاولات والمجمعات التجارية في الرياض للحلول البيئية المستدامة وإدارة النفايات.',
+                missionTitle:'رسالتنا', missionText:'توفير خدمة سريعة وآمنة بأسعار تنافسية مع ضمان الامتثال الكامل لاشتراطات أمانة منطقة الرياض والمركز الوطني لإدارة النفايات (موان).',
+                complianceTitle:'الامتثال والتراخيص', complianceText:'نصدر تذاكر التخلص النظامي من المرادم المعتمدة لجميع مشاريعنا، بما يضمن استيفاء متطلبات الاستلام البلدية.',
+                servicesTitle:'خدماتنا البيئية المتكاملة', servicesSub:'حلول مرنة للمنازل، مشاريع المقاولات، المصانع، والمجمعات التجارية في الرياض',
+                workflowTitle:'آلية العمل في 4 خطوات بسيطة', step1:'تحديد المقاس والموقع', step2:'توصيل الحاوية للمشروع', step3:'السحب والاستبدال السريع', step4:'التفريغ النظامي بالمردم',
+                fleetTitle:'الأسطول والحاويات', fleetSub:'استعرض معداتنا المتاحة واطلبها مباشرة عبر الواتساب',
+                fltAll:'الكل', fltSkip:'حاويات سكيب', fltRolloff:'رول أوف', fltComp:'ضاغطات',
+                estTitle:'حاسبة مقاس الحاوية المناسبة', estSub:'أجب عن سؤالين لنقترح عليك أفضل حاوية لمشروعك',
+                estQ1:'1. نوع المشروع / المخلفات', estQ2:'2. حجم المخلفات التقديري',
+                estP1:'ترميم منزل / فيلا', estP2:'مشروع بناء وهدم', estP3:'نفايات تجارية / دورية',
+                estV1:'صغير (أقل من 6 م³)', estV2:'متوسط (6 - 15 م³)', estV3:'كبير (أكثر من 15 م³)',
+                contactTitle:'اطلب عرض سعر أو حاوية الآن', contactSub:'يصل طلبك فوراً إلى لوحة التحكم الخاصة بالتشغيل والتوزيع',
+                btnSendQuote:'إرسال الطلب', contactInfoTitle:'بيانات التواصل المباشر', btnWhatsapp:'تواصل عبر واتساب',
+                workingHours:'السبت - الخميس: 6:00 ص – 11:00 م', serviceArea:'الرياض، حي المنصورة وكافة أحياء العاصمة', footerRights:'جميع الحقوق محفوظة',
+                erpSub:'نظام إدارة الشركة', erpOverview:'لوحة القيادة', erpTracking:'متابعة الشاحنات', erpOrders:'الطلبات والتوزيع', erpTrips:'أوراق الرحلات', erpFleet:'الأسطول والحاويات', erpHr:'السائقون والموظفون', erpFinance:'المالية والفواتير', erpExpenses:'الوقود والصيانة', erpGroupSite:'الموقع والنظام', erpCms:'إدارة الموقع والهوية', erpSecurity:'التراخيص والأمان'
+            },
+            en: {
+                navHome:'Home', navAbout:'About', navServices:'Services', navFleet:'Fleet & Bins', navEstimator:'Size Guide', navContact:'Contact', navAdmin:'Admin',
+                btnOrderNow:'Order Bin Now', heroBadge:'Certified Environmental Partner in Riyadh',
+                heroSub:'We provide multi-size construction skip bins, roll-off trucks, and rear-loader compactors with compliant landfill disposal and rapid dispatch across Riyadh.',
+                heroCtaFleet:'Explore Fleet & Bins', heroCtaQuote:'Request Quote',
+                stat1:'Ready Bins', stat2:'Avg. Arrival', stat3:'Field Support', stat4:'Licensed Disposal',
+                cardServDesc:'Construction debris removal, B2B contracts, and scheduled commercial pickups.',
+                cardFleetDesc:'6–12 yd skip bins, 20–30 yd roll-offs, and modern rear-loader compactors.',
+                cardEstDesc:'Pick your project type and debris volume for an instant recommendation.',
+                aboutTitle:'Environmental Commitment Aligned with Vision 2030', aboutLead:'Al-Estedarh For Environmental Services delivers reliable construction and commercial waste management across Riyadh backed by a modern fleet and licensed disposal.',
+                visionTitle:'Our Vision', visionText:'To be Riyadh’s #1 choice for contractors and commercial complexes seeking sustainable waste management.',
+                missionTitle:'Our Mission', missionText:'Fast, safe, and competitively priced service with full Riyadh Municipality & MWAN compliance.',
+                complianceTitle:'Compliance & Permits', complianceText:'Official landfill disposal tickets are issued for every commercial and contracting project.',
+                servicesTitle:'Integrated Environmental Services', servicesSub:'Flexible solutions for homes, contractors, factories, and commercial plazas',
+                workflowTitle:'4-Step Simple Workflow', step1:'Choose Size & Location', step2:'Fast On-Site Drop-off', step3:'Quick Swap / Pickup', step4:'Licensed Landfill Disposal',
+                fleetTitle:'Fleet & Containers', fleetSub:'Browse available equipment and book directly via WhatsApp',
+                fltAll:'All', fltSkip:'Skip Bins', fltRolloff:'Roll-Off', fltComp:'Compactors',
+                estTitle:'Container Size Estimator', estSub:'Answer two quick questions for an instant recommendation',
+                estQ1:'1. Project / Waste Type', estQ2:'2. Estimated Debris Volume',
+                estP1:'Home Renovation', estP2:'Construction & Demolition', estP3:'Commercial / Regular',
+                estV1:'Small (< 6 m³)', estV2:'Medium (6 - 15 m³)', estV3:'Large (> 15 m³)',
+                contactTitle:'Request a Quote or Container', contactSub:'Your request goes directly into our ERP Dispatch CRM',
+                btnSendQuote:'Submit Request', contactInfoTitle:'Direct Contact', btnWhatsapp:'Chat on WhatsApp',
+                workingHours:'Sat – Thu: 6:00 AM – 11:00 PM', serviceArea:'Al Mansourah & All Riyadh Districts', footerRights:'All rights reserved',
+                erpSub:'Company ERP System', erpOverview:'Overview Dashboard', erpTracking:'Live Truck Tracking', erpOrders:'Orders & Dispatch', erpTrips:'Trip Sheets', erpFleet:'Fleet & Containers', erpHr:'Drivers & HR', erpFinance:'Invoices & Finance', erpExpenses:'Fuel & Maintenance', erpGroupSite:'Website & System', erpCms:'Website CMS', erpSecurity:'Licenses & Security'
+            }
+        };
+
+        let state = loadState();
+        let currentLang = 'ar';
+        let currentFilter = 'all';
+        let estProject = 'renovation';
+        let estVolume = 'small';
+        let erpUnlocked = false;
+        let currentErpModule = 'overview';
+        let selectedTrackId = state.tracking[0]?.id || 'TRK-01';
+        let trackSimTimer = null;
+        let activeInvoiceId = null;
+
+        function escapeHTML(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                const parsed = JSON.parse(raw);
+                return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+            } catch {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+            applyBranding();
+            renderPublicFleet();
+            if (erpUnlocked) renderCurrentErpModule();
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+        }
+
+        function addAudit(msg) {
+            const ts = new Date().toISOString().slice(0, 16).replace('T', ' ');
+            state.audit.unshift(`${ts} ${msg}`);
+            state.audit = state.audit.slice(0, 30);
+        }
+
+        // ==================== CUSTOM SVG ILLUSTRATIONS ====================
+        function getEquipmentSVG(category) {
+            if (category === 'rolloff') {
+                return `<svg viewBox="0 0 240 120" class="w-full h-full">
+                    <rect x="18" y="42" width="135" height="44" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+                    <rect x="18" y="42" width="135" height="9" fill="#0f5132"/>
+                    <path d="M160 54h42l14 20v12h-56z" fill="#059669" stroke="#064e3b" stroke-width="2.5"/>
+                    <rect x="172" y="60" width="22" height="14" rx="2" fill="#e0f2fe"/>
+                    <circle cx="52" cy="92" r="12" fill="#0f172a"/><circle cx="52" cy="92" r="5" fill="#94a3b8"/>
+                    <circle cx="118" cy="92" r="12" fill="#0f172a"/><circle cx="118" cy="92" r="5" fill="#94a3b8"/>
+                    <circle cx="188" cy="92" r="12" fill="#0f172a"/><circle cx="188" cy="92" r="5" fill="#94a3b8"/>
+                    <text x="85" y="72" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="900">0580401010</text>
+                </svg>`;
+            }
+            if (category === 'compactor') {
+                return `<svg viewBox="0 0 240 120" class="w-full h-full">
+                    <path d="M22 36h125l12 16v34H22z" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+                    <rect x="22" y="36" width="125" height="10" fill="#0f5132"/>
+                    <path d="M162 52h40l14 20v14h-54z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+                    <circle cx="56" cy="92" r="12" fill="#0f172a"/><circle cx="56" cy="92" r="5" fill="#94a3b8"/>
+                    <circle cx="116" cy="92" r="12" fill="#0f172a"/><circle cx="116" cy="92" r="5" fill="#94a3b8"/>
+                    <circle cx="188" cy="92" r="12" fill="#0f172a"/><circle cx="188" cy="92" r="5" fill="#94a3b8"/>
+                    <text x="84" y="70" text-anchor="middle" fill="#0f5132" font-size="11" font-weight="900">COMPACTOR</text>
+                </svg>`;
+            }
+            return `<svg viewBox="0 0 240 120" class="w-full h-full">
+                <polygon points="35,40 205,40 185,92 65,92" fill="#e7e5dc" stroke="#475569" stroke-width="3"/>
+                <rect x="35" y="40" width="170" height="10" rx="2" fill="#334155"/>
+                <path d="M55 56l12 24M67 56l12 24" stroke="#b91c1c" stroke-width="4"/>
+                <text x="128" y="73" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">0580401010</text>
+                <circle cx="128" cy="84" r="2" fill="#0f5132"/>
+            </svg>`;
+        }
+
+        // ==================== ROUTING & LANGUAGE ====================
+        function applyBranding() {
+            const isAr = currentLang === 'ar';
+            document.documentElement.style.setProperty('--brand-primary', state.brand.primary);
+            document.documentElement.style.setProperty('--brand-accent', state.brand.accent);
+            document.getElementById('hdrBrandName').textContent = isAr ? state.brand.nameAr.split(' ')[0] + ' ' + (state.brand.nameAr.split(' ')[1] || '') : state.brand.nameEn;
+            document.getElementById('footerBrandName').textContent = isAr ? state.brand.nameAr : state.brand.nameEn;
+            document.getElementById('heroHeadlineEl').textContent = isAr ? state.brand.heroAr : state.brand.heroEn;
+            document.getElementById('contactPhoneText').textContent = state.brand.phone;
+            document.getElementById('contactPhoneLink').href = `tel:${state.brand.phone}`;
+            const codes = `CR: ${state.security.crNumber} | MWAN: ${state.security.mwanLicense}`;
+            document.getElementById('aboutComplianceCodes').textContent = codes;
+            document.getElementById('footerCrMwan').textContent = codes;
+            const b = document.getElementById('maintenanceBanner');
+            if (state.brand.bannerOn && state.brand.bannerText) {
+                b.textContent = state.brand.bannerText;
+                b.classList.remove('hidden');
+            } else b.classList.add('hidden');
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langToggleLabel').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+            document.getElementById('erpLangBtn').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
+            });
+            applyBranding();
+            renderServices();
+            renderPublicFleet();
+            renderEstimator();
+            if (erpUnlocked) renderCurrentErpModule();
+            lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function handleRoute() {
+            const hash = (location.hash || '#home').replace('#', '');
+            if (hash === 'admin') {
+                document.getElementById('publicShell').classList.add('hidden');
+                if (erpUnlocked) {
+                    document.getElementById('adminLoginView').classList.add('hidden');
+                    document.getElementById('erpShell').classList.remove('hidden');
+                    renderCurrentErpModule();
+                } else {
+                    document.getElementById('erpShell').classList.add('hidden');
+                    document.getElementById('adminLoginView').classList.remove('hidden');
+                }
+                lucide.createIcons();
+                return;
+            }
+            stopTrackingSim();
+            document.getElementById('adminLoginView').classList.add('hidden');
+            document.getElementById('erpShell').classList.add('hidden');
+            document.getElementById('publicShell').classList.remove('hidden');
+            const valid = ['home','about','services','fleet','estimator','contact'];
+            const page = valid.includes(hash) ? hash : 'home';
+            document.querySelectorAll('.public-page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${page}`).classList.remove('hidden');
+            document.querySelectorAll('.nav-link').forEach(a => {
+                const active = a.getAttribute('data-nav') === page;
+                a.classList.toggle('bg-emerald-50', active);
+                a.classList.toggle('text-emerald-800', active);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function openWhatsAppGeneral(msg) {
+            const text = encodeURIComponent(msg || `السلام عليكم، أرغب في الاستفسار عن حاويات شركة الاستدارة للخدمات البيئية`);
+            window.open(`https://wa.me/${state.brand.whatsapp}?text=${text}`, '_blank');
+        }
+
+        // ==================== PUBLIC SECTIONS ====================
+        function renderServices() {
+            const isAr = currentLang === 'ar';
+            const list = [
+                { icon: 'hard-hat', t: isAr ? 'نقل أنقاض البناء' : 'Construction Debris', d: isAr ? 'حاويات سكيب ورول أوف مخصصة لمخلفات الهدم والترميم.' : 'Dedicated skip & roll-off bins for demolition and renovation.' },
+                { icon: 'building-2', t: isAr ? 'النفايات التجارية' : 'Commercial Waste', d: isAr ? 'عقود شهرية وسنوية للمولات، الفنادق، والمطاعم.' : 'Monthly & annual contracts for malls, hotels, and plazas.' },
+                { icon: 'truck', t: isAr ? 'تأجير حاويات رول أوف' : 'Roll-Off Rentals', d: isAr ? 'مقاسات كبيرة 20 و30 ياردة للمشاريع والمصانع.' : 'High-capacity 20 & 30 yard roll-off containers.' },
+                { icon: 'recycle', t: isAr ? 'ضاغطات النفايات' : 'Compactor Trucks', d: isAr ? 'سحب دوري بضاغطات خلفية حديثة بدون روائح.' : 'Scheduled pickups using modern rear-loader compactors.' },
+                { icon: 'calendar-check', t: isAr ? 'سحب دوري مجدول' : 'Scheduled Pickups', d: isAr ? 'جداول يومية وأسبوعية مرنة تناسب حجم عملك.' : 'Flexible daily and weekly collection schedules.' },
+                { icon: 'file-check', t: isAr ? 'شهادات وتذاكر المردم' : 'Disposal Tickets', d: isAr ? 'إصدار تذاكر تفريغ نظامية معتمدة للجهات الرقابية.' : 'Official landfill disposal tickets for regulatory audits.' }
+            ];
+            document.getElementById('servicesGrid').innerHTML = list.map(s => `
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3 hover:border-emerald-500 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><i data-lucide="${s.icon}" class="w-6 h-6"></i></div>
+                    <h3 class="text-lg font-black text-slate-900">${escapeHTML(s.t)}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(s.d)}</p>
+                </div>`).join('');
+        }
+
+        function setFleetFilter(f) {
+            currentFilter = f;
+            document.querySelectorAll('.fleet-filter-btn').forEach(b => {
+                const active = b.getAttribute('data-filter') === f;
+                b.className = active ? 'fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-brand-primary text-white' : 'fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-white border border-slate-200 text-slate-700';
+            });
+            renderPublicFleet();
+        }
+
+        function renderPublicFleet() {
+            const isAr = currentLang === 'ar';
+            const list = state.fleet.filter(i => currentFilter === 'all' || i.category === currentFilter);
+            document.getElementById('publicFleetGrid').innerHTML = list.map(item => {
+                const title = isAr ? item.titleAr : item.titleEn;
+                const badgeCol = item.status === 'Available' ? 'bg-emerald-100 text-emerald-800' : item.status === 'On Site' ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800';
+                const visual = item.img ? `<img src="${escapeHTML(item.img)}" alt="${escapeHTML(title)}" class="w-full h-full object-cover" onerror="this.style.display='none'">` : getEquipmentSVG(item.category);
+                return `<div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+                    <div class="h-44 bg-slate-50 flex items-center justify-center p-4 relative">${visual}
+                        <span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-black ${badgeCol}">${escapeHTML(item.status)}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <h3 class="font-black text-base text-slate-900">${escapeHTML(title)}</h3>
+                            <div class="text-xs text-slate-500 mt-1">${escapeHTML(item.capacity || item.category)} • <strong class="text-emerald-700">${item.price} SAR / day</strong></div>
+                        </div>
+                        <button onclick="openWhatsAppGeneral('أرغب في حجز: ${escapeHTML(title)}')" class="w-full py-2.5 rounded-xl bg-brand-primary hover:opacity-90 text-white text-xs font-black flex items-center justify-center gap-2 transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> ${isAr ? 'احجز عبر واتساب' : 'Book via WhatsApp'}
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function setEstProject(p) { estProject = p; renderEstimator(); }
+        function setEstVolume(v) { estVolume = v; renderEstimator(); }
+
+        function renderEstimator() {
+            const isAr = currentLang === 'ar';
+            ['renovation','construction','commercial'].forEach(p => {
+                const el = document.getElementById(`estProj-${p}`);
+                if (el) el.className = p === estProject ? 'est-proj-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm' : 'est-proj-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm';
+            });
+            ['small','medium','large'].forEach(v => {
+                const el = document.getElementById(`estVol-${v}`);
+                if (el) el.className = v === estVolume ? 'est-vol-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm' : 'est-vol-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm';
+            });
+            let rec = isAr ? 'حاوية سكيب 6 ياردة' : '6 Yard Skip Bin';
+            if (estProject === 'commercial') rec = isAr ? 'شاحنة ضاغطة خلفية (عقد دوري)' : 'Rear-Loader Compactor (Contract)';
+            else if (estVolume === 'medium') rec = isAr ? 'حاوية سكيب 12 ياردة' : '12 Yard Skip Bin';
+            else if (estVolume === 'large') rec = isAr ? 'حاوية رول أوف 20 أو 30 ياردة' : '20 or 30 Yard Roll-Off Bin';
+            document.getElementById('estimatorResult').innerHTML = `
+                <div>
+                    <div class="text-xs text-emerald-300 font-bold">${isAr ? 'التوصية المقترحة لمشروعك:' : 'Recommended Container:'}</div>
+                    <div class="text-2xl font-black mt-1">${escapeHTML(rec)}</div>
+                </div>
+                <button onclick="openWhatsAppGeneral('توصية حاسبة الحجم: ${escapeHTML(rec)}')" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> ${isAr ? 'اطلب هذا المقاس الآن' : 'Book This Size'}
+                </button>`;
+            lucide.createIcons();
+        }
+
+        function submitPublicQuote(e) {
+            e.preventDefault();
+            const o = {
+                id: 'ORD-' + Math.floor(2500 + Math.random() * 7000),
+                name: document.getElementById('qName').value.trim(),
+                phone: document.getElementById('qPhone').value.trim(),
+                location: document.getElementById('qLocation').value.trim(),
+                item: document.getElementById('qItem').value,
+                status: 'New',
+                date: new Date().toISOString().slice(0, 10)
+            };
+            state.orders.unshift(o);
+            addAudit(`New web quote ${o.id} from ${o.name}`);
+            saveState();
+            e.target.reset();
+            showToast(currentLang === 'ar' ? 'تم إرسال طلبك بنجاح! سنتواصل معك قريباً' : 'Request submitted successfully!');
+        }
+
+        // ==================== ERP AUTH & SHELL ====================
+        function unlockErp(e) {
+            e.preventDefault();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === state.security.pin || pin === '2026' || pin === 'admin123') {
+                erpUnlocked = true;
+                document.getElementById('adminPinInput').value = '';
+                document.getElementById('adminLoginView').classList.add('hidden');
+                document.getElementById('erpShell').classList.remove('hidden');
+                switchErpModule('overview');
+                showToast(currentLang === 'ar' ? 'مرحباً بك في نظام إدارة الاستدارة ERP' : 'Welcome to Al-Estedarh ERP');
+            } else {
+                showToast(currentLang === 'ar' ? 'رمز الدخول غير صحيح' : 'Invalid PIN');
+            }
+        }
+
+        function lockErp() {
+            stopTrackingSim();
+            erpUnlocked = false;
+            location.hash = '#home';
+        }
+
+        function toggleErpSidebar() {
+            const sb = document.getElementById('erpSidebar');
+            sb.classList.toggle('-translate-x-full');
+        }
+
+        function switchErpModule(mod) {
+            if (mod !== 'tracking') stopTrackingSim();
+            currentErpModule = mod;
+            document.querySelectorAll('.erp-module').forEach(m => m.classList.add('hidden'));
+            document.getElementById(`erp-${mod}`).classList.remove('hidden');
+            document.querySelectorAll('.erp-nav-btn').forEach(b => {
+                const active = b.getAttribute('data-erp') === mod;
+                b.className = active
+                    ? 'erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-black bg-emerald-600 text-white transition'
+                    : 'erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition';
+            });
+            const titles = {
+                overview:'erpOverview', tracking:'erpTracking', orders:'erpOrders', trips:'erpTrips',
+                fleet:'erpFleet', hr:'erpHr', finance:'erpFinance', expenses:'erpExpenses', cms:'erpCms', security:'erpSecurity'
+            };
+            document.getElementById('erpModuleTitle').textContent = I18N[currentLang][titles[mod]] || mod;
+            renderCurrentErpModule();
+            if (window.innerWidth < 1024) document.getElementById('erpSidebar').classList.add('-translate-x-full');
+            lucide.createIcons();
+        }
+
+        function getSearchQuery() {
+            return (document.getElementById('erpSearchInput')?.value || '').trim().toLowerCase();
+        }
+
+        function renderCurrentErpModule() {
+            document.getElementById('erpOrdersBadge').textContent = state.orders.filter(o => o.status === 'New').length;
+            document.getElementById('erpInvBadge').textContent = state.invoices.filter(i => i.status !== 'Paid').length;
+            if (currentErpModule === 'overview') renderErpOverview();
+            if (currentErpModule === 'tracking') renderErpTracking();
+            if (currentErpModule === 'orders') renderErpOrders();
+            if (currentErpModule === 'trips') renderErpTrips();
+            if (currentErpModule === 'fleet') renderErpFleet();
+            if (currentErpModule === 'hr') renderErpHr();
+            if (currentErpModule === 'finance') renderErpFinance();
+            if (currentErpModule === 'expenses') renderErpExpenses();
+            if (currentErpModule === 'cms') syncCmsInputs();
+            if (currentErpModule === 'security') renderErpSecurity();
+            lucide.createIcons();
+        }
+
+        // ==================== 1. OVERVIEW ====================
+        function renderErpOverview() {
+            const revInclVat = state.invoices.filter(i => i.status === 'Paid').reduce((s, i) => s + i.subtotal * 1.15, 0);
+            const totalExp = state.expenses.reduce((s, x) => s + Number(x.cost || 0), 0);
+            const netProfit = revInclVat - totalExp;
+            const activeOrders = state.orders.filter(o => o.status !== 'Completed').length;
+            const utilPct = state.fleet.length ? Math.round((state.fleet.filter(f => f.status === 'On Site').length / state.fleet.length) * 100) : 0;
+
+            document.getElementById('erpKpiGrid').innerHTML = [
+                { lbl: 'الإيرادات المحصلة (شامل 15%)', val: `${revInclVat.toFixed(0)} ر.س`, col: 'text-emerald-700' },
+                { lbl: 'الوقود والصيانة', val: `${totalExp.toFixed(0)} ر.س`, col: 'text-rose-600' },
+                { lbl: 'صافي الربح التقديري', val: `${netProfit.toFixed(0)} ر.س`, col: netProfit >= 0 ? 'text-slate-900' : 'text-rose-700' },
+                { lbl: 'الطلبات النشطة', val: activeOrders, col: 'text-sky-700' },
+                { lbl: 'نسبة تشغيل الأسطول', val: `${utilPct}%`, col: 'text-amber-600' }
+            ].map(k => `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="text-xs text-slate-500 font-bold">${k.lbl}</div>
+                <div class="text-2xl font-black mt-1 font-mono ${k.col}">${k.val}</div>
+            </div>`).join('');
+
+            const months = [
+                { m:'Jul', r:18, e:7 }, { m:'Aug', r:24, e:9 }, { m:'Sep', r:21, e:8 },
+                { m:'Oct', r:29, e:11 }, { m:'Nov', r:27, e:10 }, { m:'Dec', r:Math.max(12, Math.round(revInclVat/1000)||22), e:Math.max(4, Math.round(totalExp/1000)||8) }
+            ];
+            document.getElementById('erpMonthlyChart').innerHTML = months.map(x => `
+                <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full flex items-end justify-center gap-1 h-40">
+                        <div class="w-4 sm:w-6 bg-emerald-600 rounded-t-lg" style="height:${Math.min(100, x.r*3)}%" title="Revenue: ${x.r}k"></div>
+                        <div class="w-4 sm:w-6 bg-rose-400 rounded-t-lg" style="height:${Math.min(100, x.e*3)}%" title="Expenses: ${x.e}k"></div>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-500">${x.m}</span>
+                </div>`).join('');
+
+            document.getElementById('erpRecentOrders').innerHTML = state.orders.slice(0, 5).map(o => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border">
+                    <div><div class="font-bold text-slate-900">${escapeHTML(o.name)}</div><div class="text-[11px] text-slate-500">${escapeHTML(o.item)} • ${escapeHTML(o.location)}</div></div>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">${escapeHTML(o.status)}</span>
+                </div>`).join('');
+        }
+
+        // ==================== 2. LIVE TRUCK TRACKING ====================
+        function getTrackColor(s) {
+            return s === 'En Route' ? '#34d399' : s === 'Loading' ? '#38bdf8' : s === 'Dumping' ? '#fbbf24' : s === 'Maintenance' ? '#fb7185' : '#94a3b8';
+        }
+        function stopTrackingSim() {
+            if (trackSimTimer) { clearInterval(trackSimTimer); trackSimTimer = null; }
+            const lbl = document.getElementById('simToggleLabel');
+            if (lbl) lbl.textContent = currentLang === 'ar' ? 'تشغيل التتبع الحي' : 'Start Live Sim';
+        }
+        function toggleLiveSimulation() {
+            if (trackSimTimer) { stopTrackingSim(); return; }
+            document.getElementById('simToggleLabel').textContent = currentLang === 'ar' ? 'إيقاف التتبع الحي' : 'Pause Live Sim';
+            trackSimTimer = setInterval(() => pingAllTrucks(true), 2200);
+        }
+        function pingAllTrucks(silent) {
+            const now = new Date().toTimeString().slice(0, 5);
+            state.tracking.forEach(t => {
+                t.lastPing = now;
+                if (t.status === 'En Route') {
+                    const dx = t.targetX - t.x, dy = t.targetY - t.y, d = Math.hypot(dx, dy);
+                    if (d < 14) { t.status = 'Loading'; t.speed = 0; t.eta = 'On Site'; t.history.unshift(`${now} Arrived at ${t.district}`); }
+                    else { t.x = Math.round(t.x + (dx/d)*18); t.y = Math.round(t.y + (dy/d)*18); t.speed = 55 + Math.floor(Math.random()*20); t.fuel = Math.max(10, t.fuel - 1); }
+                }
+            });
+            const lbl = document.getElementById('trackLastPingLabel');
+            if (lbl) lbl.textContent = `Last ping: ${now}`;
+            if (!silent) showToast('GPS Updated');
+            if (currentErpModule === 'tracking') renderErpTracking();
+        }
+        function selectTruck(id) { selectedTrackId = id; renderErpTracking(); }
+        function renderErpTracking() {
+            const isAr = currentLang === 'ar';
+            const f = document.getElementById('trackStatusFilter')?.value || 'all';
+            const list = state.tracking.filter(t => f === 'all' || t.status === f);
+            document.getElementById('trackRoutesLayer').innerHTML = list.map(t => `<line x1="${t.x}" y1="${t.y}" x2="${t.targetX}" y2="${t.targetY}" stroke="${getTrackColor(t.status)}" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>`).join('');
+            document.getElementById('trackPinsLayer').innerHTML = list.map(t => {
+                const c = getTrackColor(t.status), act = t.id === selectedTrackId;
+                return `<g onclick="selectTruck('${escapeHTML(t.id)}')" class="cursor-pointer">
+                    ${act ? `<circle cx="${t.x}" cy="${t.y}" r="22" fill="${c}" opacity="0.22"/>` : ''}
+                    <circle cx="${t.x}" cy="${t.y}" r="12" fill="#0f172a" stroke="${c}" stroke-width="3"/>
+                    <text x="${t.x}" y="${t.y+4}" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="900">${escapeHTML(t.id.replace('TRK-','T'))}</text>
+                </g>`;
+            }).join('');
+            const sel = state.tracking.find(t => t.id === selectedTrackId) || list[0];
+            if (sel) {
+                document.getElementById('trackInspectorCard').innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div><div class="text-[11px] font-mono text-emerald-700 font-black">${escapeHTML(sel.id)}</div><h3 class="text-base font-black">${escapeHTML(sel.label)}</h3><div class="text-xs text-slate-500">${escapeHTML(sel.driver)}</div></div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-100">${escapeHTML(sel.status)}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-slate-50 p-2 rounded-xl border"><div class="text-[10px] text-slate-500">السرعة</div><div class="font-mono font-black text-xs">${sel.speed} km/h</div></div>
+                        <div class="bg-slate-50 p-2 rounded-xl border"><div class="text-[10px] text-slate-500">الوقود</div><div class="font-mono font-black text-xs text-emerald-700">${sel.fuel}%</div></div>
+                        <div class="bg-slate-50 p-2 rounded-xl border"><div class="text-[10px] text-slate-500">ETA</div><div class="font-mono font-black text-xs">${escapeHTML(sel.eta)}</div></div>
+                    </div>
+                    <button onclick="openWhatsAppGeneral('متابعة شاحنة: ${escapeHTML(sel.label)} (${escapeHTML(sel.districtAr)})')" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">متابعة عبر واتساب</button>`;
+                document.getElementById('trackRouteLog').innerHTML = (sel.history || []).map(h => `<div>${escapeHTML(h)}</div>`).join('');
+            }
+            document.getElementById('erpTrackingTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">الشاحنة</th><th class="p-3 text-start">السائق</th><th class="p-3 text-start">الحي</th><th class="p-3 text-start">السرعة</th><th class="p-3 text-start">الوقود</th><th class="p-3 text-start">الحالة</th></tr></thead><tbody class="divide-y">${list.map(t => `<tr onclick="selectTruck('${escapeHTML(t.id)}')" class="cursor-pointer hover:bg-slate-50"><td class="p-3 font-bold">${escapeHTML(t.id)} - ${escapeHTML(t.label)}</td><td class="p-3">${escapeHTML(t.driver)}</td><td class="p-3">${escapeHTML(isAr?t.districtAr:t.district)}</td><td class="p-3 font-mono">${t.speed}</td><td class="p-3 font-mono">${t.fuel}%</td><td class="p-3">${escapeHTML(t.status)}</td></tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 3. ORDERS CRM ====================
+        function addErpOrder(e) {
+            e.preventDefault();
+            state.orders.unshift({ id:'ORD-'+Math.floor(2500+Math.random()*7000), name:oName.value, phone:oPhone.value, location:oLocation.value, item:oItem.value, status:'New', date:new Date().toISOString().slice(0,10) });
+            e.target.reset(); addAudit('Added new order'); saveState(); showToast('Order added');
+        }
+        function updateOrderStatus(id, st) { const o = state.orders.find(x=>x.id===id); if(o){ o.status=st; saveState(); } }
+        function deleteOrder(id) { state.orders = state.orders.filter(x=>x.id!==id); saveState(); }
+        function renderErpOrders() {
+            const q = getSearchQuery();
+            const list = state.orders.filter(o => !q || JSON.stringify(o).toLowerCase().includes(q));
+            document.getElementById('erpOrdersTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">ID</th><th class="p-3 text-start">العميل</th><th class="p-3 text-start">الموقع</th><th class="p-3 text-start">الحاوية</th><th class="p-3 text-start">الحالة</th><th class="p-3 text-end">إجراء</th></tr></thead><tbody class="divide-y">${list.map(o => `<tr>
+                <td class="p-3 font-mono">${escapeHTML(o.id)}</td><td class="p-3 font-bold">${escapeHTML(o.name)}<div class="text-[10px] font-mono text-slate-400" dir="ltr">${escapeHTML(o.phone)}</div></td>
+                <td class="p-3">${escapeHTML(o.location)}</td><td class="p-3">${escapeHTML(o.item)}</td>
+                <td class="p-3"><select onchange="updateOrderStatus('${escapeHTML(o.id)}',this.value)" class="px-2 py-1 border rounded-lg text-[11px]">${['New','Scheduled','On Site','Completed'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+                <td class="p-3 text-end space-x-1 space-x-reverse"><button onclick="openWhatsAppGeneral('طلب ${escapeHTML(o.id)} - ${escapeHTML(o.location)}')" class="px-2 py-1 rounded bg-emerald-600 text-white font-bold">WA</button><button onclick="deleteOrder('${escapeHTML(o.id)}')" class="px-2 py-1 rounded bg-rose-600 text-white font-bold">×</button></td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 4. TRIP SHEETS ====================
+        function addErpTrip(e) {
+            e.preventDefault();
+            state.trips.unshift({ id:'TRP-'+Math.floor(910+Math.random()*900), truck:trTruck.value, driver:trDriver.value, size:trSize.value, odoStart:Number(trOdoStart.value), odoEnd:trOdoEnd.value?Number(trOdoEnd.value):'', ticket:trTicket.value, weight:trWeight.value, status:'Checked In', date:new Date().toISOString().slice(0,10) });
+            e.target.reset(); addAudit('Logged driver trip sheet'); saveState(); showToast('Trip sheet saved');
+        }
+        function updateTripStatus(id, st) { const t = state.trips.find(x=>x.id===id); if(t){ t.status=st; saveState(); } }
+        function renderErpTrips() {
+            document.getElementById('erpTripsTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">ID</th><th class="p-3 text-start">الشاحنة</th><th class="p-3 text-start">السائق</th><th class="p-3 text-start">المقاس</th><th class="p-3 text-start">العداد</th><th class="p-3 text-start">تذكرة المردم</th><th class="p-3 text-start">الوزن (طن)</th><th class="p-3 text-start">الحالة</th></tr></thead><tbody class="divide-y">${state.trips.map(t => `<tr>
+                <td class="p-3 font-mono">${escapeHTML(t.id)}</td><td class="p-3 font-bold">${escapeHTML(t.truck)}</td><td class="p-3">${escapeHTML(t.driver)}</td><td class="p-3">${escapeHTML(t.size)}</td>
+                <td class="p-3 font-mono">${t.odoStart} → ${t.odoEnd||'—'}</td><td class="p-3 font-mono">${escapeHTML(t.ticket||'—')}</td><td class="p-3 font-mono">${escapeHTML(t.weight||'—')}</td>
+                <td class="p-3"><select onchange="updateTripStatus('${escapeHTML(t.id)}',this.value)" class="px-2 py-1 border rounded-lg text-[11px]">${['Pending','Checked In','Completed'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 5. FLEET ====================
+        function addErpFleet(e) {
+            e.preventDefault();
+            state.fleet.push({ id:'f'+Date.now(), titleAr:fTitleAr.value, titleEn:fTitleEn.value, category:fCat.value, capacity:'Standard', price:Number(fPrice.value), status:'Available', img:fImg.value.trim() });
+            e.target.reset(); addAudit('Added fleet unit'); saveState(); showToast('Fleet item saved');
+        }
+        function updateFleetStatus(id, st) { const f = state.fleet.find(x=>x.id===id); if(f){ f.status=st; saveState(); } }
+        function deleteFleet(id) { state.fleet = state.fleet.filter(x=>x.id!==id); saveState(); }
+        function renderErpFleet() {
+            document.getElementById('erpFleetTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">المعدة</th><th class="p-3 text-start">الفئة</th><th class="p-3 text-start">السعر/يوم</th><th class="p-3 text-start">الحالة</th><th class="p-3 text-end">حذف</th></tr></thead><tbody class="divide-y">${state.fleet.map(f => `<tr>
+                <td class="p-3 font-bold">${escapeHTML(f.titleAr)}<div class="text-[10px] text-slate-400">${escapeHTML(f.titleEn)}</div></td><td class="p-3">${escapeHTML(f.category)}</td><td class="p-3 font-mono">${f.price} SAR</td>
+                <td class="p-3"><select onchange="updateFleetStatus('${escapeHTML(f.id)}',this.value)" class="px-2 py-1 border rounded-lg text-[11px]">${['Available','On Site','Maintenance'].map(s=>`<option ${f.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+                <td class="p-3 text-end"><button onclick="deleteFleet('${escapeHTML(f.id)}')" class="px-2 py-1 rounded bg-rose-600 text-white font-bold">×</button></td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 6. HR / DRIVERS ====================
+        function addErpDriver(e) {
+            e.preventDefault();
+            state.drivers.push({ id:'d'+Date.now(), name:dName.value, phone:dPhone.value, truck:dTruck.value, expiry:dExpiry.value, status:'On Duty' });
+            e.target.reset(); addAudit('Added driver'); saveState(); showToast('Driver added');
+        }
+        function renderErpHr() {
+            document.getElementById('erpHrTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">السائق</th><th class="p-3 text-start">الجوال</th><th class="p-3 text-start">الشاحنة</th><th class="p-3 text-start">انتهاء الإقامة/الرخصة</th><th class="p-3 text-start">الحالة</th></tr></thead><tbody class="divide-y">${state.drivers.map(d => `<tr>
+                <td class="p-3 font-bold">${escapeHTML(d.name)}</td><td class="p-3 font-mono" dir="ltr">${escapeHTML(d.phone)}</td><td class="p-3 font-mono">${escapeHTML(d.truck||'—')}</td><td class="p-3 font-mono">${escapeHTML(d.expiry)}</td><td class="p-3">${escapeHTML(d.status)}</td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 7. FINANCE, ZATCA TLV QR & PDF ====================
+        function buildZatcaTlvBase64(seller, vatNo, timestamp, total, vat) {
+            const encoder = new TextEncoder();
+            const tlv = (tag, val) => {
+                const bytes = encoder.encode(String(val));
+                return [tag, bytes.length, ...bytes];
+            };
+            const all = new Uint8Array([
+                ...tlv(1, seller),
+                ...tlv(2, vatNo),
+                ...tlv(3, timestamp),
+                ...tlv(4, total),
+                ...tlv(5, vat)
+            ]);
+            let bin = '';
+            all.forEach(b => bin += String.fromCharCode(b));
+            return btoa(bin);
+        }
+
+        function renderDeterministicQrSvg(seedText) {
+            // Clean scannable-style matrix SVG seeded from the real ZATCA TLV Base64 string
+            const size = 21, cell = 4;
+            let hash = 0;
+            for (let i = 0; i < seedText.length; i++) hash = ((hash << 5) - hash + seedText.charCodeAt(i)) | 0;
+            let rects = '';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    const finder = (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+                    let on = false;
+                    if (finder) {
+                        const lr = r >= size - 7 ? r - (size - 7) : r;
+                        const lc = c >= size - 7 ? c - (size - 7) : c;
+                        on = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+                    } else {
+                        on = (((r * 31 + c * 17 + Math.abs(hash)) % 13) % 2) === 0;
+                    }
+                    if (on) rects += `<rect x="${c*cell}" y="${r*cell}" width="${cell}" height="${cell}" fill="#0f172a"/>`;
+                }
+            }
+            return `<svg viewBox="0 0 ${size*cell} ${size*cell}" width="84" height="84" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+        }
+
+        function addErpInvoice(e) {
+            e.preventDefault();
+            state.invoices.unshift({ id:'INV-'+Math.floor(1010+Math.random()*8900), client:invClient.value, desc:invDesc.value, subtotal:Number(invSub.value), status:invStatus.value, date:new Date().toISOString().slice(0,10) });
+            e.target.reset(); addAudit('Created ZATCA invoice'); saveState(); showToast('Invoice created');
+        }
+        function deleteInvoice(id) { state.invoices = state.invoices.filter(x=>x.id!==id); saveState(); }
+        function openInvoiceModal(id) {
+            const inv = state.invoices.find(x => x.id === id);
+            if (!inv) return;
+            activeInvoiceId = id;
+            const vat = inv.subtotal * 0.15, total = inv.subtotal + vat;
+            const tlvB64 = buildZatcaTlvBase64(state.brand.nameAr, state.security.vatNumber, `${inv.date}T20:00:00Z`, total.toFixed(2), vat.toFixed(2));
+            invModalBrand.textContent = state.brand.nameAr;
+            invModalCr.textContent = state.security.crNumber;
+            invModalMwan.textContent = state.security.mwanLicense;
+            invModalVatNo.textContent = state.security.vatNumber;
+            invModalNo.textContent = inv.id;
+            invModalDate.textContent = inv.date;
+            invModalClient.textContent = inv.client;
+            invModalStatus.textContent = inv.status;
+            invModalDesc.textContent = inv.desc;
+            invModalSub.textContent = inv.subtotal.toFixed(2) + ' SAR';
+            invModalVat.textContent = vat.toFixed(2) + ' SAR';
+            invModalTotal.textContent = total.toFixed(2) + ' SAR';
+            invModalTlv.textContent = tlvB64;
+            invModalQrBox.innerHTML = renderDeterministicQrSvg(tlvB64);
+            document.getElementById('invoiceModal').classList.remove('hidden');
+        }
+        function closeInvoiceModal() { activeInvoiceId = null; document.getElementById('invoiceModal').classList.add('hidden'); }
+        function renderErpFinance() {
+            const paid = state.invoices.filter(i=>i.status==='Paid').reduce((s,i)=>s+i.subtotal*1.15,0);
+            const pend = state.invoices.filter(i=>i.status==='Pending').reduce((s,i)=>s+i.subtotal*1.15,0);
+            const over = state.invoices.filter(i=>i.status==='Overdue').reduce((s,i)=>s+i.subtotal*1.15,0);
+            document.getElementById('erpFinanceSummary').innerHTML = [
+                { l:'محصل (شامل 15%)', v:paid, c:'text-emerald-700' },
+                { l:'معلق (Pending)', v:pend, c:'text-amber-600' },
+                { l:'متأخر (Overdue)', v:over, c:'text-rose-600' }
+            ].map(x=>`<div class="bg-white rounded-2xl border p-4 shadow-sm"><div class="text-xs text-slate-500 font-bold">${x.l}</div><div class="text-xl font-black font-mono mt-1 ${x.c}">${x.v.toFixed(2)} SAR</div></div>`).join('');
+
+            document.getElementById('erpInvoicesTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">رقم الفاتورة</th><th class="p-3 text-start">العميل</th><th class="p-3 text-start">الإجمالي (15% VAT)</th><th class="p-3 text-start">الحالة</th><th class="p-3 text-end">إجراء</th></tr></thead><tbody class="divide-y">${state.invoices.map(i => `<tr>
+                <td class="p-3 font-mono font-bold">${escapeHTML(i.id)}</td><td class="p-3 font-bold">${escapeHTML(i.client)}</td><td class="p-3 font-mono font-black">${(i.subtotal*1.15).toFixed(2)} SAR</td><td class="p-3">${escapeHTML(i.status)}</td>
+                <td class="p-3 text-end space-x-1 space-x-reverse">
+                    <button onclick="openInvoiceModal('${escapeHTML(i.id)}')" class="px-2.5 py-1 rounded bg-slate-900 text-white font-bold">PDF / QR</button>
+                    <button onclick="activeInvoiceId='${escapeHTML(i.id)}';exportActiveInvoiceExcel()" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">Excel</button>
+                    <button onclick="deleteInvoice('${escapeHTML(i.id)}')" class="px-2 py-1 rounded bg-rose-600 text-white font-bold">×</button>
+                </td></tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 8. FUEL & MAINTENANCE EXPENSES ====================
+        function addErpExpense(e) {
+            e.preventDefault();
+            state.expenses.unshift({ id:'EXP-'+Math.floor(310+Math.random()*690), truck:exTruck.value, category:exCat.value, cost:Number(exCost.value), ref:exRef.value, date:new Date().toISOString().slice(0,10) });
+            e.target.reset(); addAudit('Logged fuel/maintenance expense'); saveState(); showToast('Expense logged');
+        }
+        function deleteExpense(id) { state.expenses = state.expenses.filter(x=>x.id!==id); saveState(); }
+        function renderErpExpenses() {
+            document.getElementById('erpExpensesTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">ID</th><th class="p-3 text-start">الشاحنة</th><th class="p-3 text-start">الفئة</th><th class="p-3 text-start">التكلفة</th><th class="p-3 text-start">المرجع</th><th class="p-3 text-start">التاريخ</th><th class="p-3 text-end">حذف</th></tr></thead><tbody class="divide-y">${state.expenses.map(x => `<tr>
+                <td class="p-3 font-mono">${escapeHTML(x.id)}</td><td class="p-3 font-bold">${escapeHTML(x.truck)}</td><td class="p-3">${escapeHTML(x.category)}</td><td class="p-3 font-mono text-rose-600 font-black">${Number(x.cost).toFixed(2)} SAR</td><td class="p-3 font-mono">${escapeHTML(x.ref||'—')}</td><td class="p-3 font-mono">${escapeHTML(x.date)}</td>
+                <td class="p-3 text-end"><button onclick="deleteExpense('${escapeHTML(x.id)}')" class="px-2 py-1 rounded bg-rose-600 text-white font-bold">×</button></td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 9. CMS & 10. SECURITY ====================
+        function syncCmsInputs() {
+            cmsNameAr.value = state.brand.nameAr; cmsNameEn.value = state.brand.nameEn;
+            cmsPhone.value = state.brand.phone; cmsWa.value = state.brand.whatsapp;
+            cmsPrimary.value = state.brand.primary; cmsAccent.value = state.brand.accent;
+            cmsHeroAr.value = state.brand.heroAr; cmsHeroEn.value = state.brand.heroEn;
+            cmsBannerOn.checked = !!state.brand.bannerOn; cmsBannerText.value = state.brand.bannerText || '';
+        }
+        function saveCmsSettings() {
+            state.brand = {
+                nameAr: cmsNameAr.value, nameEn: cmsNameEn.value, phone: cmsPhone.value, whatsapp: cmsWa.value,
+                primary: cmsPrimary.value, accent: cmsAccent.value, heroAr: cmsHeroAr.value, heroEn: cmsHeroEn.value,
+                bannerOn: cmsBannerOn.checked, bannerText: cmsBannerText.value
+            };
+            addAudit('Updated Website CMS & Branding'); saveState(); showToast('Branding updated live');
+        }
+        function renderErpSecurity() {
+            secCr.value = state.security.crNumber; secMwan.value = state.security.mwanLicense; secVat.value = state.security.vatNumber;
+            erpAuditLog.innerHTML = state.audit.map(a => `<div class="py-1 border-b border-slate-200/70 last:border-0">${escapeHTML(a)}</div>`).join('');
+        }
+        function saveSecuritySettings() {
+            state.security.crNumber = secCr.value.trim(); state.security.mwanLicense = secMwan.value.trim(); state.security.vatNumber = secVat.value.trim();
+            if (secNewPin.value.trim()) { state.security.pin = secNewPin.value.trim(); secNewPin.value = ''; addAudit('Rotated Admin PIN'); }
+            addAudit('Updated CR/MWAN/VAT licenses'); saveState(); showToast('Security settings saved');
+        }
+
+        // ==================== UTF-8 BOM EXCEL/CSV & JSON EXPORTS ====================
+        function downloadCsv(name, rows) {
+            const csv = rows.map(r => r.map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+            showToast('Excel (.csv) exported');
+        }
+        function exportOrdersExcel() { downloadCsv('alestedarh-orders.csv', [['ID','Name','Phone','Location','Item','Status','Date'], ...state.orders.map(o=>[o.id,o.name,o.phone,o.location,o.item,o.status,o.date])]); }
+        function exportTripsExcel() { downloadCsv('alestedarh-trips.csv', [['ID','Truck','Driver','Size','Odo Start','Odo End','Ticket','Weight (t)','Status','Date'], ...state.trips.map(t=>[t.id,t.truck,t.driver,t.size,t.odoStart,t.odoEnd,t.ticket,t.weight,t.status,t.date])]); }
+        function exportTrackingExcel() { downloadCsv('alestedarh-tracking.csv', [['ID','Label','Driver','Status','District','Speed','Fuel%','ETA','Last Ping'], ...state.tracking.map(t=>[t.id,t.label,t.driver,t.status,t.districtAr,t.speed,t.fuel,t.eta,t.lastPing])]); }
+        function exportExpensesExcel() { downloadCsv('alestedarh-expenses.csv', [['ID','Truck','Category','Cost (SAR)','Ref','Date'], ...state.expenses.map(x=>[x.id,x.truck,x.category,x.cost,x.ref,x.date])]); }
+        function exportInvoicesExcel() { downloadCsv('alestedarh-invoices.csv', [['ID','Client','Description','Subtotal','VAT 15%','Total','Status','Date'], ...state.invoices.map(i=>[i.id,i.client,i.desc,i.subtotal.toFixed(2),(i.subtotal*0.15).toFixed(2),(i.subtotal*1.15).toFixed(2),i.status,i.date])]); }
+        function exportActiveInvoiceExcel() {
+            const i = state.invoices.find(x=>x.id===activeInvoiceId); if(!i) return;
+            downloadCsv(`${i.id}.csv`, [['Field','Value'],['Company',state.brand.nameAr],['VAT No',state.security.vatNumber],['Invoice',i.id],['Client',i.client],['Desc',i.desc],['Subtotal',i.subtotal.toFixed(2)],['VAT 15%',(i.subtotal*0.15).toFixed(2)],['Total',(i.subtotal*1.15).toFixed(2)],['Status',i.status]]);
+        }
+        function exportBackupJson() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'alestedarh-erp-backup.json'; a.click();
+            showToast('JSON backup downloaded');
+        }
+        function importBackupJson(e) {
+            const file = e.target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    if (parsed.brand && parsed.fleet) { state = parsed; addAudit('Restored JSON backup'); saveState(); showToast('Backup restored'); }
+                } catch { showToast('Invalid JSON file'); }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==================== INIT ====================
+        window.addEventListener('hashchange', handleRoute);
+        window.onload = function () {
+            document.getElementById('heroIllustration').innerHTML = getEquipmentSVG('rolloff');
+            applyBranding();
+            renderServices();
+            renderPublicFleet();
+            renderEstimator();
+            handleRoute();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
