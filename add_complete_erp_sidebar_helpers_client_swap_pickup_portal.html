@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الاستدارة للخدمات البيئية | Al-Estedarh For Environmental Services</title>
+    <meta name="description" content="شركة الاستدارة للخدمات البيئية في الرياض - تأجير حاويات الأنقاض والمخلفات، النقل البيئي، عقود المشاريع والشركات، ونظام إدارة الأسطول.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "شركة الاستدارة للخدمات البيئية | Al-Estedarh For Environmental Services",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Riyadh",
+        "addressRegion": "Al Mansourah",
+        "addressCountry": "SA"
+      },
+      "telephone": "+966580401010",
+      "areaServed": "Riyadh, Saudi Arabia"
+    }
+    </script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --brand-primary: #0f5132;
+            --brand-primary-dark: #0a3622;
+            --brand-accent: #10b981;
+            --brand-surface: #f8fafc;
+        }
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--brand-surface);
+            color: #0f172a;
+        }
+        .bg-brand-primary { background-color: var(--brand-primary); }
+        .text-brand-primary { color: var(--brand-primary); }
+        .border-brand-primary { border-color: var(--brand-primary); }
+        .bg-brand-accent { background-color: var(--brand-accent); }
+        .text-brand-accent { color: var(--brand-accent); }
+        .page-fade { animation: pageFade 0.25s ease-out; }
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Print / PDF Isolation for ZATCA Receipt & Commercial Proposal */
+        @media print {
+            body * { visibility: hidden !important; }
+            #invoiceModal:not(.hidden), #invoicePrintArea, #invoicePrintArea * { visibility: visible !important; }
+            #invoiceModal:not(.hidden) {
+                position: fixed !important;
+                inset: 0 !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            #proposalModal:not(.hidden), #proposalPrintArea, #proposalPrintArea * { visibility: visible !important; }
+            #proposalModal:not(.hidden) {
+                position: fixed !important;
+                inset: 0 !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- ==================== PUBLIC WEBSITE WRAPPER ==================== -->
+    <div id="publicShell" class="min-h-screen flex flex-col">
+        <!-- Maintenance / Announcement Banner -->
+        <div id="maintenanceBanner" class="hidden bg-amber-500 text-slate-950 text-center py-2 px-4 text-xs font-extrabold"></div>
+
+        <!-- Sticky Corporate Header -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-2xl bg-brand-primary flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <svg viewBox="0 0 40 40" class="w-7 h-7 fill-white">
+                            <path d="M9 8h11c7.5 0 13 5.2 13 12s-5.5 12-13 12H9V8zm6 5v14h5c4.2 0 7-3 7-7s-2.8-7-7-7h-5z"/>
+                            <path d="M10 26c0-6 4-10 10-10-1 5-4.5 9-10 10z" fill="#34d399"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <div id="hdrBrandName" class="font-black text-base sm:text-lg text-slate-900">شركة الاستدارة</div>
+                        <div id="hdrBrandSub" class="text-[11px] font-bold text-emerald-700">للخدمات البيئية</div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1 text-sm font-bold text-slate-700">
+                    <a href="#home" data-nav="home" class="nav-link px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navHome">الرئيسية</a>
+                    <a href="#about" data-nav="about" class="nav-link px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navAbout">عن الشركة</a>
+                    <a href="#services" data-nav="services" class="nav-link px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navServices">خدماتنا</a>
+                    <a href="#fleet" data-nav="fleet" class="nav-link px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navFleet">الأسطول</a>
+                    <a href="#estimator" data-nav="estimator" class="nav-link px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navEstimator">الحاسبة</a>
+                    <a href="#verify" data-nav="verify" class="nav-link px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navVerify">التحقق</a>
+                    <a href="#driver" data-nav="driver" class="nav-link px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navDriver">السائقون</a>
+                    <a href="#portal" data-nav="portal" class="nav-link px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">بوابة العملاء</a>
+                    <a href="#contact" data-nav="contact" class="nav-link px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition" data-i18n="navContact">اتصل بنا</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-black text-slate-800 transition">
+                        <span id="langToggleLabel">EN</span>
+                    </button>
+                    <a href="#admin" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition" title="ERP Admin">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="navAdmin">الإدارة</span>
+                    </a>
+                    <a href="#book" class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-accent hover:opacity-90 text-white text-xs font-black shadow-md transition">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span data-i18n="btnOrderNow">اطلب حاوية الآن</span>
+                    </a>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700" aria-label="Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-bold">
+                <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navHome">الرئيسية</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navAbout">عن الشركة</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navServices">خدماتنا</a>
+                <a href="#fleet" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navFleet">الأسطول والحاويات</a>
+                <a href="#estimator" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navEstimator">حاسبة الحجم</a>
+                <a href="#book" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl bg-emerald-50 text-emerald-900" data-i18n="btnOrderNow">اطلب حاوية الآن</a>
+                <a href="#verify" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navVerify">التحقق من البيان والسائق</a>
+                <a href="#driver" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navDriver">بوابة السائقين</a>
+                <a href="#portal" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50">بوابة العملاء (سحب/استبدال)</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-emerald-50" data-i18n="navContact">اتصل بنا</a>
+                <a href="#admin" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl bg-slate-900 text-white" data-i18n="navAdmin">لوحة الإدارة ERP</a>
+            </div>
+        </header>
+
+        <!-- PUBLIC PAGES CONTAINER -->
+        <main class="flex-1">
+            <!-- PAGE: HOME -->
+            <section id="page-home" class="public-page page-fade">
+                <div class="relative bg-gradient-to-br from-[#0a3622] via-[#0f5132] to-slate-900 text-white overflow-hidden">
+                    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#34d399 1px, transparent 1px); background-size: 26px 26px;"></div>
+                    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-extrabold">
+                                <i data-lucide="leaf" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="heroBadge">شريك معتمد للإدارة البيئية في الرياض</span>
+                            </span>
+                            <h1 id="heroHeadlineEl" class="text-3xl sm:text-5xl font-black leading-tight">شريكك الموثوق في إدارة النفايات والخدمات البيئية في الرياض</h1>
+                            <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed" data-i18n="heroSub">
+                                نوفر حاويات أنقاض البناء والمخلفات التجارية بمقاسات متعددة، شاحنات رول أوف وضاغطات حديثة، مع ترحيل نظامي إلى المرادم المعتمدة وبأسرع استجابة ميدانية.
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <a href="#book" class="px-6 py-3.5 rounded-2xl bg-brand-accent hover:opacity-90 text-white font-black text-sm shadow-lg flex items-center gap-2 transition">
+                                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                                    <span data-i18n="btnOrderNow">اطلب حاوية الآن</span>
+                                </a>
+                                <a href="#fleet" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm flex items-center gap-2 transition">
+                                    <i data-lucide="truck" class="w-4 h-4"></i>
+                                    <span data-i18n="heroCtaFleet">استعرض الأسطول والحاويات</span>
+                                </a>
+                                <button type="button" onclick="openProposalModal()" class="px-5 py-3.5 rounded-2xl bg-slate-950/50 hover:bg-slate-950/70 border border-white/15 text-emerald-200 font-bold text-sm flex items-center gap-2 transition">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                                    <span data-i18n="btnProposal">عرض سعر للشركات (PDF)</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-3xl p-6 space-y-5 shadow-2xl">
+                                <div class="w-full h-44 rounded-2xl bg-slate-900/60 flex items-center justify-center p-4" id="heroIllustration"></div>
+                                <div class="grid grid-cols-2 gap-3 text-center">
+                                    <div class="bg-white/10 rounded-2xl p-3">
+                                        <div class="text-2xl font-black text-emerald-300" id="statContainers">120+</div>
+                                        <div class="text-xs text-slate-200" data-i18n="stat1">حاوية جاهزة</div>
+                                    </div>
+                                    <div class="bg-white/10 rounded-2xl p-3">
+                                        <div class="text-2xl font-black text-emerald-300" id="statResponse">90 min</div>
+                                        <div class="text-xs text-slate-200" data-i18n="stat2">متوسط الوصول</div>
+                                    </div>
+                                    <div class="bg-white/10 rounded-2xl p-3">
+                                        <div class="text-2xl font-black text-emerald-300">24/7</div>
+                                        <div class="text-xs text-slate-200" data-i18n="stat3">خدمة ميدانية</div>
+                                    </div>
+                                    <div class="bg-white/10 rounded-2xl p-3">
+                                        <div class="text-2xl font-black text-emerald-300">100%</div>
+                                        <div class="text-xs text-slate-200" data-i18n="stat4">ترحيل نظامي</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Cards -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a href="#book" class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition group">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition"><i data-lucide="calendar-check" class="w-6 h-6"></i></div>
+                            <h3 class="text-lg font-black text-slate-900 mb-2" data-i18n="btnOrderNow">اطلب حاوية الآن</h3>
+                            <p class="text-sm text-slate-600" data-i18n="cardBookDesc">حجز إلكتروني من 4 خطوات مع تسعير فوري وضريبة 15%.</p>
+                        </a>
+                        <a href="#services" class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition group">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition"><i data-lucide="recycle" class="w-6 h-6"></i></div>
+                            <h3 class="text-lg font-black text-slate-900 mb-2" data-i18n="navServices">خدماتنا</h3>
+                            <p class="text-sm text-slate-600" data-i18n="cardServDesc">نقل أنقاض البناء، عقود الشركات، والضاغطات الدورية للمجمعات التجارية.</p>
+                        </a>
+                        <a href="#driver" class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition group">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition"><i data-lucide="smartphone" class="w-6 h-6"></i></div>
+                            <h3 class="text-lg font-black text-slate-900 mb-2" data-i18n="navDriver">بوابة السائقين</h3>
+                            <p class="text-sm text-slate-600" data-i18n="cardDriverDesc">متابعة الرحلات اليومية، العداد، وتذاكر المردم مباشرة من الجوال.</p>
+                        </a>
+                        <a href="#verify" class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition group">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                            <h3 class="text-lg font-black text-slate-900 mb-2" data-i18n="navVerify">التحقق والامتثال</h3>
+                            <p class="text-sm text-slate-600" data-i18n="cardVerifyDesc">تحقق من تذاكر المردم وهوية السائقين المعتمدين فوراً.</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE: ABOUT -->
+            <section id="page-about" class="public-page hidden page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+                <div class="text-center max-w-3xl mx-auto space-y-3">
+                    <span class="text-xs font-black text-emerald-700 uppercase tracking-wider" data-i18n="navAbout">عن الشركة</span>
+                    <h2 class="text-3xl font-black text-slate-900" data-i18n="aboutTitle">التزام بيئي يتماشى مع رؤية السعودية 2030</h2>
+                    <p class="text-slate-600 leading-relaxed" data-i18n="aboutLead">تأسست شركة الاستدارة للخدمات البيئية لتقديم حلول متكاملة لإدارة النفايات الإنشائية والتجارية في مدينة الرياض، بالاعتماد على أسطول حديث وسائقين مدربين وترحيل نظامي معتمد.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center"><i data-lucide="eye" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-black" data-i18n="visionTitle">رؤيتنا</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="visionText">أن نكون الخيار الأول لشركات المقاولات والمجمعات التجارية في الرياض للحلول البيئية المستدامة وإدارة النفايات.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center"><i data-lucide="target" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-black" data-i18n="missionTitle">رسالتنا</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="missionText">توفير خدمة سريعة وآمنة بأسعار تنافسية مع ضمان الامتثال الكامل لاشتراطات أمانة منطقة الرياض والمركز الوطني لإدارة النفايات (موان).</p>
+                    </div>
+                    <div class="bg-brand-primary text-white rounded-3xl p-7 shadow-md space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-black" data-i18n="complianceTitle">الامتثال والتراخيص</h3>
+                        <p class="text-sm text-emerald-100 leading-relaxed" data-i18n="complianceText">نصدر تذاكر التخلص النظامي من المرادم المعتمدة لجميع مشاريعنا، بما يضمن استيفاء متطلبات الاستلام البلدية.</p>
+                        <div class="pt-2 text-xs font-mono text-emerald-200" dir="ltr" id="aboutComplianceCodes">CR: 1010845210 | MWAN: MW-2026-0412</div>
+                        <button type="button" onclick="openProposalModal()" class="mt-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-black transition">عرض سعر للشركات (PDF)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE: SERVICES -->
+            <section id="page-services" class="public-page hidden page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h2 class="text-3xl font-black text-slate-900" data-i18n="servicesTitle">خدماتنا البيئية المتكاملة</h2>
+                        <p class="text-slate-600 mt-1" data-i18n="servicesSub">حلول مرنة للمنازل، مشاريع المقاولات، المصانع، والمجمعات التجارية في الرياض</p>
+                    </div>
+                    <button type="button" onclick="openProposalModal()" class="px-5 py-3 rounded-2xl bg-brand-primary text-white text-xs font-black flex items-center gap-2 shadow">
+                        <i data-lucide="file-text" class="w-4 h-4"></i> <span data-i18n="btnProposal">عرض سعر للشركات (PDF)</span>
+                    </button>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="servicesGrid"></div>
+                <div class="bg-slate-900 text-white rounded-3xl p-8 space-y-6">
+                    <h3 class="text-2xl font-black text-center" data-i18n="workflowTitle">آلية العمل في 4 خطوات بسيطة</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                        <div class="space-y-2"><div class="w-10 h-10 mx-auto rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center">1</div><div class="font-bold" data-i18n="step1">تحديد المقاس والموقع</div></div>
+                        <div class="space-y-2"><div class="w-10 h-10 mx-auto rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center">2</div><div class="font-bold" data-i18n="step2">توصيل الحاوية للمشروع</div></div>
+                        <div class="space-y-2"><div class="w-10 h-10 mx-auto rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center">3</div><div class="font-bold" data-i18n="step3">السحب والاستبدال السريع</div></div>
+                        <div class="space-y-2"><div class="w-10 h-10 mx-auto rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center">4</div><div class="font-bold" data-i18n="step4">التفريغ النظامي بالمردم</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE: FLEET CATALOG -->
+            <section id="page-fleet" class="public-page hidden page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h2 class="text-3xl font-black text-slate-900" data-i18n="fleetTitle">الأسطول والحاويات</h2>
+                        <p class="text-slate-600 mt-1" data-i18n="fleetSub">استعرض معداتنا المتاحة واطلبها مباشرة عبر الحجز الإلكتروني أو الواتساب</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setFleetFilter('all')" data-filter="all" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-brand-primary text-white" data-i18n="fltAll">الكل</button>
+                        <button onclick="setFleetFilter('skip')" data-filter="skip" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-white border border-slate-200 text-slate-700" data-i18n="fltSkip">حاويات سكيب</button>
+                        <button onclick="setFleetFilter('rolloff')" data-filter="rolloff" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-white border border-slate-200 text-slate-700" data-i18n="fltRolloff">رول أوف</button>
+                        <button onclick="setFleetFilter('compactor')" data-filter="compactor" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-white border border-slate-200 text-slate-700" data-i18n="fltComp">ضاغطات</button>
+                    </div>
+                </div>
+                <div id="publicFleetGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <!-- PAGE: ESTIMATOR -->
+            <section id="page-estimator" class="public-page hidden page-fade max-w-4xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-black text-slate-900" data-i18n="estTitle">حاسبة مقاس الحاوية المناسبة</h2>
+                    <p class="text-slate-600" data-i18n="estSub">أجب عن سؤالين لنقترح عليك أفضل حاوية لمشروعك</p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <label class="block text-sm font-black text-slate-800 mb-3" data-i18n="estQ1">1. نوع المشروع / المخلفات</label>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <button onclick="setEstProject('renovation')" id="estProj-renovation" class="est-proj-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm" data-i18n="estP1">ترميم منزل / فيلا</button>
+                            <button onclick="setEstProject('construction')" id="estProj-construction" class="est-proj-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm" data-i18n="estP2">مشروع بناء وهدم</button>
+                            <button onclick="setEstProject('commercial')" id="estProj-commercial" class="est-proj-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm" data-i18n="estP3">نفايات تجارية / دورية</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-black text-slate-800 mb-3" data-i18n="estQ2">2. حجم المخلفات التقديري</label>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <button onclick="setEstVolume('small')" id="estVol-small" class="est-vol-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm" data-i18n="estV1">صغير (أقل من 6 م³)</button>
+                            <button onclick="setEstVolume('medium')" id="estVol-medium" class="est-vol-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm" data-i18n="estV2">متوسط (6 - 15 م³)</button>
+                            <button onclick="setEstVolume('large')" id="estVol-large" class="est-vol-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm" data-i18n="estV3">كبير (أكثر من 15 م³)</button>
+                        </div>
+                    </div>
+                    <div id="estimatorResult" class="bg-slate-900 text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4"></div>
+                </div>
+            </section>
+
+            <!-- PAGE: 4-STEP ONLINE BOOKING WIZARD -->
+            <section id="page-book" class="public-page hidden page-fade max-w-4xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+                <div class="text-center space-y-2">
+                    <span class="text-xs font-black text-emerald-700 uppercase tracking-wider" data-i18n="bookTag">حجز إلكتروني فوري</span>
+                    <h2 class="text-3xl font-black text-slate-900" data-i18n="bookTitle">احجز حاويتك في 4 خطوات</h2>
+                    <p class="text-slate-600 text-sm" data-i18n="bookSub">تسعير تلقائي شامل ضريبة القيمة المضافة (15%) وإرسال مباشر لفريق التوزيع</p>
+                </div>
+
+                <!-- Stepper -->
+                <div class="grid grid-cols-4 gap-2 text-center text-xs font-black" id="bookStepper">
+                    <div data-step="1" class="book-step-pill py-2.5 px-2 rounded-xl bg-brand-primary text-white">1. المقاس</div>
+                    <div data-step="2" class="book-step-pill py-2.5 px-2 rounded-xl bg-white border text-slate-500">2. المدة</div>
+                    <div data-step="3" class="book-step-pill py-2.5 px-2 rounded-xl bg-white border text-slate-500">3. الموقع</div>
+                    <div data-step="4" class="book-step-pill py-2.5 px-2 rounded-xl bg-white border text-slate-500">4. التأكيد</div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                    <div id="bookStep1" class="book-step space-y-4">
+                        <h3 class="font-black text-lg text-slate-900">اختر مقاس الحاوية أو الخدمة</h3>
+                        <div class="grid sm:grid-cols-2 gap-3" id="bookSizeOptions"></div>
+                    </div>
+                    <div id="bookStep2" class="book-step hidden space-y-4">
+                        <h3 class="font-black text-lg text-slate-900">اختر مدة الإيجار</h3>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="selectBookDays(10)" data-days="10" class="book-days-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-black text-sm">10 أيام (قياسي)</button>
+                            <button type="button" onclick="selectBookDays(20)" data-days="20" class="book-days-btn p-4 rounded-2xl border-2 border-slate-200 font-black text-sm">20 يوم (خصم 10%)</button>
+                            <button type="button" onclick="selectBookDays(30)" data-days="30" class="book-days-btn p-4 rounded-2xl border-2 border-slate-200 font-black text-sm">30 يوم (عقد شهري -18%)</button>
+                        </div>
+                    </div>
+                    <div id="bookStep3" class="book-step hidden space-y-4">
+                        <h3 class="font-black text-lg text-slate-900">موقع التسليم في الرياض وبيانات التواصل</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input id="bName" required placeholder="الاسم الكامل / اسم الشركة" class="px-4 py-3 rounded-xl border text-sm">
+                            <input id="bPhone" required placeholder="رقم الجوال (05XXXXXXXX)" dir="ltr" class="px-4 py-3 rounded-xl border text-sm">
+                            <select id="bDistrict" class="px-4 py-3 rounded-xl border text-sm bg-white">
+                                <option value="حي المنصورة">حي المنصورة (Al Mansourah)</option>
+                                <option value="حي العليا">حي العليا (Olaya)</option>
+                                <option value="حي الملقا">حي الملقا (Al Malqa)</option>
+                                <option value="حي السلي - مخرج 18">حي السلي - مخرج 18 (Sulay)</option>
+                                <option value="المدينة الصناعية الثانية">المدينة الصناعية الثانية</option>
+                            </select>
+                            <input id="bStreet" required placeholder="الشارع / المعلم القريب" class="px-4 py-3 rounded-xl border text-sm">
+                            <input id="bCoords" placeholder="إحداثيات GPS أو رابط الموقع (اختياري)" dir="ltr" class="px-4 py-3 rounded-xl border text-sm">
+                            <select id="bSlot" class="px-4 py-3 rounded-xl border text-sm bg-white">
+                                <option value="Morning (07:00 - 11:00)">الفترة الصباحية (07:00 - 11:00)</option>
+                                <option value="Afternoon (12:00 - 16:00)">الفترة الظهيرة (12:00 - 16:00)</option>
+                                <option value="Evening (17:00 - 22:00)">الفترة المسائية (17:00 - 22:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="bookStep4" class="book-step hidden space-y-4">
+                        <h3 class="font-black text-lg text-slate-900">ملخص الطلب والضريبة (15% ZATCA)</h3>
+                        <div id="bookSummaryBox" class="bg-slate-50 rounded-2xl border p-5 space-y-2 text-sm"></div>
+                        <div id="bookConfirmedBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
+                            <div class="font-black text-emerald-900 text-base" id="bookConfirmRef"></div>
+                            <button type="button" id="bookConfirmWaBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs">إرسال تأكيد الحجز عبر واتساب</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t">
+                        <button type="button" id="bookPrevBtn" onclick="bookPrevStep()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-black text-slate-700 disabled:opacity-40" disabled>السابق</button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="bookNextBtn" onclick="bookNextStep()" class="px-6 py-2.5 rounded-xl bg-brand-primary text-white text-xs font-black">التالي</button>
+                            <button type="button" id="bookSubmitBtn" onclick="submitBookingWizard()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">تأكيد وإرسال الطلب</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE: PUBLIC MANIFEST & DRIVER VERIFICATION -->
+            <section id="page-verify" class="public-page hidden page-fade max-w-4xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+                <div class="text-center space-y-2">
+                    <span class="text-xs font-black text-emerald-700 uppercase tracking-wider" data-i18n="verifyTag">بوابة الامتثال والتحقق</span>
+                    <h2 class="text-3xl font-black text-slate-900" data-i18n="verifyTitle">التحقق من بيان النقل والسائق المعتمد</h2>
+                    <p class="text-slate-600 text-sm" data-i18n="verifySub">أدخل رقم تذكرة المردم / الرحلة (مثال: TRP-901 أو LF-88421) أو اسم/كود السائق (مثال: خالد العتيبي أو TRK-01)</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+                    <form onsubmit="runPublicVerification(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input id="verifyQuery" required placeholder="رقم الرحلة / تذكرة المردم / السائق / الشاحنة..." class="flex-1 px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-brand-primary text-white font-black text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="search-check" class="w-4 h-4"></i> تحقق الآن
+                        </button>
+                    </form>
+                    <div id="verifyResultBox" class="space-y-3 text-sm"></div>
+                </div>
+            </section>
+
+            <!-- PAGE: DRIVER MOBILE WORKSPACE (#driver) -->
+            <section id="page-driver" class="public-page hidden page-fade max-w-3xl mx-auto px-4 sm:px-6 py-14 space-y-6">
+                <div class="bg-slate-950 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-black text-emerald-400 uppercase">Field Driver Mode</span>
+                        <h2 class="text-2xl font-black mt-1">مسار السائق الميداني اليومي</h2>
+                        <p class="text-xs text-slate-400 mt-1">تحديث حالة التوقفات، قراءة العداد، وتذاكر المردم مباشرة</p>
+                    </div>
+                    <a href="#admin" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">دخول بوابة الموظفين</a>
+                </div>
+                <div id="driverStopsList" class="space-y-3"></div>
+                <div id="driverTripsList" class="space-y-3"></div>
+            </section>
+
+            <!-- PAGE: CLIENT / CONTRACTOR SELF-SERVICE PORTAL (#portal) -->
+            <section id="page-portal" class="public-page hidden page-fade max-w-4xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+                <div class="text-center space-y-2">
+                    <span class="text-xs font-black text-emerald-700 uppercase tracking-wider">Client Self-Service</span>
+                    <h2 class="text-3xl font-black text-slate-900">بوابة العملاء — طلب سحب أو استبدال حاوية</h2>
+                    <p class="text-slate-600 text-sm">ابحث برقم الطلب (مثل ORD-2401) أو رقم الجوال لمتابعة الحاويات وطلب السحب أو الاستبدال فوراً</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+                    <form onsubmit="lookupClientOrders(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input id="portalQuery" required placeholder="رقم الطلب (ORD-2401) أو رقم الجوال (05XXXXXXXX)..." class="flex-1 px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-brand-primary text-white font-black text-sm">بحث</button>
+                    </form>
+                    <div id="portalResults" class="space-y-3 text-sm"></div>
+                </div>
+            </section>
+
+            <!-- PAGE: CONTACT -->
+            <section id="page-contact" class="public-page hidden page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-900" data-i18n="contactTitle">اطلب عرض سعر أو حاوية الآن</h2>
+                            <p class="text-sm text-slate-600 mt-1" data-i18n="contactSub">يصل طلبك فوراً إلى لوحة التحكم الخاصة بالتشغيل والتوزيع</p>
+                        </div>
+                        <form onsubmit="submitPublicQuote(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <input id="qName" required placeholder="الاسم الكامل / اسم الشركة" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <input id="qPhone" required placeholder="رقم الجوال (05XXXXXXXX)" dir="ltr" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <input id="qLocation" required placeholder="الحي / موقع المشروع في الرياض" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <select id="qItem" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <option value="Skip Bin 12 yd">حاوية سكيب 12 ياردة</option>
+                                    <option value="Skip Bin 6 yd">حاوية سكيب 6 ياردة</option>
+                                    <option value="Roll-Off 20 yd">حاوية رول أوف 20 ياردة</option>
+                                    <option value="Roll-Off 30 yd">حاوية رول أوف 30 ياردة</option>
+                                    <option value="Compactor Truck">عقد ضاغطة خلفية</option>
+                                </select>
+                            </div>
+                            <textarea id="qNotes" rows="3" placeholder="ملاحظات إضافية (نوع الأنقاض، عدد السحبات...)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-primary hover:opacity-95 text-white font-black text-sm shadow-md transition" data-i18n="btnSendQuote">إرسال الطلب</button>
+                        </form>
+                    </div>
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-brand-primary text-white rounded-3xl p-7 space-y-5 shadow-md">
+                            <h3 class="text-xl font-black" data-i18n="contactInfoTitle">بيانات التواصل المباشر</h3>
+                            <div class="space-y-4 text-sm">
+                                <a id="contactPhoneLink" href="tel:0580401010" class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 hover:bg-white/20 transition">
+                                    <i data-lucide="phone" class="w-5 h-5 text-emerald-300"></i>
+                                    <span dir="ltr" class="font-mono font-bold text-base" id="contactPhoneText">0580401010</span>
+                                </a>
+                                <button onclick="openWhatsAppGeneral()" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    <span data-i18n="btnWhatsapp">تواصل عبر واتساب</span>
+                                </button>
+                                <button type="button" onclick="openProposalModal()" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-black transition">
+                                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                                    <span data-i18n="btnProposal">عرض سعر للشركات (PDF)</span>
+                                </button>
+                                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10">
+                                    <i data-lucide="clock" class="w-5 h-5 text-emerald-300"></i>
+                                    <span data-i18n="workingHours">السبت - الخميس: 6:00 ص – 11:00 م</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-emerald-300"></i>
+                                    <span data-i18n="serviceArea">الرياض، حي المنصورة وكافة أحياء العاصمة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-slate-400 py-10 px-4 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+                <div>© 2026 <strong class="text-white" id="footerBrandName">شركة الاستدارة للخدمات البيئية</strong> — <span data-i18n="footerRights">جميع الحقوق محفوظة</span></div>
+                <div class="flex flex-wrap items-center gap-4">
+                    <span dir="ltr" class="font-mono text-slate-500" id="footerCrMwan">CR: 1010845210 | MWAN: MW-2026-0412</span>
+                    <a href="#driver" class="text-slate-300 hover:text-white font-bold" data-i18n="navDriver">السائقون</a>
+                    <a href="#verify" class="text-slate-300 hover:text-white font-bold" data-i18n="navVerify">التحقق</a>
+                    <a href="#admin" class="text-emerald-400 hover:underline font-bold">ERP Admin</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== ADMIN PIN GATE ==================== -->
+    <div id="adminLoginView" class="hidden min-h-screen bg-slate-950 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 max-w-md w-full space-y-6 shadow-2xl text-white">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="shield-check" class="w-7 h-7"></i>
+                </div>
+                <h1 class="text-xl font-black">بوابة الإدارة والموظفين (RBAC)</h1>
+                <p class="text-xs text-slate-400">تسجيل الدخول بالصلاحيات المحددة (Executive / Dispatcher / Finance / Employee)</p>
+                <div class="text-[11px] text-emerald-400 font-mono bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 text-start space-y-1" dir="ltr">
+                    <div>exec.admin / 2026 (Executive)</div>
+                    <div>dispatch.riyadh / disp2026 (Dispatcher)</div>
+                    <div>finance.zatca / fin2026 (Finance)</div>
+                    <div>staff.field / emp2026 (Employee)</div>
+                </div>
+            </div>
+            <div id="loginLockBanner" class="hidden p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs font-bold text-center"></div>
+            <form onsubmit="unlockErp(event)" class="space-y-3">
+                <input id="adminUsernameInput" type="text" required dir="ltr" placeholder="Username (e.g. exec.admin or staff.field)" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-700 text-sm font-mono text-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                <input id="adminPinInput" type="password" required placeholder="Access Code / PIN" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-700 text-center text-base tracking-widest font-mono text-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                <button type="submit" id="adminLoginBtn" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm transition">دخول آمن للنظام</button>
+            </form>
+            <a href="#home" class="block text-center text-xs text-slate-400 hover:text-white transition">← العودة للموقع الرئيسي</a>
+        </div>
+    </div>
+
+    <!-- ==================== FULL-SCREEN ERP ADMIN PORTAL ==================== -->
+    <div id="erpShell" class="hidden min-h-screen bg-slate-100 flex">
+        <!-- Dark Slate Sidebar -->
+        <aside id="erpSidebar" class="fixed lg:sticky top-0 inset-y-0 start-0 z-30 w-64 bg-slate-950 text-slate-300 flex flex-col justify-between p-4 border-e border-slate-800 -translate-x-full lg:translate-x-0 transition-transform duration-200">
+            <div class="space-y-6 overflow-y-auto">
+                <div class="flex items-center justify-between px-2 pt-1">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black">D</div>
+                        <div class="leading-tight">
+                            <div class="text-sm font-black text-white">الاستدارة ERP</div>
+                            <div id="erpActiveRoleBadge" class="text-[10px] text-emerald-400 font-bold" data-i18n="erpSub">نظام إدارة الشركة</div>
+                        </div>
+                    </div>
+                    <button onclick="toggleErpSidebar()" class="lg:hidden text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+
+                <nav class="space-y-1">
+                    <button onclick="switchErpModule('employee')" data-erp="employee" data-perm="employee_desk" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="briefcase" class="w-4 h-4"></i><span>مساحة الموظف</span></span>
+                    </button>
+                    <button onclick="switchErpModule('overview')" data-erp="overview" data-perm="overview" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span data-i18n="erpOverview">لوحة القيادة</span></span>
+                    </button>
+                    <button onclick="switchErpModule('tracking')" data-erp="tracking" data-perm="tracking" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="radar" class="w-4 h-4"></i><span data-i18n="erpTracking">متابعة الشاحنات</span></span>
+                    </button>
+                    <button onclick="switchErpModule('orders')" data-erp="orders" data-perm="orders" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i><span data-i18n="erpOrders">الطلبات والتوزيع</span></span>
+                        <span id="erpOrdersBadge" class="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">0</span>
+                    </button>
+                    <button onclick="switchErpModule('trips')" data-erp="trips" data-perm="trips" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="route" class="w-4 h-4"></i><span data-i18n="erpTrips">أوراق الرحلات</span></span>
+                    </button>
+                    <button onclick="switchErpModule('fleet')" data-erp="fleet" data-perm="fleet" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="truck" class="w-4 h-4"></i><span data-i18n="erpFleet">الأسطول والحاويات</span></span>
+                    </button>
+                    <button onclick="switchErpModule('hr')" data-erp="hr" data-perm="hr" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4"></i><span data-i18n="erpHr">السائقون والموظفون</span></span>
+                    </button>
+                    <button onclick="switchErpModule('finance')" data-erp="finance" data-perm="finance" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="receipt" class="w-4 h-4"></i><span data-i18n="erpFinance">المالية والفواتير</span></span>
+                        <span id="erpInvBadge" class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-mono">0</span>
+                    </button>
+                    <button onclick="switchErpModule('expenses')" data-erp="expenses" data-perm="expenses" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="fuel" class="w-4 h-4"></i><span data-i18n="erpExpenses">الوقود والصيانة</span></span>
+                    </button>
+                    <div class="pt-2 pb-1 px-3 text-[10px] font-black uppercase tracking-wider text-slate-500" data-i18n="erpGroupSite">الموقع والنظام</div>
+                    <button onclick="switchErpModule('cms')" data-erp="cms" data-perm="cms" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="palette" class="w-4 h-4"></i><span data-i18n="erpCms">إدارة الموقع والهوية</span></span>
+                    </button>
+                    <button onclick="switchErpModule('security')" data-erp="security" data-perm="security" class="erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+                        <i data-lucide="lock" class="w-4 h-4"></i><span data-i18n="erpSecurity">التراخيص والأمان</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="space-y-2 pt-4 border-t border-slate-800">
+                <div id="erpSessionMeta" class="px-2 text-[10px] font-mono text-slate-400 truncate"></div>
+                <a href="#home" onclick="stopTrackingSim()" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> عرض الموقع
+                </a>
+                <button onclick="lockErp('manual')" class="w-full py-2 px-3 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i> قفل / خروج
+                </button>
+            </div>
+        </aside>
+
+        <!-- ERP Main Content -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Command Bar -->
+            <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleErpSidebar()" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700"><i data-lucide="menu" class="w-5 h-5"></i></button>
+                    <h1 id="erpModuleTitle" class="font-black text-base sm:text-lg text-slate-900">لوحة القيادة</h1>
+                    <span id="erpUserChip" class="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-slate-900 text-emerald-300 text-[11px] font-mono"></span>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <span id="cloudStatusBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border">LocalStorage Active</span>
+                    <input id="erpSearchInput" oninput="renderCurrentErpModule()" placeholder="بحث سريع..." class="hidden sm:block px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs w-48 lg:w-64 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-black hover:bg-slate-50" id="erpLangBtn">EN</button>
+                </div>
+            </header>
+
+            <!-- ERP Modules Viewport -->
+            <div class="p-4 sm:p-6 space-y-6 flex-1 overflow-y-auto">
+                <!-- 0. EMPLOYEE WORKSPACE (RESTRICTED STAFF VIEW) -->
+                <div id="erp-employee" class="erp-module hidden space-y-5">
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs text-emerald-400 font-black">Employee Restricted Workspace</div>
+                            <h2 class="text-xl font-black mt-1" id="empWelcomeTitle">مساحة الموظف الميداني</h2>
+                            <p class="text-xs text-slate-300 mt-1">صلاحيات محدودة: المهام المسندة، تسجيل الرحلات، التحقق من البيانات، وتوفر المعدات فقط (بدون فواتير أو رواتب أو إعدادات).</p>
+                        </div>
+                        <a href="#driver" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">فتح وضع السائق (#driver)</a>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-2xl border p-5 space-y-3">
+                            <h3 class="font-black text-sm text-slate-900">مهام التوزيع والرحلات النشطة</h3>
+                            <div id="empTasksList" class="space-y-2 text-xs"></div>
+                        </div>
+                        <div class="bg-white rounded-2xl border p-5 space-y-3">
+                            <h3 class="font-black text-sm text-slate-900">تسجيل حضور / إغلاق رحلة سريعة</h3>
+                            <form onsubmit="submitEmployeeCheckIn(event)" class="space-y-3">
+                                <select id="empTripSelect" class="w-full px-3 py-2.5 rounded-xl border text-xs bg-white"></select>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input id="empOdoEnd" type="number" required placeholder="العداد النهائي (km)" class="px-3 py-2.5 rounded-xl border text-xs">
+                                    <input id="empTicket" required placeholder="رقم تذكرة المردم" class="px-3 py-2.5 rounded-xl border text-xs">
+                                </div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">تأكيد إغلاق الرحلة</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1. OVERVIEW -->
+                <div id="erp-overview" class="erp-module space-y-6">
+                    <div id="erpKpiGrid" class="grid sm:grid-cols-2 xl:grid-cols-5 gap-4"></div>
+                    <div id="erpRenewalAlerts" class="space-y-2"></div>
+                    <div class="grid lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-black text-slate-900 text-sm">الإيرادات مقابل المصروفات الشهرية (ر.س)</h2>
+                                <span class="text-[11px] text-slate-400">آخر 6 أشهر</span>
+                            </div>
+                            <div id="erpMonthlyChart" class="h-52 flex items-end justify-between gap-3 pt-4 px-2"></div>
+                        </div>
+                        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <h2 class="font-black text-slate-900 text-sm">أحدث الطلبات والتوزيعات</h2>
+                            <div id="erpRecentOrders" class="space-y-2.5 text-xs"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. LIVE TRUCK TRACKING -->
+                <div id="erp-tracking" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-base font-black text-slate-900 flex items-center gap-2"><i data-lucide="radar" class="w-5 h-5 text-emerald-600"></i> رادار متابعة الشاحنات والحاويات (الرياض)</h2>
+                            <p class="text-xs text-slate-500">تتبع مباشر للسرعة، الوقود، الوقت المتوقع للوصول، وسجل الرحلات</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <select id="trackStatusFilter" onchange="renderErpTracking()" class="px-3 py-2 rounded-xl border text-xs font-bold bg-slate-50">
+                                <option value="all">كل الحالات</option>
+                                <option value="En Route">في الطريق (En Route)</option>
+                                <option value="Loading">تحميل (Loading)</option>
+                                <option value="Dumping">تفريغ (Dumping)</option>
+                                <option value="Idle">متوقف (Idle)</option>
+                                <option value="Maintenance">صيانة (Maintenance)</option>
+                            </select>
+                            <button onclick="toggleLiveSimulation()" id="simToggleBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black flex items-center gap-1.5">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i><span id="simToggleLabel">تشغيل التتبع الحي</span>
+                            </button>
+                            <button onclick="pingAllTrucks(false)" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-black">تحديث GPS</button>
+                            <button onclick="exportTrackingExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير Excel</button>
+                        </div>
+                    </div>
+                    <div class="grid lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-8 bg-slate-950 rounded-3xl p-4 border border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between text-xs text-slate-300 px-2">
+                                <span class="font-bold text-white">Riyadh Telemetry Grid</span>
+                                <span id="trackLastPingLabel" class="font-mono text-emerald-400">Live</span>
+                            </div>
+                            <svg id="riyadhTrackSvg" viewBox="0 0 800 420" class="w-full h-[340px] sm:h-[400px] rounded-2xl bg-slate-900">
+                                <defs>
+                                    <pattern id="rGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/></pattern>
+                                </defs>
+                                <rect width="800" height="420" fill="url(#rGrid)"/>
+                                <path d="M 400 10 L 400 410" stroke="#334155" stroke-width="5" stroke-dasharray="10 6"/>
+                                <path d="M 20 210 L 780 210" stroke="#334155" stroke-width="5" stroke-dasharray="10 6"/>
+                                <rect x="180" y="65" width="440" height="290" rx="44" fill="none" stroke="#0f5132" stroke-width="3" opacity="0.7"/>
+                                <text x="412" y="42" fill="#94a3b8" font-size="12" font-weight="700">Al Malqa / الملقا</text>
+                                <text x="412" y="200" fill="#cbd5e1" font-size="12" font-weight="700">Olaya / العليا</text>
+                                <text x="412" y="335" fill="#34d399" font-size="12" font-weight="800">Al Mansourah / المنصورة</text>
+                                <text x="640" y="255" fill="#94a3b8" font-size="12" font-weight="700">Sulay Exit 18 / السلي</text>
+                                <text x="615" y="385" fill="#94a3b8" font-size="12" font-weight="700">2nd Industrial / الصناعية 2</text>
+                                <g id="trackRoutesLayer"></g>
+                                <g id="trackPinsLayer"></g>
+                            </svg>
+                        </div>
+                        <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+                            <div id="trackInspectorCard" class="space-y-4"></div>
+                            <div class="border-t pt-3 space-y-1.5">
+                                <div class="text-xs font-black text-slate-700">سجل الرحلة (Route Log)</div>
+                                <div id="trackRouteLog" class="max-h-36 overflow-y-auto text-[11px] font-mono bg-slate-50 p-2.5 rounded-xl border space-y-1"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpTrackingTable"></div>
+                </div>
+
+                <!-- 3. ORDERS & DISPATCH CRM -->
+                <div id="erp-orders" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <h2 class="font-black text-slate-900">إضافة طلب / ترحيل جديد</h2>
+                            <button onclick="exportOrdersExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير Excel</button>
+                        </div>
+                        <form onsubmit="addErpOrder(event)" class="grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <input id="oName" required placeholder="اسم العميل" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="oPhone" required placeholder="رقم الجوال" dir="ltr" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="oLocation" required placeholder="الموقع / الحي" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="oItem" required placeholder="نوع الحاوية" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="oDueDate" type="date" class="px-3 py-2.5 rounded-xl border text-xs" title="تاريخ انتهاء الإيجار / السحب">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">إضافة الطلب</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpOrdersTable"></div>
+                </div>
+
+                <!-- 4. DRIVER CHECK-IN & TRIP SHEETS -->
+                <div id="erp-trips" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <h2 class="font-black text-slate-900">أوراق الرحلات وتسجيل السائقين (Trip Sheets)</h2>
+                            <button onclick="exportTripsExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير Excel</button>
+                        </div>
+                        <form onsubmit="addErpTrip(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <input id="trTruck" required placeholder="الشاحنة (مثال: TRK-01)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trDriver" required placeholder="اسم السائق" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trSize" required placeholder="مقاس الحاوية" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trOdoStart" type="number" required placeholder="العداد عند البداية (km)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trOdoEnd" type="number" placeholder="العداد عند النهاية (km)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trTicket" placeholder="رقم تذكرة المردم" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="trWeight" type="number" step="0.1" placeholder="الوزن (طن)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">تسجيل رحلة</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpTripsTable"></div>
+                </div>
+
+                <!-- 5. FLEET & CONTAINERS -->
+                <div id="erp-fleet" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <h2 class="font-black text-slate-900">إضافة معدة / حاوية جديدة للأسطول</h2>
+                        <form onsubmit="addErpFleet(event)" class="grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <input id="fTitleAr" required placeholder="الاسم (عربي)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="fTitleEn" required placeholder="Name (EN)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <select id="fCat" class="px-3 py-2.5 rounded-xl border text-xs bg-white">
+                                <option value="skip">حاوية سكيب</option>
+                                <option value="rolloff">رول أوف</option>
+                                <option value="compactor">ضاغطة</option>
+                            </select>
+                            <input id="fPrice" type="number" required placeholder="السعر اليومي (ر.س)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="fImg" placeholder="رابط صورة (اختياري)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">حفظ في الأسطول</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpFleetTable"></div>
+                </div>
+
+                <!-- 6. DRIVERS & HR -->
+                <div id="erp-hr" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <h2 class="font-black text-slate-900">إضافة سائق / موظف</h2>
+                        <form onsubmit="addErpDriver(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <input id="dName" required placeholder="الاسم" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="dPhone" required placeholder="الجوال" dir="ltr" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="dTruck" placeholder="الشاحنة المسندة" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="dExpiry" type="date" required class="px-3 py-2.5 rounded-xl border text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">إضافة سائق</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpHrTable"></div>
+                </div>
+
+                <!-- 7. INVOICES & FINANCE (AGING RECEIVABLES + ZATCA 15% VAT + QR + PDF + EXCEL) -->
+                <div id="erp-finance" class="erp-module hidden space-y-5">
+                    <div id="erpFinanceSummary" class="grid sm:grid-cols-3 gap-4"></div>
+                    <div id="erpAgingBuckets" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <h2 class="font-black text-slate-900">إنشاء فاتورة ضريبية (15% ضريبة القيمة المضافة - ZATCA)</h2>
+                            <button onclick="exportInvoicesExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير سجل الفواتير Excel</button>
+                        </div>
+                        <form onsubmit="addErpInvoice(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <input id="invClient" required placeholder="اسم العميل / الشركة" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="invDesc" required placeholder="البيان (مثال: حاوية 12 ياردة)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="invSub" type="number" step="0.01" required placeholder="المبلغ قبل الضريبة" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <select id="invStatus" class="px-3 py-2.5 rounded-xl border text-xs bg-white">
+                                <option value="Paid">مدفوعة (Paid)</option>
+                                <option value="Pending">معلقة (Pending)</option>
+                                <option value="Overdue">متأخرة (Overdue)</option>
+                            </select>
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">إصدار الفاتورة</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpInvoicesTable"></div>
+                </div>
+
+                <!-- 8. FUEL & MAINTENANCE EXPENSE TRACKER -->
+                <div id="erp-expenses" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-3">
+                            <h2 class="font-black text-slate-900">مصروفات الوقود والصيانة (Fuel & Maintenance)</h2>
+                            <button onclick="exportExpensesExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تصدير Excel</button>
+                        </div>
+                        <form onsubmit="addErpExpense(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <input id="exTruck" required placeholder="الشاحنة (TRK-01)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <select id="exCat" class="px-3 py-2.5 rounded-xl border text-xs bg-white">
+                                <option value="Diesel">ديزل / وقود</option>
+                                <option value="Oil Change">تغيير زيت</option>
+                                <option value="Tires">إطارات</option>
+                                <option value="Hydraulics">هيدروليك</option>
+                                <option value="Spare Parts">قطع غيار</option>
+                            </select>
+                            <input id="exCost" type="number" step="0.01" required placeholder="التكلفة (ر.س)" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <input id="exRef" placeholder="رقم الإيصال" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-black">تسجيل مصروف</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" id="erpExpensesTable"></div>
+                </div>
+
+                <!-- 9. WEBSITE CMS & BRANDING -->
+                <div id="erp-cms" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <h2 class="font-black text-slate-900">تعديل بيانات الموقع والهوية الحية</h2>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div><label class="text-xs font-bold text-slate-600">اسم الشركة (عربي)</label><input id="cmsNameAr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div><label class="text-xs font-bold text-slate-600">Company Name (EN)</label><input id="cmsNameEn" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div><label class="text-xs font-bold text-slate-600">رقم الهاتف</label><input id="cmsPhone" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div><label class="text-xs font-bold text-slate-600">رقم الواتساب (دولي)</label><input id="cmsWa" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div><label class="text-xs font-bold text-slate-600">اللون الأساسي</label><input id="cmsPrimary" type="color" class="w-full mt-1 h-10 rounded-xl border"></div>
+                            <div><label class="text-xs font-bold text-slate-600">اللون الثانوي</label><input id="cmsAccent" type="color" class="w-full mt-1 h-10 rounded-xl border"></div>
+                            <div class="sm:col-span-2 lg:col-span-3"><label class="text-xs font-bold text-slate-600">العنوان الرئيسي (عربي)</label><input id="cmsHeroAr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div class="sm:col-span-2 lg:col-span-3"><label class="text-xs font-bold text-slate-600">Hero Headline (EN)</label><input id="cmsHeroEn" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                            <div class="sm:col-span-2 lg:col-span-3 flex items-center gap-3 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                                <input id="cmsBannerOn" type="checkbox" class="w-4 h-4">
+                                <input id="cmsBannerText" placeholder="نص شريط التنبيه / الصيانة..." class="flex-1 px-3 py-2 rounded-lg border text-xs bg-white">
+                            </div>
+                        </div>
+                        <button onclick="saveCmsSettings()" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">حفظ وتطبيق التغييرات فوراً</button>
+                    </div>
+                </div>
+
+                <!-- 10. LICENSES, SEO, SECURITY & SUPABASE CLOUD SYNC -->
+                <div id="erp-security" class="erp-module hidden space-y-5">
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold">
+                        تنبيه أمني: المصادقة المحلية (PBKDF2/SHA-256 + قفل المحاولات + انتهاء الجلسة) تحمي الواجهة، ويجب ربطها بـ Supabase Auth + RLS للإنتاج الفعلي.
+                    </div>
+                    <div class="grid lg:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                            <h2 class="font-black text-slate-900">التراخيص والأمان</h2>
+                            <div class="space-y-3">
+                                <div><label class="text-xs font-bold text-slate-600">السجل التجاري (CR)</label><input id="secCr" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                                <div><label class="text-xs font-bold text-slate-600">ترخيص موان (MWAN)</label><input id="secMwan" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                                <div><label class="text-xs font-bold text-slate-600">الرقم الضريبي (VAT Number)</label><input id="secVat" dir="ltr" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs"></div>
+                                <div><label class="text-xs font-bold text-slate-600">مهلة الخمول للقفل التلقائي (دقائق)</label><input id="secIdleMins" type="number" min="1" max="120" class="w-full mt-1 px-3 py-2.5 rounded-xl border text-xs font-mono"></div>
+                                <button onclick="saveSecuritySettings()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-black">حفظ الإعدادات</button>
+                            </div>
+                            <div class="pt-4 border-t flex flex-wrap gap-2">
+                                <button onclick="exportBackupJson()" class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">تحميل نسخة احتياطية JSON</button>
+                                <label class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 border text-xs font-black cursor-pointer">
+                                    استعادة JSON <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+                            <h2 class="font-black text-slate-900">سجل العمليات والأمان (Audit & Auth Log)</h2>
+                            <div id="erpAuditLog" class="max-h-72 overflow-y-auto space-y-1.5 text-xs font-mono bg-slate-50 p-3 rounded-xl border"></div>
+                        </div>
+                    </div>
+
+                    <!-- Employee & Role Accounts Manager (RBAC) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <h2 class="font-black text-slate-900">إدارة حسابات الموظفين والصلاحيات (RBAC Users)</h2>
+                        <form onsubmit="addRbacUser(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <input id="uUsername" required dir="ltr" placeholder="username (e.g. ali.driver)" class="px-3 py-2.5 rounded-xl border text-xs font-mono">
+                            <input id="uName" required placeholder="الاسم الكامل" class="px-3 py-2.5 rounded-xl border text-xs">
+                            <select id="uRole" class="px-3 py-2.5 rounded-xl border text-xs bg-white font-bold">
+                                <option value="employee">employee (موظف ميداني)</option>
+                                <option value="dispatcher">dispatcher (عمليات وتوزيع)</option>
+                                <option value="finance">finance (محاسبة وزكاة)</option>
+                                <option value="executive">executive (إدارة تنفيذية)</option>
+                            </select>
+                            <input id="uPin" type="password" required minlength="4" placeholder="رمز الدخول / PIN" class="px-3 py-2.5 rounded-xl border text-xs font-mono">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">إضافة حساب</button>
+                        </form>
+                        <div id="rbacUsersTable" class="overflow-x-auto border rounded-2xl"></div>
+                    </div>
+
+                    <!-- Supabase Cloud Sync Setup + RLS Schema -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="font-black text-slate-900">إعداد المزامنة السحابية (Supabase)</h2>
+                            <button type="button" onclick="copySupabaseSql()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-black">نسخ SQL Schema</button>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <input id="sbUrl" dir="ltr" placeholder="https://xxxx.supabase.co" class="px-3 py-2.5 rounded-xl border text-xs font-mono">
+                            <input id="sbKey" dir="ltr" type="password" placeholder="Supabase Anon Key" class="px-3 py-2.5 rounded-xl border text-xs font-mono">
+                        </div>
+                        <button type="button" onclick="saveSupabaseConfig()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">حفظ إعدادات Supabase</button>
+                        <pre id="supabaseSqlBox" class="p-4 rounded-2xl bg-slate-950 text-emerald-300 text-[11px] font-mono overflow-x-auto">create table if not exists user_profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text unique not null,
+  full_name text not null,
+  role text not null check (role in ('executive','dispatcher','finance','employee')),
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table user_profiles enable row level security;
+create policy "users_read_own_profile" on user_profiles for select using (auth.uid() = id);
+create policy "exec_manage_profiles" on user_profiles for all using (
+  exists (select 1 from user_profiles p where p.id = auth.uid() and p.role = 'executive' and p.active)
+);
+
+create table if not exists orders (id text primary key, name text, phone text, location text, item text, status text, date text);
+create table if not exists fleet (id text primary key, title_ar text, title_en text, category text, capacity text, price numeric, status text, img text);
+create table if not exists drivers (id text primary key, name text, phone text, truck text, expiry text, status text);
+create table if not exists trips (id text primary key, truck text, driver text, size text, odo_start numeric, odo_end numeric, ticket text, weight text, status text, date text);
+create table if not exists invoices (id text primary key, client text, description text, subtotal numeric, status text, date text);
+create table if not exists expenses (id text primary key, truck text, category text, cost numeric, ref text, date text);
+alter table invoices enable row level security;
+create policy "finance_exec_invoices" on invoices for all using (
+  exists (select 1 from user_profiles p where p.id = auth.uid() and p.role in ('executive','finance') and p.active)
+);</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ZATCA PRINTABLE RECEIPT / INVOICE MODAL ==================== -->
+    <div id="invoiceModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200">
+            <div id="invoicePrintArea" class="p-8 space-y-6">
+                <div class="flex items-start justify-between gap-4 border-b pb-5">
+                    <div>
+                        <div class="text-2xl font-black text-emerald-900" id="invModalBrand"></div>
+                        <div class="text-xs text-slate-600 mt-1" dir="ltr">CR: <span id="invModalCr"></span> | MWAN: <span id="invModalMwan"></span></div>
+                        <div class="text-xs text-slate-600 font-mono" dir="ltr">VAT No: <span id="invModalVatNo"></span></div>
+                        <div class="text-xs text-slate-500 mt-0.5">الرياض، المملكة العربية السعودية • 0580401010</div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-end">
+                            <div class="text-sm font-black text-slate-900">فاتورة ضريبية مبسطة</div>
+                            <div class="text-xs font-mono text-slate-500" id="invModalNo"></div>
+                            <div class="text-xs font-mono text-slate-500" id="invModalDate"></div>
+                        </div>
+                        <div class="p-1.5 border rounded-xl bg-white" id="invModalQrBox" title="ZATCA Phase-1 TLV QR"></div>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border text-xs">
+                    <div><span class="text-slate-500">العميل:</span> <strong id="invModalClient" class="text-slate-900"></strong></div>
+                    <div><span class="text-slate-500">الحالة:</span> <strong id="invModalStatus"></strong></div>
+                    <div class="sm:col-span-2 text-[10px] font-mono text-slate-400 break-all" dir="ltr">ZATCA TLV Base64: <span id="invModalTlv"></span></div>
+                </div>
+                <table class="w-full text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-3 text-start">البيان / الخدمة</th>
+                            <th class="p-3 text-end">قبل الضريبة</th>
+                            <th class="p-3 text-end">الضريبة (15%)</th>
+                            <th class="p-3 text-end">الإجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3 font-bold" id="invModalDesc"></td>
+                            <td class="p-3 text-end font-mono" id="invModalSub"></td>
+                            <td class="p-3 text-end font-mono" id="invModalVat"></td>
+                            <td class="p-3 text-end font-mono font-black text-emerald-900" id="invModalTotal"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="grid grid-cols-2 gap-6 pt-6 text-xs text-slate-500">
+                    <div class="border-t border-dashed pt-2">توقيع المحاسب / الحسابات</div>
+                    <div class="border-t border-dashed pt-2 text-end">ختم الشركة / استلام العميل</div>
+                </div>
+            </div>
+            <div class="no-print px-6 py-4 bg-slate-50 border-t flex flex-wrap justify-end gap-2">
+                <button onclick="exportActiveInvoiceExcel()" class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black">Excel (.csv)</button>
+                <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black">طباعة / حفظ PDF</button>
+                <button onclick="closeInvoiceModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== COMMERCIAL PROPOSAL / QUOTE PDF MODAL ==================== -->
+    <div id="proposalModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200">
+            <div id="proposalPrintArea" class="p-8 space-y-6">
+                <div class="flex items-start justify-between border-b pb-5">
+                    <div>
+                        <div class="text-2xl font-black text-emerald-900" id="propBrand"></div>
+                        <div class="text-xs text-slate-500 mt-1">عرض أسعار فني ومالي — عقود المقاولات والخدمات البيئية (الرياض)</div>
+                        <div class="text-xs font-mono text-slate-500 mt-0.5" dir="ltr" id="propCodes"></div>
+                    </div>
+                    <div class="text-end text-xs font-mono text-slate-500">
+                        <div>REF: PROP-2026</div>
+                        <div>VAT: 15%</div>
+                    </div>
+                </div>
+                <table class="w-full text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-emerald-900 text-white">
+                            <th class="p-3 text-start">المعدة / الخدمة</th>
+                            <th class="p-3 text-start">السعة</th>
+                            <th class="p-3 text-end">السعر اليومي (قبل الضريبة)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="propFleetRows" class="divide-y"></tbody>
+                </table>
+                <div class="bg-slate-50 p-4 rounded-2xl border text-xs text-slate-600 space-y-1">
+                    <div class="font-black text-slate-900">الشروط والامتثال:</div>
+                    <div>• يشمل الترحيل النظامي إلى المرادم المعتمدة وإصدار تذاكر التفريغ.</div>
+                    <div>• التواصل المباشر والعمليات: 0580401010 (السبت - الخميس).</div>
+                </div>
+            </div>
+            <div class="no-print px-6 py-4 bg-slate-50 border-t flex justify-end gap-2">
+                <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black">طباعة / حفظ PDF</button>
+                <button onclick="closeProposalModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toastBox" class="fixed bottom-5 start-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700"></div>
+
+    <script>
+        const STORAGE_KEY = 'alestedarh_erp_v5';
+        const DEFAULT_STATE = {
+            brand: {
+                nameAr: 'شركة الاستدارة للخدمات البيئية',
+                nameEn: 'Al-Estedarh For Environmental Services',
+                phone: '0580401010',
+                whatsapp: '966580401010',
+                primary: '#0f5132',
+                accent: '#10b981',
+                heroAr: 'شريكك الموثوق في إدارة النفايات والخدمات البيئية في الرياض',
+                heroEn: 'Your Trusted Partner for Waste Management & Environmental Services in Riyadh',
+                bannerOn: false,
+                bannerText: 'تنبيه: الموقع قيد التحديث المجدول. للاستفسار اتصل على 0580401010'
+            },
+            security: {
+                pin: '2026',
+                idleMinutes: 15,
+                crNumber: '1010845210',
+                mwanLicense: 'MW-2026-0412',
+                vatNumber: '310123456700003'
+            },
+            rbac: {
+                users: [
+                    { id: 'u-exec', username: 'exec.admin', name: 'المدير التنفيذي', role: 'executive', active: true, legacyPin: '2026', salt: '', hash: '' },
+                    { id: 'u-disp', username: 'dispatch.riyadh', name: 'مشرف التوزيع والعمليات', role: 'dispatcher', active: true, legacyPin: 'disp2026', salt: '', hash: '' },
+                    { id: 'u-fin', username: 'finance.zatca', name: 'محاسب الزكاة والضريبة', role: 'finance', active: true, legacyPin: 'fin2026', salt: '', hash: '' },
+                    { id: 'u-emp', username: 'staff.field', name: 'موظف ميداني / سائق', role: 'employee', active: true, legacyPin: 'emp2026', salt: '', hash: '' }
+                ],
+                failedAttempts: 0,
+                lockUntil: 0
+            },
+            supabase: { url: '', anonKey: '' },
+            fleet: [
+                { id: 'f1', titleAr: 'حاوية سكيب 6 ياردة', titleEn: 'Skip Bin 6 Yard', category: 'skip', capacity: '6 yd³', price: 350, status: 'Available', img: '' },
+                { id: 'f2', titleAr: 'حاوية سكيب 12 ياردة', titleEn: 'Skip Bin 12 Yard', category: 'skip', capacity: '12 yd³', price: 500, status: 'On Site', img: '' },
+                { id: 'f3', titleAr: 'حاوية رول أوف 20 ياردة', titleEn: 'Roll-Off Bin 20 Yard', category: 'rolloff', capacity: '20 yd³', price: 850, status: 'Available', img: '' },
+                { id: 'f4', titleAr: 'شاحنة مرسيدس رول أوف', titleEn: 'Mercedes Roll-Off Truck', category: 'rolloff', capacity: '30 yd³', price: 1200, status: 'On Site', img: '' },
+                { id: 'f5', titleAr: 'حاوية رول أوف 30 ياردة', titleEn: 'Roll-Off Bin 30 Yard', category: 'rolloff', capacity: '30 yd³', price: 1100, status: 'Maintenance', img: '' },
+                { id: 'f6', titleAr: 'شاحنة ضاغطة خلفية', titleEn: 'Rear-Loader Compactor', category: 'compactor', capacity: '18 yd³', price: 1500, status: 'Available', img: '' }
+            ],
+            drivers: [
+                { id: 'd1', name: 'خالد العتيبي', phone: '0551112233', truck: 'TRK-01', expiry: '2027-06-15', status: 'On Duty' },
+                { id: 'd2', name: 'أحمد منصور', phone: '0504445566', truck: 'TRK-02', expiry: '2027-02-10', status: 'On Duty' },
+                { id: 'd3', name: 'محمد السالم', phone: '0547778899', truck: 'TRK-03', expiry: '2026-12-30', status: 'On Duty' },
+                { id: 'd4', name: 'فهد الدوسري', phone: '0562223344', truck: 'TRK-04', expiry: '2027-09-01', status: 'Off Duty' }
+            ],
+            tracking: [
+                { id: 'TRK-01', label: 'مرسيدس رول أوف #1', driver: 'خالد العتيبي', phone: '0551112233', status: 'En Route', district: 'Al Mansourah', districtAr: 'المنصورة', x: 405, y: 315, targetX: 650, targetY: 250, speed: 62, fuel: 80, eta: '15 min', lastPing: '20:42', orderId: 'ORD-2403', history: ['20:15 Departed Al Mansourah Yard', '20:30 Heading to Sulay Exit 18'] },
+                { id: 'TRK-02', label: 'رول أوف 20 ياردة #2', driver: 'أحمد منصور', phone: '0504445566', status: 'Loading', district: 'Al Malqa', districtAr: 'الملقا', x: 445, y: 98, targetX: 445, targetY: 98, speed: 0, fuel: 66, eta: 'On Site', lastPing: '20:41', orderId: 'ORD-2401', history: ['19:50 Arrived Al Malqa Site'] },
+                { id: 'TRK-03', label: 'ضاغطة خلفية #3', driver: 'محمد السالم', phone: '0547778899', status: 'Dumping', district: '2nd Industrial', districtAr: 'الصناعية الثانية', x: 642, y: 356, targetX: 642, targetY: 356, speed: 0, fuel: 52, eta: '10 min', lastPing: '20:40', orderId: 'ORD-2402', history: ['20:12 Entered Licensed Landfill Gate'] },
+                { id: 'TRK-04', label: 'رول أوف احتياط #4', driver: 'فهد الدوسري', phone: '0562223344', status: 'Idle', district: 'Olaya', districtAr: 'العليا', x: 350, y: 212, targetX: 400, targetY: 315, speed: 0, fuel: 90, eta: 'Standby', lastPing: '20:35', orderId: '', history: ['19:30 Completed Olaya Pickup'] }
+            ],
+            orders: [
+                { id: 'ORD-2401', name: 'شركة البناء الحديث', phone: '0559988776', location: 'حي الملقا - البوابة الشمالية', item: 'Skip Bin 12 yd', status: 'On Site', dueDate: '2026-12-28', date: '2026-12-18' },
+                { id: 'ORD-2402', name: 'مجمع العليا التجاري', phone: '0501234567', location: 'حي العليا - مواقف السحب', item: 'Compactor Truck', status: 'Scheduled', dueDate: '2027-01-15', date: '2026-12-24' },
+                { id: 'ORD-2403', name: 'مؤسسة الفجر للمقاولات', phone: '0543322110', location: 'حي المنصورة - مخرج 18', item: 'Roll-Off 20 yd', status: 'New', dueDate: '2026-12-27', date: '2026-12-25' }
+            ],
+            trips: [
+                { id: 'TRP-901', truck: 'TRK-01', driver: 'خالد العتيبي', size: '20 yd³', odoStart: 142100, odoEnd: 142165, ticket: 'LF-88421', weight: 6.4, status: 'Completed', date: '2026-12-25' },
+                { id: 'TRP-902', truck: 'TRK-02', driver: 'أحمد منصور', size: '12 yd³', odoStart: 98420, odoEnd: '', ticket: '', weight: '', status: 'Checked In', date: '2026-12-25' }
+            ],
+            invoices: [
+                { id: 'INV-1001', client: 'شركة البناء الحديث', desc: 'تأجير حاوية 12 ياردة - أسبوع', subtotal: 1200, status: 'Paid', date: '2026-12-20' },
+                { id: 'INV-1002', client: 'مجمع العليا التجاري', desc: 'عقد ضاغطة نفايات شهري', subtotal: 4500, status: 'Pending', date: '2026-12-10' },
+                { id: 'INV-1003', client: 'مقاولات الأفق', desc: 'ترحيل أنقاض 30 ياردة', subtotal: 2400, status: 'Overdue', date: '2026-10-15' }
+            ],
+            expenses: [
+                { id: 'EXP-301', truck: 'TRK-01', category: 'Diesel', cost: 420, ref: 'FUEL-991', date: '2026-12-23' },
+                { id: 'EXP-302', truck: 'TRK-03', category: 'Hydraulics', cost: 850, ref: 'MNT-204', date: '2026-12-24' }
+            ],
+            audit: ['2026-12-26 System initialized (Al-Estedarh ERP v5)']
+        };
+
+        const I18N = {
+            ar: {
+                navHome:'الرئيسية', navAbout:'عن الشركة', navServices:'خدماتنا', navFleet:'الأسطول', navEstimator:'الحاسبة', navVerify:'التحقق', navDriver:'السائقون', navContact:'اتصل بنا', navAdmin:'الإدارة',
+                btnOrderNow:'اطلب حاوية الآن', btnProposal:'عرض سعر للشركات (PDF)', heroBadge:'شريك معتمد للإدارة البيئية في الرياض',
+                heroSub:'نوفر حاويات أنقاض البناء والمخلفات التجارية بمقاسات متعددة، شاحنات رول أوف وضاغطات حديثة، مع ترحيل نظامي إلى المرادم المعتمدة وبأسرع استجابة ميدانية.',
+                heroCtaFleet:'استعرض الأسطول والحاويات',
+                stat1:'حاوية جاهزة', stat2:'متوسط الوصول', stat3:'خدمة ميدانية', stat4:'ترحيل نظامي',
+                cardBookDesc:'حجز إلكتروني من 4 خطوات مع تسعير فوري وضريبة 15%.',
+                cardServDesc:'نقل أنقاض البناء، عقود الشركات، والضاغطات الدورية للمجمعات التجارية.',
+                cardDriverDesc:'متابعة الرحلات اليومية، العداد، وتذاكر المردم مباشرة من الجوال.',
+                cardVerifyDesc:'تحقق من تذاكر المردم وهوية السائقين المعتمدين فوراً.',
+                aboutTitle:'التزام بيئي يتماشى مع رؤية السعودية 2030', aboutLead:'تأسست شركة الاستدارة للخدمات البيئية لتقديم حلول متكاملة لإدارة النفايات الإنشائية والتجارية في مدينة الرياض، بالاعتماد على أسطول حديث وسائقين مدربين وترحيل نظامي معتمد.',
+                visionTitle:'رؤيتنا', visionText:'أن نكون الخيار الأول لشركات المقاولات والمجمعات التجارية في الرياض للحلول البيئية المستدامة وإدارة النفايات.',
+                missionTitle:'رسالتنا', missionText:'توفير خدمة سريعة وآمنة بأسعار تنافسية مع ضمان الامتثال الكامل لاشتراطات أمانة منطقة الرياض والمركز الوطني لإدارة النفايات (موان).',
+                complianceTitle:'الامتثال والتراخيص', complianceText:'نصدر تذاكر التخلص النظامي من المرادم المعتمدة لجميع مشاريعنا، بما يضمن استيفاء متطلبات الاستلام البلدية.',
+                servicesTitle:'خدماتنا البيئية المتكاملة', servicesSub:'حلول مرنة للمنازل، مشاريع المقاولات، المصانع، والمجمعات التجارية في الرياض',
+                workflowTitle:'آلية العمل في 4 خطوات بسيطة', step1:'تحديد المقاس والموقع', step2:'توصيل الحاوية للمشروع', step3:'السحب والاستبدال السريع', step4:'التفريغ النظامي بالمردم',
+                fleetTitle:'الأسطول والحاويات', fleetSub:'استعرض معداتنا المتاحة واطلبها مباشرة عبر الحجز الإلكتروني أو الواتساب',
+                fltAll:'الكل', fltSkip:'حاويات سكيب', fltRolloff:'رول أوف', fltComp:'ضاغطات',
+                estTitle:'حاسبة مقاس الحاوية المناسبة', estSub:'أجب عن سؤالين لنقترح عليك أفضل حاوية لمشروعك',
+                estQ1:'1. نوع المشروع / المخلفات', estQ2:'2. حجم المخلفات التقديري',
+                estP1:'ترميم منزل / فيلا', estP2:'مشروع بناء وهدم', estP3:'نفايات تجارية / دورية',
+                estV1:'صغير (أقل من 6 م³)', estV2:'متوسط (6 - 15 م³)', estV3:'كبير (أكثر من 15 م³)',
+                bookTag:'حجز إلكتروني فوري', bookTitle:'احجز حاويتك في 4 خطوات', bookSub:'تسعير تلقائي شامل ضريبة القيمة المضافة (15%) وإرسال مباشر لفريق التوزيع',
+                verifyTag:'بوابة الامتثال والتحقق', verifyTitle:'التحقق من بيان النقل والسائق المعتمد', verifySub:'أدخل رقم تذكرة المردم / الرحلة (مثال: TRP-901 أو LF-88421) أو اسم/كود السائق (مثال: خالد العتيبي أو TRK-01)',
+                driverTitle:'بوابة السائقين والرحلات اليومية', driverSub:'تحديث حالة الرحلة، إدخال العداد وتذكرة المردم ومزامنتها فوراً مع لوحة ERP.',
+                contactTitle:'اطلب عرض سعر أو حاوية الآن', contactSub:'يصل طلبك فوراً إلى لوحة التحكم الخاصة بالتشغيل والتوزيع',
+                btnSendQuote:'إرسال الطلب', contactInfoTitle:'بيانات التواصل المباشر', btnWhatsapp:'تواصل عبر واتساب',
+                workingHours:'السبت - الخميس: 6:00 ص – 11:00 م', serviceArea:'الرياض، حي المنصورة وكافة أحياء العاصمة', footerRights:'جميع الحقوق محفوظة',
+                erpSub:'نظام إدارة الشركة', erpOverview:'لوحة القيادة', erpTracking:'متابعة الشاحنات', erpOrders:'الطلبات والتوزيع', erpTrips:'أوراق الرحلات', erpFleet:'الأسطول والحاويات', erpHr:'السائقون والموظفون', erpFinance:'المالية والفواتير', erpExpenses:'الوقود والصيانة', erpGroupSite:'الموقع والنظام', erpCms:'إدارة الموقع والهوية', erpSecurity:'التراخيص والأمان'
+            },
+            en: {
+                navHome:'Home', navAbout:'About', navServices:'Services', navFleet:'Fleet', navEstimator:'Estimator', navVerify:'Verify', navDriver:'Drivers', navContact:'Contact', navAdmin:'Admin',
+                btnOrderNow:'Order Bin Now', btnProposal:'Corporate Quote (PDF)', heroBadge:'Certified Environmental Partner in Riyadh',
+                heroSub:'We provide multi-size construction skip bins, roll-off trucks, and rear-loader compactors with compliant landfill disposal and rapid dispatch across Riyadh.',
+                heroCtaFleet:'Explore Fleet & Bins',
+                stat1:'Ready Bins', stat2:'Avg. Arrival', stat3:'Field Support', stat4:'Licensed Disposal',
+                cardBookDesc:'4-step online booking with instant pricing and 15% VAT.',
+                cardServDesc:'Construction debris removal, B2B contracts, and scheduled commercial pickups.',
+                cardDriverDesc:'Daily stops, odometer entry, and landfill ticket updates from mobile.',
+                cardVerifyDesc:'Verify landfill disposal tickets and authorized driver IDs instantly.',
+                aboutTitle:'Environmental Commitment Aligned with Vision 2030', aboutLead:'Al-Estedarh For Environmental Services delivers reliable construction and commercial waste management across Riyadh backed by a modern fleet and licensed disposal.',
+                visionTitle:'Our Vision', visionText:'To be Riyadh’s #1 choice for contractors and commercial complexes seeking sustainable waste management.',
+                missionTitle:'Our Mission', missionText:'Fast, safe, and competitively priced service with full Riyadh Municipality & MWAN compliance.',
+                complianceTitle:'Compliance & Permits', complianceText:'Official landfill disposal tickets are issued for every commercial and contracting project.',
+                servicesTitle:'Integrated Environmental Services', servicesSub:'Flexible solutions for homes, contractors, factories, and commercial plazas',
+                workflowTitle:'4-Step Simple Workflow', step1:'Choose Size & Location', step2:'Fast On-Site Drop-off', step3:'Quick Swap / Pickup', step4:'Licensed Landfill Disposal',
+                fleetTitle:'Fleet & Containers', fleetSub:'Browse available equipment and book online or via WhatsApp',
+                fltAll:'All', fltSkip:'Skip Bins', fltRolloff:'Roll-Off', fltComp:'Compactors',
+                estTitle:'Container Size Estimator', estSub:'Answer two quick questions for an instant recommendation',
+                estQ1:'1. Project / Waste Type', estQ2:'2. Estimated Debris Volume',
+                estP1:'Home Renovation', estP2:'Construction & Demolition', estP3:'Commercial / Regular',
+                estV1:'Small (< 6 m³)', estV2:'Medium (6 - 15 m³)', estV3:'Large (> 15 m³)',
+                bookTag:'Instant Online Booking', bookTitle:'Book Your Container in 4 Steps', bookSub:'Automatic 15% ZATCA VAT calculation and instant dispatch to our CRM',
+                verifyTag:'Compliance Lookup', verifyTitle:'Verify Waste Manifest & Authorized Driver', verifySub:'Enter a trip/manifest ID (e.g. TRP-901, LF-88421) or driver/truck ID (e.g. خالد العتيبي, TRK-01)',
+                driverTitle:'Driver Mobile Field View', driverSub:'Update trip status, odometer, and landfill tickets synced directly with ERP.',
+                contactTitle:'Request a Quote or Container', contactSub:'Your request goes directly into our ERP Dispatch CRM',
+                btnSendQuote:'Submit Request', contactInfoTitle:'Direct Contact', btnWhatsapp:'Chat on WhatsApp',
+                workingHours:'Sat – Thu: 6:00 AM – 11:00 PM', serviceArea:'Al Mansourah & All Riyadh Districts', footerRights:'All rights reserved',
+                erpSub:'Company ERP System', erpOverview:'Overview Dashboard', erpTracking:'Live Truck Tracking', erpOrders:'Orders & Dispatch', erpTrips:'Trip Sheets', erpFleet:'Fleet & Containers', erpHr:'Drivers & HR', erpFinance:'Invoices & Finance', erpExpenses:'Fuel & Maintenance', erpGroupSite:'Website & System', erpCms:'Website CMS', erpSecurity:'Licenses & Security'
+            }
+        };
+
+        let state = loadState();
+        let currentLang = 'ar';
+        let currentFilter = 'all';
+        let estProject = 'renovation';
+        let estVolume = 'small';
+        let erpUnlocked = false;
+        let activeSession = null; // { userId, username, name, role, token, expiresAt }
+        let idleTimer = null;
+        let currentErpModule = 'overview';
+        let trackSimTimer = null;
+        let selectedTrackId = 'TRK-01';
+        let activeInvoiceId = null;
+        let bookStep = 1;
+        let bookDays = 10;
+        let bookSelectedFleetId = 'f2';
+
+        function escapeHTML(str) {
+            return String(str ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            if (!box) return;
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_STATE);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...structuredClone(DEFAULT_STATE),
+                    ...parsed,
+                    brand: { ...DEFAULT_STATE.brand, ...(parsed.brand || {}) },
+                    security: { ...DEFAULT_STATE.security, ...(parsed.security || {}) },
+                    rbac: { ...DEFAULT_STATE.rbac, ...(parsed.rbac || {}) },
+                    supabase: { ...DEFAULT_STATE.supabase, ...(parsed.supabase || {}) }
+                };
+            } catch {
+                return structuredClone(DEFAULT_STATE);
+            }
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+            applyBranding();
+            renderPublicFleet();
+            renderEstimator();
+            renderBookWizard();
+            renderDriverView();
+            if (erpUnlocked) renderCurrentErpModule();
+            lucide.createIcons();
+        }
+
+        function addAudit(entry) {
+            const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+            state.audit = [`${stamp} — ${entry}`, ...(state.audit || [])].slice(0, 100);
+        }
+
+        function applyBranding() {
+            const isAr = currentLang === 'ar';
+            document.documentElement.lang = isAr ? 'ar' : 'en';
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+            document.documentElement.style.setProperty('--brand-primary', state.brand.primary || '#0f5132');
+            document.documentElement.style.setProperty('--brand-accent', state.brand.accent || '#10b981');
+            document.getElementById('langToggleLabel').textContent = isAr ? 'EN' : 'AR';
+            document.getElementById('erpLangBtn').textContent = isAr ? 'EN' : 'AR';
+            document.getElementById('hdrBrandName').textContent = isAr ? state.brand.nameAr : state.brand.nameEn;
+            document.getElementById('footerBrandName').textContent = isAr ? state.brand.nameAr : state.brand.nameEn;
+            document.getElementById('heroHeadlineEl').textContent = isAr ? state.brand.heroAr : state.brand.heroEn;
+            document.getElementById('contactPhoneText').textContent = state.brand.phone;
+            document.getElementById('contactPhoneLink').href = `tel:${state.brand.phone}`;
+            const codes = `CR: ${state.security.crNumber} | MWAN: ${state.security.mwanLicense}`;
+            document.getElementById('aboutComplianceCodes').textContent = codes;
+            document.getElementById('footerCrMwan').textContent = codes;
+            const banner = document.getElementById('maintenanceBanner');
+            banner.textContent = state.brand.bannerText || '';
+            banner.classList.toggle('hidden', !state.brand.bannerOn);
+            const sbBadge = document.getElementById('cloudStatusBadge');
+            if (sbBadge) {
+                const configured = Boolean(state.supabase?.url && state.supabase?.anonKey);
+                sbBadge.textContent = configured ? 'Supabase Configured' : 'LocalStorage Active';
+                sbBadge.className = configured
+                    ? 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    : 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border';
+            }
+            const dict = I18N[currentLang] || I18N.ar;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            applyBranding();
+            renderServices();
+            renderPublicFleet();
+            renderEstimator();
+            renderBookWizard();
+            renderDriverView();
+            if (erpUnlocked) switchErpModule(currentErpModule);
+            lucide.createIcons();
+        }
+
+        function getEquipmentSVG(category) {
+            if (category === 'compactor') {
+                return `<svg viewBox="0 0 180 90" class="w-40 h-24"><rect x="18" y="24" width="96" height="40" rx="8" fill="#0f5132"/><rect x="114" y="34" width="44" height="30" rx="6" fill="#1e293b"/><circle cx="48" cy="68" r="10" fill="#0f172a"/><circle cx="136" cy="68" r="10" fill="#0f172a"/></svg>`;
+            }
+            if (category === 'rolloff') {
+                return `<svg viewBox="0 0 180 90" class="w-40 h-24"><polygon points="20,56 42,26 124,26 138,56" fill="#10b981"/><rect x="118" y="36" width="42" height="26" rx="5" fill="#0f172a"/><circle cx="52" cy="68" r="10" fill="#0f172a"/><circle cx="140" cy="68" r="10" fill="#0f172a"/></svg>`;
+            }
+            return `<svg viewBox="0 0 180 90" class="w-40 h-24"><polygon points="26,28 154,28 138,68 42,68" fill="#0f5132"/><line x1="26" y1="28" x2="154" y2="28" stroke="#34d399" stroke-width="5"/></svg>`;
+        }
+
+        function renderServices() {
+            const isAr = currentLang === 'ar';
+            const items = [
+                { icon: 'hammer', t: isAr ? 'حاويات أنقاض البناء والهدم' : 'Construction & Demolition Bins', d: isAr ? 'مقاسات 6، 12، 20 و30 ياردة مع تبديل سريع للمشاريع.' : '6, 12, 20 & 30 yd bins with fast swap-outs.' },
+                { icon: 'building-2', t: isAr ? 'عقود الشركات والمقاولات' : 'B2B & Contractor Contracts', d: isAr ? 'فوترة شهرية موحدة، تذاكر مردم، وأولوية توزيع.' : 'Consolidated billing, landfill slips, and priority dispatch.' },
+                { icon: 'recycle', t: isAr ? 'ضاغطات نفايات للمجمعات' : 'Commercial Compactors', d: isAr ? 'حلول نظافة دورية للمولات والمستشفيات والأبراج.' : 'Scheduled compaction for malls, towers, and facilities.' }
+            ];
+            document.getElementById('servicesGrid').innerHTML = items.map(s => `
+                <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><i data-lucide="${s.icon}" class="w-6 h-6"></i></div>
+                    <h3 class="text-lg font-black text-slate-900">${escapeHTML(s.t)}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(s.d)}</p>
+                </div>`).join('');
+        }
+
+        function openWhatsAppGeneral(customMsg) {
+            const phone = (state.brand.whatsapp || '966580401010').replace(/\D/g, '');
+            const text = encodeURIComponent(customMsg || 'مرحباً شركة الاستدارة للخدمات البيئية، أود الاستفسار عن حجز حاوية.');
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function openProposalModal() {
+            document.getElementById('propBrand').textContent = state.brand.nameAr;
+            document.getElementById('propCodes').textContent = `CR: ${state.security.crNumber} | MWAN: ${state.security.mwanLicense} | VAT: ${state.security.vatNumber}`;
+            document.getElementById('propFleetRows').innerHTML = state.fleet.map(f => `
+                <tr>
+                    <td class="p-3 font-bold">${escapeHTML(f.titleAr)} <span class="text-slate-400">(${escapeHTML(f.titleEn)})</span></td>
+                    <td class="p-3 font-mono">${escapeHTML(f.capacity || '—')}</td>
+                    <td class="p-3 text-end font-mono font-bold">${Number(f.price).toFixed(2)} SAR</td>
+                </tr>`).join('');
+            document.getElementById('proposalModal').classList.remove('hidden');
+        }
+
+        function closeProposalModal() {
+            document.getElementById('proposalModal').classList.add('hidden');
+        }
+
+        function lookupClientOrders(e) {
+            e.preventDefault();
+            const q = document.getElementById('portalQuery').value.trim().toLowerCase();
+            const matches = state.orders.filter(o => [o.id, o.phone, o.name].some(v => String(v || '').toLowerCase().includes(q)));
+            const box = document.getElementById('portalResults');
+            if (!matches.length) {
+                box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border text-slate-600 font-bold">لم يتم العثور على طلبات مطابقة.</div>`;
+                return;
+            }
+            box.innerHTML = matches.map(o => `
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="font-black text-slate-900">${escapeHTML(o.id)} — ${escapeHTML(o.name)}</div>
+                        <div class="text-xs text-slate-600 mt-1">${escapeHTML(o.item)} • ${escapeHTML(o.location)} • انتهاء: <span class="font-mono">${escapeHTML(o.dueDate || '—')}</span></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full bg-white border text-xs font-bold">${escapeHTML(o.status)}</span>
+                        <button type="button" onclick="requestClientAction('${escapeHTML(o.id)}','Swap')" class="px-3 py-1.5 rounded-xl bg-brand-primary text-white text-xs font-black">طلب استبدال</button>
+                        <button type="button" onclick="requestClientAction('${escapeHTML(o.id)}','Pickup')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-black">طلب سحب</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function requestClientAction(orderId, actionType) {
+            const orig = state.orders.find(o => o.id === orderId);
+            if (!orig) return;
+            const reqId = 'ORD-' + Math.floor(4000 + Math.random() * 5900);
+            state.orders.unshift({
+                id: reqId,
+                name: orig.name,
+                phone: orig.phone,
+                location: orig.location,
+                item: `${actionType}: ${orig.item} (${orderId})`,
+                status: 'New',
+                dueDate: orig.dueDate,
+                date: new Date().toISOString().slice(0, 10)
+            });
+            addAudit(`Client requested ${actionType} for ${orderId} -> ${reqId}`);
+            saveState();
+            showToast(`تم تسجيل طلب ${actionType} (${reqId})`);
+        }
+
+        function randomHex(bytes = 16) {
+            const arr = new Uint8Array(bytes);
+            crypto.getRandomValues(arr);
+            return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function deriveCredentialHash(pin, salt) {
+            const enc = new TextEncoder();
+            if (crypto?.subtle?.importKey && crypto?.subtle?.deriveBits) {
+                const key = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits']);
+                const bits = await crypto.subtle.deriveBits(
+                    { name: 'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash: 'SHA-256' },
+                    key,
+                    256
+                );
+                return Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, '0')).join('');
+            }
+            const digest = await crypto.subtle.digest('SHA-256', enc.encode(`${salt}:${pin}`));
+            return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function resetIdleTimer() {
+            if (idleTimer) clearTimeout(idleTimer);
+            if (!erpUnlocked || !activeSession) return;
+            const mins = Math.max(1, Number(state.security.idleMinutes || 15));
+            idleTimer = setTimeout(() => lockErp('idle'), mins * 60 * 1000);
+        }
+
+        ['pointerdown', 'keydown', 'scroll'].forEach(ev => {
+            window.addEventListener(ev, () => { if (erpUnlocked) resetIdleTimer(); }, { passive: true });
+        });
+            applyBranding();
+            renderServices();
+            renderPublicFleet();
+            renderEstimator();
+            renderBookWizard();
+            renderDriverView();
+            if (erpUnlocked) renderCurrentErpModule();
+            lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function handleRoute() {
+            const hash = (location.hash || '#home').replace('#', '');
+            if (hash === 'admin') {
+                document.getElementById('publicShell').classList.add('hidden');
+                if (erpUnlocked) {
+                    document.getElementById('adminLoginView').classList.add('hidden');
+                    document.getElementById('erpShell').classList.remove('hidden');
+                    renderCurrentErpModule();
+                } else {
+                    document.getElementById('erpShell').classList.add('hidden');
+                    document.getElementById('adminLoginView').classList.remove('hidden');
+                }
+                lucide.createIcons();
+                return;
+            }
+            stopTrackingSim();
+            document.getElementById('adminLoginView').classList.add('hidden');
+            document.getElementById('erpShell').classList.add('hidden');
+            document.getElementById('publicShell').classList.remove('hidden');
+            const valid = ['home','about','services','fleet','estimator','book','verify','driver','contact'];
+            const page = valid.includes(hash) ? hash : 'home';
+            document.querySelectorAll('.public-page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${page}`).classList.remove('hidden');
+            document.querySelectorAll('.nav-link').forEach(a => {
+                const active = a.getAttribute('data-nav') === page;
+                a.classList.toggle('bg-emerald-50', active);
+                a.classList.toggle('text-emerald-800', active);
+            });
+            if (page === 'book') renderBookWizard();
+            if (page === 'driver') { renderDriverWorkspace(); renderDriverView(); }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function renderDriverWorkspace() {
+            const box = document.getElementById('driverStopsList');
+            if (!box) return;
+            box.innerHTML = state.trips.map(t => `
+                <div class="bg-white rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                    <div>
+                        <div class="text-xs font-mono text-emerald-700 font-black">${escapeHTML(t.id)} • ${escapeHTML(t.truck)}</div>
+                        <div class="font-black text-slate-900">${escapeHTML(t.driver)} — ${escapeHTML(t.size)}</div>
+                        <div class="text-xs text-slate-500">العداد: ${t.odoStart} km • تذكرة المردم: ${escapeHTML(t.ticket || 'بانتظار الإدخال')}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">${escapeHTML(t.status)}</span>
+                        <button onclick="updateTripStatus('${escapeHTML(t.id)}','Completed');renderDriverWorkspace()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-black">إتمام الرحلة</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function setFleetFilter(f) {
+            currentFilter = f;
+            document.querySelectorAll('.fleet-filter-btn').forEach(b => {
+                const active = b.getAttribute('data-filter') === f;
+                b.className = active ? 'fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-brand-primary text-white' : 'fleet-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-white border border-slate-200 text-slate-700';
+            });
+            renderPublicFleet();
+        }
+
+        function renderPublicFleet() {
+            const isAr = currentLang === 'ar';
+            const list = state.fleet.filter(i => currentFilter === 'all' || i.category === currentFilter);
+            document.getElementById('publicFleetGrid').innerHTML = list.map(item => {
+                const title = isAr ? item.titleAr : item.titleEn;
+                const badgeCol = item.status === 'Available' ? 'bg-emerald-100 text-emerald-800' : item.status === 'On Site' ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800';
+                const visual = item.img ? `<img src="${escapeHTML(item.img)}" alt="${escapeHTML(title)}" class="w-full h-full object-cover" onerror="this.style.display='none'">` : getEquipmentSVG(item.category);
+                return `<div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+                    <div class="h-44 bg-slate-50 flex items-center justify-center p-4 relative">${visual}
+                        <span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-black ${badgeCol}">${escapeHTML(item.status)}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <h3 class="font-black text-base text-slate-900">${escapeHTML(title)}</h3>
+                            <div class="text-xs text-slate-500 mt-1">${escapeHTML(item.capacity || item.category)} • <strong class="text-emerald-700">${item.price} SAR / day</strong></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="#book" onclick="bookSelectedFleetId='${escapeHTML(item.id)}'" class="py-2.5 rounded-xl bg-brand-primary hover:opacity-90 text-white text-xs font-black text-center transition">${isAr ? 'احجز الآن' : 'Book Online'}</a>
+                            <button onclick="openWhatsAppGeneral('أرغب في حجز: ${escapeHTML(title)}')" class="py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-black flex items-center justify-center gap-1 transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WA
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function setEstProject(p) { estProject = p; renderEstimator(); }
+        function setEstVolume(v) { estVolume = v; renderEstimator(); }
+
+        function renderEstimator() {
+            const isAr = currentLang === 'ar';
+            ['renovation','construction','commercial'].forEach(p => {
+                const el = document.getElementById(`estProj-${p}`);
+                if (el) el.className = p === estProject ? 'est-proj-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm' : 'est-proj-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm';
+            });
+            ['small','medium','large'].forEach(v => {
+                const el = document.getElementById(`estVol-${v}`);
+                if (el) el.className = v === estVolume ? 'est-vol-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-sm' : 'est-vol-btn p-4 rounded-2xl border-2 border-slate-200 font-bold text-sm';
+            });
+            let rec = isAr ? 'حاوية سكيب 6 ياردة' : '6 Yard Skip Bin';
+            if (estProject === 'commercial') rec = isAr ? 'شاحنة ضاغطة خلفية (عقد دوري)' : 'Rear-Loader Compactor (Contract)';
+            else if (estVolume === 'medium') rec = isAr ? 'حاوية سكيب 12 ياردة' : '12 Yard Skip Bin';
+            else if (estVolume === 'large') rec = isAr ? 'حاوية رول أوف 20 أو 30 ياردة' : '20 or 30 Yard Roll-Off Bin';
+            document.getElementById('estimatorResult').innerHTML = `
+                <div>
+                    <div class="text-xs text-emerald-300 font-bold">${isAr ? 'التوصية المقترحة لمشروعك:' : 'Recommended Container:'}</div>
+                    <div class="text-2xl font-black mt-1">${escapeHTML(rec)}</div>
+                </div>
+                <a href="#book" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-2">
+                    <i data-lucide="calendar-plus" class="w-4 h-4"></i> ${isAr ? 'احجز هذا المقاس الآن' : 'Book This Size'}
+                </a>`;
+            lucide.createIcons();
+        }
+
+        // ==================== 4-STEP ONLINE BOOKING WIZARD ====================
+        function getBookPricing() {
+            const item = state.fleet.find(f => f.id === bookSelectedFleetId) || state.fleet[0];
+            const discount = bookDays === 30 ? 0.82 : bookDays === 20 ? 0.90 : 1;
+            const subtotal = (item ? Number(item.price) : 500) * (bookDays / 10) * 8 * discount;
+            const vat = subtotal * 0.15;
+            return { item, subtotal, vat, total: subtotal + vat };
+        }
+
+        function renderBookWizard() {
+            const isAr = currentLang === 'ar';
+            const sizeBox = document.getElementById('bookSizeOptions');
+            if (sizeBox) {
+                sizeBox.innerHTML = state.fleet.map(f => {
+                    const active = f.id === bookSelectedFleetId;
+                    return `<button type="button" onclick="bookSelectedFleetId='${escapeHTML(f.id)}';renderBookWizard()" class="p-4 rounded-2xl border-2 text-start transition ${active ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 hover:border-slate-300'}">
+                        <div class="font-black text-sm text-slate-900">${escapeHTML(isAr ? f.titleAr : f.titleEn)}</div>
+                        <div class="text-xs text-emerald-700 font-bold mt-1">${escapeHTML(f.capacity || '')} • ${f.price} SAR / day</div>
+                    </button>`;
+                }).join('');
+            }
+            document.querySelectorAll('.book-days-btn').forEach(btn => {
+                const d = Number(btn.getAttribute('data-days'));
+                btn.className = d === bookDays
+                    ? 'book-days-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-black text-sm'
+                    : 'book-days-btn p-4 rounded-2xl border-2 border-slate-200 font-black text-sm';
+            });
+            document.querySelectorAll('.book-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`bookStep${bookStep}`)?.classList.remove('hidden');
+            document.querySelectorAll('.book-step-pill').forEach(p => {
+                const st = Number(p.getAttribute('data-step'));
+                p.className = st <= bookStep
+                    ? 'book-step-pill py-2.5 px-2 rounded-xl bg-brand-primary text-white'
+                    : 'book-step-pill py-2.5 px-2 rounded-xl bg-white border text-slate-500';
+            });
+            document.getElementById('bookPrevBtn').disabled = bookStep === 1;
+            document.getElementById('bookNextBtn').classList.toggle('hidden', bookStep === 4);
+            document.getElementById('bookSubmitBtn').classList.toggle('hidden', bookStep !== 4);
+
+            if (bookStep === 4) {
+                const pr = getBookPricing();
+                const name = document.getElementById('bName')?.value || '—';
+                const phone = document.getElementById('bPhone')?.value || '—';
+                const district = document.getElementById('bDistrict')?.value || '—';
+                const slot = document.getElementById('bSlot')?.value || '—';
+                document.getElementById('bookSummaryBox').innerHTML = `
+                    <div class="flex justify-between"><span>المعدة:</span><strong>${escapeHTML(isAr ? pr.item.titleAr : pr.item.titleEn)}</strong></div>
+                    <div class="flex justify-between"><span>المدة:</span><strong>${bookDays} أيام</strong></div>
+                    <div class="flex justify-between"><span>العميل / الجوال:</span><strong>${escapeHTML(name)} (${escapeHTML(phone)})</strong></div>
+                    <div class="flex justify-between"><span>الموقع والفترة:</span><strong>${escapeHTML(district)} • ${escapeHTML(slot)}</strong></div>
+                    <div class="border-t pt-2 mt-2 flex justify-between"><span>المجموع قبل الضريبة:</span><span class="font-mono">${pr.subtotal.toFixed(2)} SAR</span></div>
+                    <div class="flex justify-between"><span>ضريبة القيمة المضافة (15%):</span><span class="font-mono">${pr.vat.toFixed(2)} SAR</span></div>
+                    <div class="flex justify-between text-base font-black text-emerald-800"><span>الإجمالي النهائي:</span><span class="font-mono">${pr.total.toFixed(2)} SAR</span></div>`;
+            }
+        }
+
+        function selectBookDays(d) { bookDays = d; renderBookWizard(); }
+        function bookPrevStep() { if (bookStep > 1) { bookStep--; renderBookWizard(); } }
+        function bookNextStep() {
+            if (bookStep === 3) {
+                const name = document.getElementById('bName').value.trim();
+                const phone = document.getElementById('bPhone').value.trim();
+                const street = document.getElementById('bStreet').value.trim();
+                if (!name || !phone || !street) {
+                    showToast(currentLang === 'ar' ? 'يرجى تعبئة الاسم والجوال والشارع' : 'Please fill name, phone, and street');
+                    return;
+                }
+            }
+            if (bookStep < 4) { bookStep++; renderBookWizard(); }
+        }
+
+        function submitBookingWizard() {
+            const name = document.getElementById('bName').value.trim();
+            const phone = document.getElementById('bPhone').value.trim();
+            const district = document.getElementById('bDistrict').value;
+            const street = document.getElementById('bStreet').value.trim();
+            const slot = document.getElementById('bSlot').value;
+            if (!name || !phone || !street) {
+                bookStep = 3; renderBookWizard();
+                showToast(currentLang === 'ar' ? 'يرجى إكمال بيانات الموقع والتواصل' : 'Please complete contact & location details');
+                return;
+            }
+            const pr = getBookPricing();
+            const refId = 'ORD-' + Math.floor(3000 + Math.random() * 6900);
+            const due = new Date(Date.now() + bookDays * 86400000).toISOString().slice(0, 10);
+            state.orders.unshift({
+                id: refId, name, phone,
+                location: `${district} - ${street} (${slot})`,
+                item: `${pr.item.titleEn} (${bookDays}d)`,
+                status: 'New', dueDate: due, date: new Date().toISOString().slice(0, 10)
+            });
+            addAudit(`Online booking ${refId} by ${name}`);
+            saveState();
+
+            const confirmBox = document.getElementById('bookConfirmedBox');
+            document.getElementById('bookConfirmRef').textContent = `تم تسجيل الحجز بنجاح — رقم المرجع: ${refId}`;
+            const waMsg = `حجز حاوية جديد (${refId}): ${pr.item.titleAr} لمدة ${bookDays} أيام، العميل: ${name} (${phone})، الموقع: ${district} - ${street}، الإجمالي شامل 15%: ${pr.total.toFixed(2)} SAR`;
+            document.getElementById('bookConfirmWaBtn').onclick = () => openWhatsAppGeneral(waMsg);
+            confirmBox.classList.remove('hidden');
+            showToast(`Booking ${refId} saved to ERP!`);
+        }
+
+        // ==================== PUBLIC VERIFICATION ====================
+        function runPublicVerification(e) {
+            e.preventDefault();
+            const q = document.getElementById('verifyQuery').value.trim().toLowerCase();
+            const tripMatches = state.trips.filter(t => [t.id, t.truck, t.driver, t.ticket].some(v => String(v || '').toLowerCase().includes(q)));
+            const driverMatches = state.drivers.filter(d => [d.id, d.name, d.truck, d.phone].some(v => String(v || '').toLowerCase().includes(q)));
+            const box = document.getElementById('verifyResultBox');
+            if (!tripMatches.length && !driverMatches.length) {
+                box.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 font-bold">لم يتم العثور على سجل مطابق. تحقق من الرقم أو تواصل على 0580401010.</div>`;
+                return;
+            }
+            const tripHtml = tripMatches.map(t => `
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-wrap justify-between gap-2">
+                    <div>
+                        <div class="font-black text-emerald-950">بيان نقل / رحلة: ${escapeHTML(t.id)} — ${escapeHTML(t.status)}</div>
+                        <div class="text-xs text-emerald-800 mt-1">الشاحنة: ${escapeHTML(t.truck)} • السائق: ${escapeHTML(t.driver)} • تذكرة المردم: <span class="font-mono">${escapeHTML(t.ticket || 'قيد الإصدار')}</span> • الوزن: ${escapeHTML(t.weight || '—')} طن</div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-black self-center">معتمد</span>
+                </div>`).join('');
+            const driverHtml = driverMatches.map(d => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap justify-between gap-2">
+                    <div>
+                        <div class="font-black text-slate-900">سائق معتمد: ${escapeHTML(d.name)}</div>
+                        <div class="text-xs text-slate-600 mt-1">الشاحنة: <span class="font-mono">${escapeHTML(d.truck || '—')}</span> • الحالة: ${escapeHTML(d.status)} • صلاحية الوثائق: <span class="font-mono">${escapeHTML(d.expiry)}</span></div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-black self-center">Verified</span>
+                </div>`).join('');
+            box.innerHTML = tripHtml + driverHtml;
+        }
+
+        // ==================== DRIVER MOBILE VIEW (#driver) ====================
+        function renderDriverView() {
+            const sel = document.getElementById('driverSelector');
+            if (!sel) return;
+            const prev = sel.value;
+            sel.innerHTML = `<option value="ALL">كل السائقين</option>` + state.drivers.map(d => `<option value="${escapeHTML(d.name)}">${escapeHTML(d.name)} (${escapeHTML(d.truck)})</option>`).join('');
+            if (prev) sel.value = prev;
+            const chosen = sel.value || 'ALL';
+            const list = state.trips.filter(t => chosen === 'ALL' || t.driver === chosen);
+            document.getElementById('driverTripsList').innerHTML = list.map(t => `
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-mono text-emerald-700 font-black">${escapeHTML(t.id)} • ${escapeHTML(t.truck)}</div>
+                            <h3 class="text-base font-black text-slate-900">${escapeHTML(t.driver)} — ${escapeHTML(t.size)}</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-black bg-slate-100 text-slate-800">${escapeHTML(t.status)}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div><label class="text-slate-500 font-bold">العداد النهائي (km)</label><input id="drvOdo-${escapeHTML(t.id)}" type="number" value="${escapeHTML(t.odoEnd)}" class="w-full mt-1 px-3 py-2.5 rounded-xl border font-mono"></div>
+                        <div><label class="text-slate-500 font-bold">تذكرة المردم</label><input id="drvTkt-${escapeHTML(t.id)}" value="${escapeHTML(t.ticket)}" placeholder="LF-XXXXX" class="w-full mt-1 px-3 py-2.5 rounded-xl border font-mono"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-xs font-black">
+                        <button onclick="driverUpdateTrip('${escapeHTML(t.id)}','En Route')" class="py-3 rounded-xl bg-amber-100 text-amber-900">En Route</button>
+                        <button onclick="driverUpdateTrip('${escapeHTML(t.id)}','Checked In')" class="py-3 rounded-xl bg-sky-100 text-sky-900">Checked In</button>
+                        <button onclick="driverUpdateTrip('${escapeHTML(t.id)}','Completed')" class="py-3 rounded-xl bg-emerald-600 text-white">Completed</button>
+                    </div>
+                </div>`).join('') || `<div class="bg-white rounded-3xl p-6 text-center text-sm text-slate-500 border">لا توجد رحلات مسندة حالياً.</div>`;
+        }
+
+        function driverUpdateTrip(id, status) {
+            const t = state.trips.find(x => x.id === id);
+            if (!t) return;
+            const odoEl = document.getElementById(`drvOdo-${id}`);
+            const tktEl = document.getElementById(`drvTkt-${id}`);
+            if (odoEl && odoEl.value) t.odoEnd = Number(odoEl.value);
+            if (tktEl) t.ticket = tktEl.value.trim();
+            t.status = status;
+            addAudit(`Driver updated ${id} -> ${status}`);
+            saveState();
+            showToast(`Trip ${id} updated to ${status}`);
+        }
+
+        function submitPublicQuote(e) {
+            e.preventDefault();
+            const o = {
+                id: 'ORD-' + Math.floor(2500 + Math.random() * 7000),
+                name: document.getElementById('qName').value.trim(),
+                phone: document.getElementById('qPhone').value.trim(),
+                location: document.getElementById('qLocation').value.trim(),
+                item: document.getElementById('qItem').value,
+                status: 'New',
+                dueDate: new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10),
+                date: new Date().toISOString().slice(0, 10)
+            };
+            state.orders.unshift(o);
+            addAudit(`New web quote ${o.id} from ${o.name}`);
+            saveState();
+            e.target.reset();
+            showToast(currentLang === 'ar' ? 'تم إرسال طلبك بنجاح! سنتواصل معك قريباً' : 'Request submitted successfully!');
+        }
+
+        // ==================== ERP AUTH & SHELL ====================
+        function updateLoginLockBanner() {
+            const banner = document.getElementById('loginLockBanner');
+            const btn = document.getElementById('adminLoginBtn');
+            const now = Date.now();
+            const lockUntil = Number(state.rbac?.lockUntil || 0);
+            if (lockUntil > now) {
+                const secs = Math.ceil((lockUntil - now) / 1000);
+                banner.textContent = `تم قفل الدخول مؤقتاً بسبب محاولات متكررة. أعد المحاولة بعد ${secs} ثانية.`;
+                banner.classList.remove('hidden');
+                if (btn) btn.disabled = true;
+            } else {
+                banner.classList.add('hidden');
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function unlockErp(e) {
+            e.preventDefault();
+            const now = Date.now();
+            state.rbac = state.rbac || { users: [], failedAttempts: 0, lockUntil: 0 };
+            if (Number(state.rbac.lockUntil || 0) > now) {
+                updateLoginLockBanner();
+                return;
+            }
+            const username = document.getElementById('adminUsernameInput').value.trim().toLowerCase();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            const user = (state.rbac.users || []).find(u => u.username.toLowerCase() === username && u.active !== false);
+
+            let authenticated = false;
+            if (user) {
+                if (user.hash && user.salt) {
+                    const computed = await deriveCredentialHash(pin, user.salt);
+                    authenticated = computed === user.hash;
+                } else if (user.legacyPin && pin === user.legacyPin) {
+                    user.salt = randomHex(16);
+                    user.hash = await deriveCredentialHash(pin, user.salt);
+                    delete user.legacyPin;
+                    authenticated = true;
+                }
+            } else if (username === 'exec.admin' && (pin === state.security.pin || pin === '2026' || pin === 'admin123')) {
+                authenticated = true;
+            }
+
+            if (!authenticated) {
+                state.rbac.failedAttempts = Number(state.rbac.failedAttempts || 0) + 1;
+                if (state.rbac.failedAttempts >= 4) {
+                    const backoffMs = Math.min(300000, 15000 * Math.pow(2, state.rbac.failedAttempts - 4));
+                    state.rbac.lockUntil = Date.now() + backoffMs;
+                }
+                addAudit(`FAILED login attempt for "${username || 'unknown'}"`);
+                saveState();
+                updateLoginLockBanner();
+                showToast('بيانات الدخول غير صحيحة');
+                return;
+            }
+
+            state.rbac.failedAttempts = 0;
+            state.rbac.lockUntil = 0;
+            const role = user ? user.role : 'executive';
+            activeSession = {
+                userId: user ? user.id : 'u-exec',
+                username: user ? user.username : 'exec.admin',
+                name: user ? user.name : 'المدير التنفيذي',
+                role,
+                token: randomHex(12),
+                expiresAt: Date.now() + Math.max(1, Number(state.security.idleMinutes || 15)) * 60 * 1000
+            };
+            erpUnlocked = true;
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('adminLoginView').classList.add('hidden');
+            document.getElementById('erpShell').classList.remove('hidden');
+            addAudit(`Login success: ${activeSession.username} (${role})`);
+            saveState();
+            applyRbacUi();
+            switchErpModule(role === 'employee' ? 'employee' : 'overview');
+            resetIdleTimer();
+            showToast(`مرحباً ${activeSession.name} (${role})`);
+        }
+
+        function applyRbacUi() {
+            const role = activeSession?.role || 'employee';
+            const allowed = ROLE_PERMISSIONS[role] || [];
+            document.querySelectorAll('.erp-nav-btn[data-perm]').forEach(btn => {
+                const perm = btn.getAttribute('data-perm');
+                btn.classList.toggle('hidden', !allowed.includes(perm));
+            });
+            document.getElementById('erpActiveRoleBadge').textContent = `Role: ${role.toUpperCase()}`;
+            document.getElementById('erpUserChip').textContent = `${activeSession?.username || ''} • ${role}`;
+            document.getElementById('erpSessionMeta').textContent = `SID:${activeSession?.token?.slice(0,8) || ''}`;
+        }
+
+        function lockErp(reason = 'manual') {
+            stopTrackingSim();
+            if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+            if (activeSession) addAudit(`Session locked (${reason}): ${activeSession.username}`);
+            erpUnlocked = false;
+            activeSession = null;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+            location.hash = '#home';
+            if (reason === 'idle') showToast('تم قفل الجلسة تلقائياً بسبب الخمول');
+        }
+
+        function toggleErpSidebar() {
+            document.getElementById('erpSidebar').classList.toggle('-translate-x-full');
+        }
+
+        function switchErpModule(mod) {
+            if (!erpUnlocked || !activeSession) { location.hash = '#admin'; return; }
+            const permMap = {
+                employee:'employee_desk', overview:'overview', tracking:'tracking', orders:'orders',
+                trips:'trips', fleet:'fleet', hr:'hr', finance:'finance', expenses:'expenses', cms:'cms', security:'security'
+            };
+            if (!hasPermission(permMap[mod] || mod)) {
+                showToast('لا تملك صلاحية الوصول لهذا القسم');
+                mod = hasPermission('employee_desk') ? 'employee' : 'overview';
+            }
+            if (mod !== 'tracking') stopTrackingSim();
+            currentErpModule = mod;
+            document.querySelectorAll('.erp-module').forEach(m => m.classList.add('hidden'));
+            document.getElementById(`erp-${mod}`).classList.remove('hidden');
+            document.querySelectorAll('.erp-nav-btn').forEach(b => {
+                const active = b.getAttribute('data-erp') === mod;
+                b.className = active
+                    ? 'erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-black bg-emerald-600 text-white transition'
+                    : 'erp-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition';
+            });
+            const titles = {
+                employee:'مساحة الموظف', overview:'erpOverview', tracking:'erpTracking', orders:'erpOrders', trips:'erpTrips',
+                fleet:'erpFleet', hr:'erpHr', finance:'erpFinance', expenses:'erpExpenses', cms:'erpCms', security:'erpSecurity'
+            };
+            document.getElementById('erpModuleTitle').textContent = I18N[currentLang][titles[mod]] || titles[mod] || mod;
+            applyRbacUi();
+            renderCurrentErpModule();
+            if (window.innerWidth < 1024) document.getElementById('erpSidebar').classList.add('-translate-x-full');
+            lucide.createIcons();
+        }
+
+        function getSearchQuery() {
+            return (document.getElementById('erpSearchInput')?.value || '').trim().toLowerCase();
+        }
+
+        function renderCurrentErpModule() {
+            document.getElementById('erpOrdersBadge').textContent = state.orders.filter(o => o.status === 'New').length;
+            document.getElementById('erpInvBadge').textContent = state.invoices.filter(i => i.status !== 'Paid').length;
+            if (currentErpModule === 'employee') renderEmployeeDesk();
+            if (currentErpModule === 'overview') renderErpOverview();
+            if (currentErpModule === 'tracking') renderErpTracking();
+            if (currentErpModule === 'orders') renderErpOrders();
+            if (currentErpModule === 'trips') renderErpTrips();
+            if (currentErpModule === 'fleet') renderErpFleet();
+            if (currentErpModule === 'hr') renderErpHr();
+            if (currentErpModule === 'finance') renderErpFinance();
+            if (currentErpModule === 'expenses') renderErpExpenses();
+            if (currentErpModule === 'cms') syncCmsInputs();
+            if (currentErpModule === 'security') renderErpSecurity();
+            lucide.createIcons();
+        }
+
+        function renderEmployeeDesk() {
+            document.getElementById('empWelcomeTitle').textContent = `مرحباً ${activeSession?.name || 'موظف'} — المهام الميدانية`;
+            document.getElementById('empTasksList').innerHTML = state.trips.map(t => `
+                <div class="p-3 rounded-xl bg-slate-50 border flex justify-between items-center">
+                    <div><div class="font-bold text-slate-900">${escapeHTML(t.id)} • ${escapeHTML(t.truck)}</div><div class="text-[11px] text-slate-500">${escapeHTML(t.driver)} • ${escapeHTML(t.size)}</div></div>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">${escapeHTML(t.status)}</span>
+                </div>`).join('');
+            const sel = document.getElementById('empTripSelect');
+            if (sel) sel.innerHTML = state.trips.map(t => `<option value="${escapeHTML(t.id)}">${escapeHTML(t.id)} - ${escapeHTML(t.truck)} (${escapeHTML(t.status)})</option>`).join('');
+        }
+
+        function submitEmployeeCheckIn(e) {
+            e.preventDefault();
+            const id = document.getElementById('empTripSelect').value;
+            const tr = state.trips.find(t => t.id === id);
+            if (!tr) return;
+            tr.odoEnd = Number(document.getElementById('empOdoEnd').value);
+            tr.ticket = document.getElementById('empTicket').value.trim();
+            tr.status = 'Completed';
+            addAudit(`Employee ${activeSession.username} closed trip ${id}`);
+            saveState();
+            e.target.reset();
+            showToast('تم إغلاق الرحلة وتحديث السجل');
+        }
+
+        // ==================== 1. OVERVIEW & RENEWAL ALERTS ====================
+        function renderErpOverview() {
+            const revInclVat = state.invoices.filter(i => i.status === 'Paid').reduce((s, i) => s + i.subtotal * 1.15, 0);
+            const totalExp = state.expenses.reduce((s, x) => s + Number(x.cost || 0), 0);
+            const netProfit = revInclVat - totalExp;
+            const activeOrders = state.orders.filter(o => o.status !== 'Completed').length;
+            const utilPct = state.fleet.length ? Math.round((state.fleet.filter(f => f.status === 'On Site').length / state.fleet.length) * 100) : 0;
+
+            document.getElementById('erpKpiGrid').innerHTML = [
+                { lbl: 'الإيرادات المحصلة (شامل 15%)', val: `${revInclVat.toFixed(0)} ر.س`, col: 'text-emerald-700' },
+                { lbl: 'الوقود والصيانة', val: `${totalExp.toFixed(0)} ر.س`, col: 'text-rose-600' },
+                { lbl: 'صافي الربح التقديري', val: `${netProfit.toFixed(0)} ر.س`, col: netProfit >= 0 ? 'text-slate-900' : 'text-rose-700' },
+                { lbl: 'الطلبات النشطة', val: activeOrders, col: 'text-sky-700' },
+                { lbl: 'نسبة تشغيل الأسطول', val: `${utilPct}%`, col: 'text-amber-600' }
+            ].map(k => `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="text-xs text-slate-500 font-bold">${k.lbl}</div>
+                <div class="text-2xl font-black mt-1 font-mono ${k.col}">${k.val}</div>
+            </div>`).join('');
+
+            const now = Date.now();
+            const alerts = state.orders.filter(o => o.status !== 'Completed' && o.dueDate && (new Date(o.dueDate).getTime() - now) <= 3 * 86400000);
+            document.getElementById('erpRenewalAlerts').innerHTML = alerts.map(a => `
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="font-bold text-amber-950">تنبيه تجديد/سحب حاوية: <strong>${escapeHTML(a.name)}</strong> (${escapeHTML(a.id)}) — موعد الانتهاء: <span class="font-mono">${escapeHTML(a.dueDate)}</span></div>
+                    <button onclick="openWhatsAppGeneral('تذكير انتهاء مدة إيجار الحاوية ${escapeHTML(a.id)} للعميل ${escapeHTML(a.name)}')" class="px-3 py-1 rounded-lg bg-amber-600 text-white font-black">إشعار واتساب</button>
+                </div>`).join('');
+
+            const months = [
+                { m:'Jul', r:18, e:7 }, { m:'Aug', r:24, e:9 }, { m:'Sep', r:21, e:8 },
+                { m:'Oct', r:29, e:11 }, { m:'Nov', r:27, e:10 }, { m:'Dec', r:Math.max(12, Math.round(revInclVat/1000)||22), e:Math.max(4, Math.round(totalExp/1000)||8) }
+            ];
+            document.getElementById('erpMonthlyChart').innerHTML = months.map(x => `
+                <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full flex items-end justify-center gap-1 h-40">
+                        <div class="w-4 sm:w-6 bg-emerald-600 rounded-t-lg" style="height:${Math.min(100, x.r*3)}%" title="Revenue: ${x.r}k"></div>
+                        <div class="w-4 sm:w-6 bg-rose-400 rounded-t-lg" style="height:${Math.min(100, x.e*3)}%" title="Expenses: ${x.e}k"></div>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-500">${x.m}</span>
+                </div>`).join('');
+
+            document.getElementById('erpRecentOrders').innerHTML = state.orders.slice(0, 5).map(o => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border">
+                    <div><div class="font-bold text-slate-900">${escapeHTML(o.name)}</div><div class="text-[11px] text-slate-500">${escapeHTML(o.item)} • ${escapeHTML(o.location)}</div></div>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">${escapeHTML(o.status)}</span>
+                </div>`).join('');
+        }
+
+        // ==================== 2. LIVE TRUCK TRACKING ====================
+        function getTrackColor(s) {
+            return s === 'En Route' ? '#34d399' : s === 'Loading' ? '#38bdf8' : s === 'Dumping' ? '#fbbf24' : s === 'Maintenance' ? '#fb7185' : '#94a3b8';
+        }
+        function stopTrackingSim() {
+            if (trackSimTimer) { clearInterval(trackSimTimer); trackSimTimer = null; }
+            const lbl = document.getElementById('simToggleLabel');
+            if (lbl) lbl.textContent = currentLang === 'ar' ? 'تشغيل التتبع الحي' : 'Start Live Sim';
+        }
+        function toggleLiveSimulation() {
+            if (trackSimTimer) { stopTrackingSim(); return; }
+            document.getElementById('simToggleLabel').textContent = currentLang === 'ar' ? 'إيقاف التتبع الحي' : 'Pause Live Sim';
+            trackSimTimer = setInterval(() => pingAllTrucks(true), 2200);
+        }
+        function pingAllTrucks(silent) {
+            const now = new Date().toTimeString().slice(0, 5);
+            state.tracking.forEach(t => {
+                t.lastPing = now;
+                if (t.status === 'En Route') {
+                    const dx = t.targetX - t.x, dy = t.targetY - t.y, d = Math.hypot(dx, dy);
+                    if (d < 14) { t.status = 'Loading'; t.speed = 0; t.eta = 'On Site'; t.history.unshift(`${now} Arrived at ${t.district}`); }
+                    else { t.x = Math.round(t.x + (dx/d)*18); t.y = Math.round(t.y + (dy/d)*18); t.speed = 55 + Math.floor(Math.random()*20); t.fuel = Math.max(10, t.fuel - 1); }
+                }
+            });
+            const lbl = document.getElementById('trackLastPingLabel');
+            if (lbl) lbl.textContent = `Last ping: ${now}`;
+            if (!silent) showToast('GPS Updated');
+            if (currentErpModule === 'tracking') renderErpTracking();
+        }
+        function selectTruck(id) { selectedTrackId = id; renderErpTracking(); }
+        function renderErpTracking() {
+            const isAr = currentLang === 'ar';
+            const f = document.getElementById('trackStatusFilter')?.value || 'all';
+            const list = state.tracking.filter(t => f === 'all' || t.status === f);
+            document.getElementById('trackRoutesLayer').innerHTML = list.map(t => `<line x1="${t.x}" y1="${t.y}" x2="${t.targetX}" y2="${t.targetY}" stroke="${getTrackColor(t.status)}" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>`).join('');
+            document.getElementById('trackPinsLayer').innerHTML = list.map(t => {
+                const c = getTrackColor(t.status), act = t.id === selectedTrackId;
+                return `<g onclick="selectTruck('${escapeHTML(t.id)}')" class="cursor-pointer">
+                    ${act ? `<circle cx="${t.x}" cy="${t.y}" r="22" fill="${c}" opacity="0.22"/>` : ''}
+                    <circle cx="${t.x}" cy="${t.y}" r="12" fill="#0f172a" stroke="${c}" stroke-width="3"/>
+                    <text x="${t.x}" y="${t.y+4}" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="900">${escapeHTML(t.id.replace('TRK-','T'))}</text>
+                </g>`;
+            }).join('');
+            const sel = state.tracking.find(t => t.id === selectedTrackId) || list[0];
+            if (sel) {
+                document.getElementById('trackInspectorCard').innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div><div class="text-[11px] font-mono text-emerald-700 font-black">${escapeHTML(sel.id)}</div><h3 class="text-base font-black">${escapeHTML(sel.label)}</h3><div class="text-xs text-slate-500">${escapeHTML(sel.driver)}</div></div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-100">${escapeHTML(sel.status)}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-slate-50 p-2 rounded-xl border"><div class="text-[10px] text-slate-500">السرعة</div><div class="font-mono font-black text-xs">${sel.speed} km/h</div></div>
+                        <div class="bg-slate-50 p-2 rounded-xl border"><div class="text-[10px] text-slate-500">الوقود</div><div class="font-mono font-black text-xs text-emerald-700">${sel.fuel}%</div></div>
+                        <div class="bg-slate-50 p-2 rounded-xl border"><div class="text-[10px] text-slate-500">ETA</div><div class="font-mono font-black text-xs">${escapeHTML(sel.eta)}</div></div>
+                    </div>
+                    <button onclick="openWhatsAppGeneral('متابعة شاحنة: ${escapeHTML(sel.label)} (${escapeHTML(sel.districtAr)})')" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">متابعة عبر واتساب</button>`;
+                document.getElementById('trackRouteLog').innerHTML = (sel.history || []).map(h => `<div>${escapeHTML(h)}</div>`).join('');
+            }
+            document.getElementById('erpTrackingTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">الشاحنة</th><th class="p-3 text-start">السائق</th><th class="p-3 text-start">الحي</th><th class="p-3 text-start">السرعة</th><th class="p-3 text-start">الوقود</th><th class="p-3 text-start">الحالة</th></tr></thead><tbody class="divide-y">${list.map(t => `<tr onclick="selectTruck('${escapeHTML(t.id)}')" class="cursor-pointer hover:bg-slate-50"><td class="p-3 font-bold">${escapeHTML(t.id)} - ${escapeHTML(t.label)}</td><td class="p-3">${escapeHTML(t.driver)}</td><td class="p-3">${escapeHTML(isAr?t.districtAr:t.district)}</td><td class="p-3 font-mono">${t.speed}</td><td class="p-3 font-mono">${t.fuel}%</td><td class="p-3">${escapeHTML(t.status)}</td></tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 3. ORDERS CRM ====================
+        function addErpOrder(e) {
+            e.preventDefault();
+            state.orders.unshift({ id:'ORD-'+Math.floor(2500+Math.random()*7000), name:oName.value, phone:oPhone.value, location:oLocation.value, item:oItem.value, dueDate:oDueDate.value||new Date(Date.now()+10*86400000).toISOString().slice(0,10), status:'New', date:new Date().toISOString().slice(0,10) });
+            e.target.reset(); addAudit('Added new order'); saveState(); showToast('Order added');
+        }
+        function updateOrderStatus(id, st) { const o = state.orders.find(x=>x.id===id); if(o){ o.status=st; saveState(); } }
+        function deleteOrder(id) { state.orders = state.orders.filter(x=>x.id!==id); saveState(); }
+        function renderErpOrders() {
+            const q = getSearchQuery();
+            const list = state.orders.filter(o => !q || JSON.stringify(o).toLowerCase().includes(q));
+            document.getElementById('erpOrdersTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">ID</th><th class="p-3 text-start">العميل</th><th class="p-3 text-start">الموقع</th><th class="p-3 text-start">الحاوية</th><th class="p-3 text-start">الانتهاء</th><th class="p-3 text-start">الحالة</th><th class="p-3 text-end">إجراء</th></tr></thead><tbody class="divide-y">${list.map(o => `<tr>
+                <td class="p-3 font-mono">${escapeHTML(o.id)}</td><td class="p-3 font-bold">${escapeHTML(o.name)}<div class="text-[10px] font-mono text-slate-400" dir="ltr">${escapeHTML(o.phone)}</div></td>
+                <td class="p-3">${escapeHTML(o.location)}</td><td class="p-3">${escapeHTML(o.item)}</td><td class="p-3 font-mono">${escapeHTML(o.dueDate||'—')}</td>
+                <td class="p-3"><select onchange="updateOrderStatus('${escapeHTML(o.id)}',this.value)" class="px-2 py-1 border rounded-lg text-[11px]">${['New','Scheduled','On Site','Completed'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+                <td class="p-3 text-end space-x-1 space-x-reverse"><button onclick="openWhatsAppGeneral('طلب ${escapeHTML(o.id)} - ${escapeHTML(o.location)}')" class="px-2 py-1 rounded bg-emerald-600 text-white font-bold">WA</button><button onclick="deleteOrder('${escapeHTML(o.id)}')" class="px-2 py-1 rounded bg-rose-600 text-white font-bold">×</button></td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 4. TRIP SHEETS ====================
+        function addErpTrip(e) {
+            e.preventDefault();
+            state.trips.unshift({ id:'TRP-'+Math.floor(910+Math.random()*900), truck:trTruck.value, driver:trDriver.value, size:trSize.value, odoStart:Number(trOdoStart.value), odoEnd:trOdoEnd.value?Number(trOdoEnd.value):'', ticket:trTicket.value, weight:trWeight.value, status:'Checked In', date:new Date().toISOString().slice(0,10) });
+            e.target.reset(); addAudit('Logged driver trip sheet'); saveState(); showToast('Trip sheet saved');
+        }
+        function updateTripStatus(id, st) { const t = state.trips.find(x=>x.id===id); if(t){ t.status=st; saveState(); } }
+        function renderErpTrips() {
+            document.getElementById('erpTripsTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">ID</th><th class="p-3 text-start">الشاحنة</th><th class="p-3 text-start">السائق</th><th class="p-3 text-start">المقاس</th><th class="p-3 text-start">العداد</th><th class="p-3 text-start">تذكرة المردم</th><th class="p-3 text-start">الوزن (طن)</th><th class="p-3 text-start">الحالة</th></tr></thead><tbody class="divide-y">${state.trips.map(t => `<tr>
+                <td class="p-3 font-mono">${escapeHTML(t.id)}</td><td class="p-3 font-bold">${escapeHTML(t.truck)}</td><td class="p-3">${escapeHTML(t.driver)}</td><td class="p-3">${escapeHTML(t.size)}</td>
+                <td class="p-3 font-mono">${t.odoStart} → ${t.odoEnd||'—'}</td><td class="p-3 font-mono">${escapeHTML(t.ticket||'—')}</td><td class="p-3 font-mono">${escapeHTML(t.weight||'—')}</td>
+                <td class="p-3"><select onchange="updateTripStatus('${escapeHTML(t.id)}',this.value)" class="px-2 py-1 border rounded-lg text-[11px]">${['Pending','Checked In','Completed'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 5. FLEET ====================
+        function addErpFleet(e) {
+            e.preventDefault();
+            state.fleet.push({ id:'f'+Date.now(), titleAr:fTitleAr.value, titleEn:fTitleEn.value, category:fCat.value, capacity:'Standard', price:Number(fPrice.value), status:'Available', img:fImg.value.trim() });
+            e.target.reset(); addAudit('Added fleet unit'); saveState(); showToast('Fleet item saved');
+        }
+        function updateFleetStatus(id, st) { const f = state.fleet.find(x=>x.id===id); if(f){ f.status=st; saveState(); } }
+        function deleteFleet(id) { state.fleet = state.fleet.filter(x=>x.id!==id); saveState(); }
+        function renderErpFleet() {
+            document.getElementById('erpFleetTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">المعدة</th><th class="p-3 text-start">الفئة</th><th class="p-3 text-start">السعر/يوم</th><th class="p-3 text-start">الحالة</th><th class="p-3 text-end">حذف</th></tr></thead><tbody class="divide-y">${state.fleet.map(f => `<tr>
+                <td class="p-3 font-bold">${escapeHTML(f.titleAr)}<div class="text-[10px] text-slate-400">${escapeHTML(f.titleEn)}</div></td><td class="p-3">${escapeHTML(f.category)}</td><td class="p-3 font-mono">${f.price} SAR</td>
+                <td class="p-3"><select onchange="updateFleetStatus('${escapeHTML(f.id)}',this.value)" class="px-2 py-1 border rounded-lg text-[11px]">${['Available','On Site','Maintenance'].map(s=>`<option ${f.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+                <td class="p-3 text-end"><button onclick="deleteFleet('${escapeHTML(f.id)}')" class="px-2 py-1 rounded bg-rose-600 text-white font-bold">×</button></td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 6. HR / DRIVERS ====================
+        function addErpDriver(e) {
+            e.preventDefault();
+            state.drivers.push({ id:'d'+Date.now(), name:dName.value, phone:dPhone.value, truck:dTruck.value, expiry:dExpiry.value, status:'On Duty' });
+            e.target.reset(); addAudit('Added driver'); saveState(); showToast('Driver added');
+        }
+        function renderErpHr() {
+            document.getElementById('erpHrTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">السائق</th><th class="p-3 text-start">الجوال</th><th class="p-3 text-start">الشاحنة</th><th class="p-3 text-start">انتهاء الإقامة/الرخصة</th><th class="p-3 text-start">الحالة</th></tr></thead><tbody class="divide-y">${state.drivers.map(d => `<tr>
+                <td class="p-3 font-bold">${escapeHTML(d.name)}</td><td class="p-3 font-mono" dir="ltr">${escapeHTML(d.phone)}</td><td class="p-3 font-mono">${escapeHTML(d.truck||'—')}</td><td class="p-3 font-mono">${escapeHTML(d.expiry)}</td><td class="p-3">${escapeHTML(d.status)}</td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 7. FINANCE, AGING RECEIVABLES, ZATCA TLV QR & PDF ====================
+        function buildZatcaTlvBase64(seller, vatNo, timestamp, total, vat) {
+            const encoder = new TextEncoder();
+            const tlv = (tag, val) => { const bytes = encoder.encode(String(val)); return [tag, bytes.length, ...bytes]; };
+            const all = new Uint8Array([...tlv(1, seller), ...tlv(2, vatNo), ...tlv(3, timestamp), ...tlv(4, total), ...tlv(5, vat)]);
+            let bin = '';
+            all.forEach(b => bin += String.fromCharCode(b));
+            return btoa(bin);
+        }
+
+        function renderDeterministicQrSvg(seedText) {
+            const size = 21, cell = 4;
+            let hash = 0;
+            for (let i = 0; i < seedText.length; i++) hash = ((hash << 5) - hash + seedText.charCodeAt(i)) | 0;
+            let rects = '';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    const finder = (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+                    let on = false;
+                    if (finder) {
+                        const lr = r >= size - 7 ? r - (size - 7) : r;
+                        const lc = c >= size - 7 ? c - (size - 7) : c;
+                        on = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+                    } else on = (((r * 31 + c * 17 + Math.abs(hash)) % 13) % 2) === 0;
+                    if (on) rects += `<rect x="${c*cell}" y="${r*cell}" width="${cell}" height="${cell}" fill="#0f172a"/>`;
+                }
+            }
+            return `<svg viewBox="0 0 ${size*cell} ${size*cell}" width="84" height="84" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+        }
+
+        function addErpInvoice(e) {
+            e.preventDefault();
+            state.invoices.unshift({ id:'INV-'+Math.floor(1010+Math.random()*8900), client:invClient.value, desc:invDesc.value, subtotal:Number(invSub.value), status:invStatus.value, date:new Date().toISOString().slice(0,10) });
+            e.target.reset(); addAudit('Created ZATCA invoice'); saveState(); showToast('Invoice created');
+        }
+        function deleteInvoice(id) { state.invoices = state.invoices.filter(x=>x.id!==id); saveState(); }
+        function openInvoiceModal(id) {
+            const inv = state.invoices.find(x => x.id === id);
+            if (!inv) return;
+            activeInvoiceId = id;
+            const vat = inv.subtotal * 0.15, total = inv.subtotal + vat;
+            const tlvB64 = buildZatcaTlvBase64(state.brand.nameAr, state.security.vatNumber, `${inv.date}T20:00:00Z`, total.toFixed(2), vat.toFixed(2));
+            invModalBrand.textContent = state.brand.nameAr;
+            invModalCr.textContent = state.security.crNumber;
+            invModalMwan.textContent = state.security.mwanLicense;
+            invModalVatNo.textContent = state.security.vatNumber;
+            invModalNo.textContent = inv.id;
+            invModalDate.textContent = inv.date;
+            invModalClient.textContent = inv.client;
+            invModalStatus.textContent = inv.status;
+            invModalDesc.textContent = inv.desc;
+            invModalSub.textContent = inv.subtotal.toFixed(2) + ' SAR';
+            invModalVat.textContent = vat.toFixed(2) + ' SAR';
+            invModalTotal.textContent = total.toFixed(2) + ' SAR';
+            invModalTlv.textContent = tlvB64;
+            invModalQrBox.innerHTML = renderDeterministicQrSvg(tlvB64);
+            document.getElementById('invoiceModal').classList.remove('hidden');
+        }
+        function closeInvoiceModal() { activeInvoiceId = null; document.getElementById('invoiceModal').classList.add('hidden'); }
+
+        function renderErpFinance() {
+            const paid = state.invoices.filter(i=>i.status==='Paid').reduce((s,i)=>s+i.subtotal*1.15,0);
+            const pend = state.invoices.filter(i=>i.status==='Pending').reduce((s,i)=>s+i.subtotal*1.15,0);
+            const over = state.invoices.filter(i=>i.status==='Overdue').reduce((s,i)=>s+i.subtotal*1.15,0);
+            document.getElementById('erpFinanceSummary').innerHTML = [
+                { l:'محصل (شامل 15%)', v:paid, c:'text-emerald-700' },
+                { l:'معلق (Pending)', v:pend, c:'text-amber-600' },
+                { l:'متأخر (Overdue)', v:over, c:'text-rose-600' }
+            ].map(x=>`<div class="bg-white rounded-2xl border p-4 shadow-sm"><div class="text-xs text-slate-500 font-bold">${x.l}</div><div class="text-xl font-black font-mono mt-1 ${x.c}">${x.v.toFixed(2)} SAR</div></div>`).join('');
+
+            const buckets = [
+                { label: 'Current (0-30d)', sum: 0 },
+                { label: '1-30 Days', sum: 0 },
+                { label: '31-60 Days', sum: 0 },
+                { label: '60+ Days', sum: 0 }
+            ];
+            const now = Date.now();
+            state.invoices.filter(i => i.status !== 'Paid').forEach(i => {
+                const days = Math.max(0, Math.floor((now - new Date(i.date).getTime()) / 86400000));
+                const amt = i.subtotal * 1.15;
+                if (days <= 15) buckets[0].sum += amt;
+                else if (days <= 30) buckets[1].sum += amt;
+                else if (days <= 60) buckets[2].sum += amt;
+                else buckets[3].sum += amt;
+            });
+            document.getElementById('erpAgingBuckets').innerHTML = buckets.map(b => `
+                <div class="bg-white rounded-2xl border p-3.5 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-500">Aging: ${b.label}</div>
+                    <div class="text-base font-black font-mono text-slate-900 mt-1">${b.sum.toFixed(2)} SAR</div>
+                </div>`).join('');
+
+            document.getElementById('erpInvoicesTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">رقم الفاتورة</th><th class="p-3 text-start">العميل</th><th class="p-3 text-start">الإجمالي (15% VAT)</th><th class="p-3 text-start">الحالة</th><th class="p-3 text-end">إجراء</th></tr></thead><tbody class="divide-y">${state.invoices.map(i => `<tr>
+                <td class="p-3 font-mono font-bold">${escapeHTML(i.id)}</td><td class="p-3 font-bold">${escapeHTML(i.client)}</td><td class="p-3 font-mono font-black">${(i.subtotal*1.15).toFixed(2)} SAR</td><td class="p-3">${escapeHTML(i.status)}</td>
+                <td class="p-3 text-end space-x-1 space-x-reverse">
+                    <button onclick="openInvoiceModal('${escapeHTML(i.id)}')" class="px-2.5 py-1 rounded bg-slate-900 text-white font-bold">PDF / QR</button>
+                    <button onclick="activeInvoiceId='${escapeHTML(i.id)}';exportActiveInvoiceExcel()" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">Excel</button>
+                    <button onclick="deleteInvoice('${escapeHTML(i.id)}')" class="px-2 py-1 rounded bg-rose-600 text-white font-bold">×</button>
+                </td></tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 8. FUEL & MAINTENANCE EXPENSES ====================
+        function addErpExpense(e) {
+            e.preventDefault();
+            state.expenses.unshift({ id:'EXP-'+Math.floor(310+Math.random()*690), truck:exTruck.value, category:exCat.value, cost:Number(exCost.value), ref:exRef.value, date:new Date().toISOString().slice(0,10) });
+            e.target.reset(); addAudit('Logged fuel/maintenance expense'); saveState(); showToast('Expense logged');
+        }
+        function deleteExpense(id) { state.expenses = state.expenses.filter(x=>x.id!==id); saveState(); }
+        function renderErpExpenses() {
+            document.getElementById('erpExpensesTable').innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">ID</th><th class="p-3 text-start">الشاحنة</th><th class="p-3 text-start">الفئة</th><th class="p-3 text-start">التكلفة</th><th class="p-3 text-start">المرجع</th><th class="p-3 text-start">التاريخ</th><th class="p-3 text-end">حذف</th></tr></thead><tbody class="divide-y">${state.expenses.map(x => `<tr>
+                <td class="p-3 font-mono">${escapeHTML(x.id)}</td><td class="p-3 font-bold">${escapeHTML(x.truck)}</td><td class="p-3">${escapeHTML(x.category)}</td><td class="p-3 font-mono text-rose-600 font-black">${Number(x.cost).toFixed(2)} SAR</td><td class="p-3 font-mono">${escapeHTML(x.ref||'—')}</td><td class="p-3 font-mono">${escapeHTML(x.date)}</td>
+                <td class="p-3 text-end"><button onclick="deleteExpense('${escapeHTML(x.id)}')" class="px-2 py-1 rounded bg-rose-600 text-white font-bold">×</button></td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        // ==================== 9. CMS & 10. SECURITY + SUPABASE ====================
+        function syncCmsInputs() {
+            cmsNameAr.value = state.brand.nameAr; cmsNameEn.value = state.brand.nameEn;
+            cmsPhone.value = state.brand.phone; cmsWa.value = state.brand.whatsapp;
+            cmsPrimary.value = state.brand.primary; cmsAccent.value = state.brand.accent;
+            cmsHeroAr.value = state.brand.heroAr; cmsHeroEn.value = state.brand.heroEn;
+            cmsBannerOn.checked = !!state.brand.bannerOn; cmsBannerText.value = state.brand.bannerText || '';
+        }
+        function saveCmsSettings() {
+            state.brand = {
+                nameAr: cmsNameAr.value, nameEn: cmsNameEn.value, phone: cmsPhone.value, whatsapp: cmsWa.value,
+                primary: cmsPrimary.value, accent: cmsAccent.value, heroAr: cmsHeroAr.value, heroEn: cmsHeroEn.value,
+                bannerOn: cmsBannerOn.checked, bannerText: cmsBannerText.value
+            };
+            addAudit('Updated Website CMS & Branding'); saveState(); showToast('Branding updated live');
+        }
+        function renderErpSecurity() {
+            secCr.value = state.security.crNumber; secMwan.value = state.security.mwanLicense; secVat.value = state.security.vatNumber;
+            secIdleMins.value = state.security.idleMinutes || 15;
+            sbUrl.value = state.supabase?.url || ''; sbKey.value = state.supabase?.anonKey || '';
+            erpAuditLog.innerHTML = state.audit.map(a => `<div class="py-1 border-b border-slate-200/70 last:border-0">${escapeHTML(a)}</div>`).join('');
+            renderRbacUsersTable();
+        }
+
+        function renderRbacUsersTable() {
+            const box = document.getElementById('rbacUsersTable');
+            if (!box) return;
+            const users = state.rbac?.users || [];
+            box.innerHTML = `<table class="w-full text-xs"><thead class="bg-slate-50 border-b"><tr><th class="p-3 text-start">Username</th><th class="p-3 text-start">الاسم</th><th class="p-3 text-start">الدور (Role)</th><th class="p-3 text-start">الحالة</th><th class="p-3 text-end">إجراءات</th></tr></thead><tbody class="divide-y">${users.map(u => `<tr>
+                <td class="p-3 font-mono font-bold">${escapeHTML(u.username)}</td>
+                <td class="p-3">${escapeHTML(u.name)}</td>
+                <td class="p-3"><select onchange="updateRbacRole('${escapeHTML(u.id)}',this.value)" class="px-2 py-1 border rounded-lg text-[11px]">${['employee','dispatcher','finance','executive'].map(r=>`<option ${u.role===r?'selected':''}>${r}</option>`).join('')}</select></td>
+                <td class="p-3">${u.active!==false?'<span class="text-emerald-700 font-bold">Active</span>':'<span class="text-rose-600 font-bold">Disabled</span>'}</td>
+                <td class="p-3 text-end space-x-1 space-x-reverse">
+                    <button onclick="toggleRbacUser('${escapeHTML(u.id)}')" class="px-2 py-1 rounded bg-slate-800 text-white font-bold">${u.active!==false?'Disable':'Enable'}</button>
+                    ${u.username!=='exec.admin'?`<button onclick="deleteRbacUser('${escapeHTML(u.id)}')" class="px-2 py-1 rounded bg-rose-600 text-white font-bold">×</button>`:''}
+                </td>
+            </tr>`).join('')}</tbody></table>`;
+        }
+
+        async function addRbacUser(e) {
+            e.preventDefault();
+            if (!hasPermission('security')) { showToast('Executive permission required'); return; }
+            const username = uUsername.value.trim().toLowerCase();
+            if ((state.rbac.users || []).some(u => u.username.toLowerCase() === username)) {
+                showToast('اسم المستخدم موجود مسبقاً');
+                return;
+            }
+            const salt = randomHex(16);
+            const hash = await deriveCredentialHash(uPin.value.trim(), salt);
+            state.rbac.users.push({ id:'u-'+Date.now(), username, name:uName.value.trim(), role:uRole.value, active:true, salt, hash });
+            addAudit(`Created RBAC user ${username} (${uRole.value})`);
+            e.target.reset();
+            saveState();
+            showToast('تم إنشاء حساب الموظف بنجاح');
+        }
+        function updateRbacRole(id, role) {
+            const u = (state.rbac.users || []).find(x => x.id === id);
+            if (!u) return;
+            u.role = role;
+            addAudit(`Changed role for ${u.username} to ${role}`);
+            saveState();
+        }
+        function toggleRbacUser(id) {
+            const u = (state.rbac.users || []).find(x => x.id === id);
+            if (!u || u.username === 'exec.admin') return;
+            u.active = u.active === false ? true : false;
+            addAudit(`Toggled user ${u.username} active=${u.active}`);
+            saveState();
+        }
+        function deleteRbacUser(id) {
+            const u = (state.rbac.users || []).find(x => x.id === id);
+            if (!u || u.username === 'exec.admin') return;
+            state.rbac.users = state.rbac.users.filter(x => x.id !== id);
+            addAudit(`Deleted RBAC user ${u.username}`);
+            saveState();
+        }
+
+        function saveSecuritySettings() {
+            state.security.crNumber = secCr.value.trim(); state.security.mwanLicense = secMwan.value.trim(); state.security.vatNumber = secVat.value.trim();
+            state.security.idleMinutes = Math.max(1, Number(secIdleMins.value || 15));
+            addAudit('Updated CR/MWAN/VAT & idle timeout'); saveState(); resetIdleTimer(); showToast('Security settings saved');
+        }
+        function saveSupabaseConfig() {
+            const url = sbUrl.value.trim();
+            const key = sbKey.value.trim();
+            if (url && !/^https?:\/\//i.test(url)) { showToast('Invalid Supabase URL'); return; }
+            state.supabase = { url, anonKey: key };
+            addAudit('Updated Supabase Cloud Sync config');
+            saveState();
+            showToast('Supabase config saved');
+        }
+        function copySupabaseSql() {
+            const sql = document.getElementById('supabaseSqlBox').textContent;
+            const ta = document.createElement('textarea');
+            ta.value = sql;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('SQL schema copied');
+            } catch {
+                showToast('Copy failed');
+            }
+            document.body.removeChild(ta);
+        }
+        // ==================== UTF-8 BOM EXCEL/CSV & JSON EXPORTS ====================
+        function downloadCsv(name, rows) {
+            if (!hasPermission('export') && activeSession?.role !== 'executive') {
+                showToast('لا تملك صلاحية تصدير البيانات');
+                return;
+            }
+            const csv = rows.map(r => r.map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+            showToast('Excel (.csv) exported');
+        }
+        function exportOrdersExcel() { downloadCsv('alestedarh-orders.csv', [['ID','Name','Phone','Location','Item','DueDate','Status','Date'], ...state.orders.map(o=>[o.id,o.name,o.phone,o.location,o.item,o.dueDate,o.status,o.date])]); }
+        function exportTripsExcel() { downloadCsv('alestedarh-trips.csv', [['ID','Truck','Driver','Size','Odo Start','Odo End','Ticket','Weight (t)','Status','Date'], ...state.trips.map(t=>[t.id,t.truck,t.driver,t.size,t.odoStart,t.odoEnd,t.ticket,t.weight,t.status,t.date])]); }
+        function exportTrackingExcel() { downloadCsv('alestedarh-tracking.csv', [['ID','Label','Driver','Status','District','Speed','Fuel%','ETA','Last Ping'], ...state.tracking.map(t=>[t.id,t.label,t.driver,t.status,t.districtAr,t.speed,t.fuel,t.eta,t.lastPing])]); }
+        function exportExpensesExcel() { downloadCsv('alestedarh-expenses.csv', [['ID','Truck','Category','Cost (SAR)','Ref','Date'], ...state.expenses.map(x=>[x.id,x.truck,x.category,x.cost,x.ref,x.date])]); }
+        function exportInvoicesExcel() { downloadCsv('alestedarh-invoices.csv', [['ID','Client','Description','Subtotal','VAT 15%','Total','Status','Date'], ...state.invoices.map(i=>[i.id,i.client,i.desc,i.subtotal.toFixed(2),(i.subtotal*0.15).toFixed(2),(i.subtotal*1.15).toFixed(2),i.status,i.date])]); }
+        function exportActiveInvoiceExcel() {
+            const i = state.invoices.find(x=>x.id===activeInvoiceId); if(!i) return;
+            downloadCsv(`${i.id}.csv`, [['Field','Value'],['Company',state.brand.nameAr],['VAT No',state.security.vatNumber],['Invoice',i.id],['Client',i.client],['Desc',i.desc],['Subtotal',i.subtotal.toFixed(2)],['VAT 15%',(i.subtotal*0.15).toFixed(2)],['Total',(i.subtotal*1.15).toFixed(2)],['Status',i.status]]);
+        }
+        function exportBackupJson() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'alestedarh-erp-backup.json'; a.click();
+            showToast('JSON backup downloaded');
+        }
+        function importBackupJson(e) {
+            const file = e.target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    if (parsed.brand && parsed.fleet) { state = parsed; addAudit('Restored JSON backup'); saveState(); showToast('Backup restored'); }
+                } catch { showToast('Invalid JSON file'); }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==================== INIT ====================
+        window.addEventListener('hashchange', handleRoute);
+        window.onload = function () {
+            document.getElementById('heroIllustration').innerHTML = getEquipmentSVG('rolloff');
+            applyBranding();
+            renderServices();
+            renderPublicFleet();
+            renderEstimator();
+            renderBookWizard();
+            renderDriverWorkspace();
+            updateLoginLockBanner();
+            handleRoute();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
