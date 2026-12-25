@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الاستدارة للخدمات البيئية | Al-Estedarh For Environmental Services</title>
+    <meta name="description" content="شريكك الموثوق في إدارة النفايات والخدمات البيئية في الرياض. تأجير حاويات الأنقاض والمخلفات، النقل البيئي، وعقود المشاريع والشركات.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --brand-primary: #0f5132;
+            --brand-primary-dark: #0a3622;
+            --brand-accent: #10b981;
+            --brand-surface: #f8fafc;
+            --brand-radius: 1rem;
+        }
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--brand-surface);
+            color: #0f172a;
+        }
+        .page-view {
+            animation: pageFade 0.28s ease-out;
+        }
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+        .brand-btn {
+            background-color: var(--brand-primary);
+            color: #fff;
+        }
+        .brand-btn:hover {
+            filter: brightness(1.08);
+        }
+        .brand-text {
+            color: var(--brand-primary);
+        }
+        .brand-badge {
+            background-color: rgba(16, 185, 129, 0.12);
+            color: var(--brand-primary);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+        }
+        /* Custom scrollbar for preview drawer and tables */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Optional Maintenance Banner (Controlled from Admin) -->
+    <div id="maintenanceBanner" class="hidden bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold text-center px-4 py-2">
+        <span id="maintenanceBannerText">تنبيه: الموقع قيد التحديث المجدول. للاستفسار العاجل اتصل على 0580401010</span>
+    </div>
+
+    <!-- Top Corporate Strip -->
+    <div class="bg-slate-900 text-slate-200 text-xs border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-4">
+                <a id="topPhoneLink" href="tel:0580401010" class="flex items-center gap-1.5 hover:text-emerald-400 transition font-semibold" dir="ltr">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span id="topPhoneText">0580401010</span>
+                </a>
+                <span class="hidden sm:inline text-slate-600">|</span>
+                <span class="flex items-center gap-1.5 text-slate-300">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span data-i18n="topLocation">الرياض، المملكة العربية السعودية</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hidden md:inline-flex items-center gap-1 text-emerald-300 font-semibold">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="topLicense">مرخص من موان وأمانة الرياض</span>
+                </span>
+                <button onclick="navigateTo('admin')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold transition">
+                    <i data-lucide="lock" class="w-3 h-3"></i>
+                    <span data-i18n="navAdmin">الإدارة</span>
+                </button>
+                <button onclick="toggleLanguage()" id="langToggleBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black tracking-wide transition">
+                    EN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group shrink-0">
+                <div id="headerLogoBox" class="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-md transition group-hover:scale-105" style="background-color: var(--brand-primary);">
+                    <!-- Custom Al-Estedarh Leaf-in-D SVG Emblem -->
+                    <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 8H22C29.732 8 34 13.3726 34 20C34 26.6274 29.732 32 22 32H12V27H21.5C26 27 28.5 24 28.5 20C28.5 16 26 13 21.5 13H12V8Z" fill="white"/>
+                        <path d="M8 28C8 19 14 14 20 14C20 20 16 28 8 28Z" fill="#34d399"/>
+                    </svg>
+                </div>
+                <div>
+                    <div id="headerBrandName" class="text-lg sm:text-xl font-black text-slate-900 leading-tight">شركة الاستدارة</div>
+                    <div id="headerBrandSub" class="text-xs font-bold brand-text">للخدمات البيئية</div>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-1" id="desktopNav">
+                <a href="#home" data-route="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition" data-i18n="navHome">الرئيسية</a>
+                <a href="#about" data-route="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition" data-i18n="navAbout">عن الشركة</a>
+                <a href="#services" data-route="services" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition" data-i18n="navServices">خدماتنا</a>
+                <a href="#fleet" data-route="fleet" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition" data-i18n="navFleet">الأسطول والحاويات</a>
+                <a href="#estimator" data-route="estimator" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition" data-i18n="navEstimator">حاسبة الحجم</a>
+                <a href="#contact" data-route="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition" data-i18n="navContact">اتصل بنا</a>
+            </nav>
+
+            <!-- CTA + Mobile Menu Toggle -->
+            <div class="flex items-center gap-2">
+                <button onclick="openWhatsAppDirect()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold shadow-sm transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span data-i18n="ctaOrderNow">اطلب حاوية الآن</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" data-route="home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-bold" data-i18n="navHome">الرئيسية</a>
+            <a href="#about" onclick="toggleMobileMenu()" data-route="about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-bold" data-i18n="navAbout">عن الشركة</a>
+            <a href="#services" onclick="toggleMobileMenu()" data-route="services" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-bold" data-i18n="navServices">خدماتنا</a>
+            <a href="#fleet" onclick="toggleMobileMenu()" data-route="fleet" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-bold" data-i18n="navFleet">الأسطول والحاويات</a>
+            <a href="#estimator" onclick="toggleMobileMenu()" data-route="estimator" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-bold" data-i18n="navEstimator">حاسبة الحجم</a>
+            <a href="#contact" onclick="toggleMobileMenu()" data-route="contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-bold" data-i18n="navContact">اتصل بنا</a>
+            <a href="#admin" onclick="toggleMobileMenu()" data-route="admin" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-700 bg-emerald-50" data-i18n="navAdmin">لوحة الإدارة</a>
+        </div>
+    </header>
+
+    <!-- MAIN ROUTED CONTENT -->
+    <main class="flex-1">
+
+        <!-- =================================================================
+             PAGE 1: #home
+             ================================================================= -->
+        <section id="page-home" class="page-view">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden text-white" style="background: linear-gradient(135deg, #0a3622 0%, #0f5132 55%, #0f172a 100%);">
+                <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#34d399 1px, transparent 1px); background-size: 28px 28px;"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-emerald-200 text-xs sm:text-sm font-bold">
+                            <i data-lucide="leaf" class="w-4 h-4 text-emerald-400"></i>
+                            <span data-i18n="heroBadge">حلول بيئية متكاملة متوافقة مع رؤية السعودية 2030</span>
+                        </div>
+                        <h1 id="heroHeadline" class="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+                            شريكك الموثوق في إدارة النفايات والخدمات البيئية في الرياض
+                        </h1>
+                        <p id="heroSubtext" class="text-base sm:text-lg text-emerald-50/90 max-w-2xl leading-relaxed">
+                            نوفر حاويات أنقاض ومخلفات بجميع المقاسات، شاحنات رول أوف، وشاحنات ضاغطة بعقود مرنة للمقاولين، المجمعات التجارية، والمصانع مع التزام كامل بالأنظمة البيئية.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="navigateTo('fleet')" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                                <span data-i18n="heroBtnFleet">تصفح الأسطول والحاويات</span>
+                            </button>
+                            <button onclick="navigateTo('estimator')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition flex items-center gap-2">
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                                <span data-i18n="heroBtnCalc">احسب الحجم المناسب</span>
+                            </button>
+                            <button onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-slate-700 text-emerald-300 font-bold text-sm sm:text-base transition flex items-center gap-2">
+                                <i data-lucide="file-text" class="w-5 h-5"></i>
+                                <span data-i18n="heroBtnQuote">اطلب عرض سعر</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Featured Visual Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30" data-i18n="heroCardTag">جاهزية فورية 24/7</span>
+                                <span class="text-xs font-mono text-white/80" dir="ltr" id="heroCardPhone">0580401010</span>
+                            </div>
+                            <div id="heroSvgShowcase" class="bg-white rounded-2xl p-4 shadow-inner"></div>
+                            <div class="grid grid-cols-2 gap-3 mt-4 text-center">
+                                <div class="bg-slate-900/60 rounded-xl p-3 border border-white/10">
+                                    <div class="text-xs text-emerald-300 font-bold" data-i18n="heroFastDispatch">توصيل سريع</div>
+                                    <div class="text-sm font-black mt-0.5" data-i18n="heroSameDay">خلال نفس اليوم</div>
+                                </div>
+                                <div class="bg-slate-900/60 rounded-xl p-3 border border-white/10">
+                                    <div class="text-xs text-emerald-300 font-bold" data-i18n="heroCertified">تخلص نظامي</div>
+                                    <div class="text-sm font-black mt-0.5" data-i18n="heroLandfill">مرادم معتمدة</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Stats Strip (Editable from Admin) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+                <div id="homeStatsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- Featured Services Preview -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="inline-block text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full brand-badge mb-2" data-i18n="homeServTag">حلولنا البيئية</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="homeServTitle">خدمات متكاملة لجميع القطاعات</h2>
+                    </div>
+                    <button onclick="navigateTo('services')" class="text-sm font-extrabold brand-text hover:underline flex items-center gap-1">
+                        <span data-i18n="viewAllServices">عرض جميع الخدمات</span>
+                        <i data-lucide="arrow-left" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+                    </button>
+                </div>
+                <div id="homeServicesPreview" class="grid md:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- Featured Fleet Preview -->
+            <div class="bg-slate-100/80 border-y border-slate-200 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+                        <div>
+                            <span class="inline-block text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full brand-badge mb-2" data-i18n="homeFleetTag">الأسطول والمعدات</span>
+                            <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="homeFleetTitle">معدات حديثة جاهزة لمشروعك</h2>
+                        </div>
+                        <button onclick="navigateTo('fleet')" class="text-sm font-extrabold brand-text hover:underline flex items-center gap-1">
+                            <span data-i18n="viewAllFleet">تصفح الكتالوج الكامل</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+                        </button>
+                    </div>
+                    <div id="homeFleetPreview" class="grid md:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+
+            <!-- Bottom Callout Banner -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl" style="background-color: var(--brand-primary);">
+                    <div class="space-y-2 text-center lg:text-start">
+                        <h3 class="text-2xl sm:text-3xl font-black" data-i18n="ctaBannerTitle">هل تحتاج إلى حاوية أنقاض أو عقد بيئي لمشروعك؟</h3>
+                        <p class="text-emerald-100 text-sm sm:text-base" data-i18n="ctaBannerSub">فريقنا جاهز لتنسيق التنزيل والرفع الفوري داخل مدينة الرياض.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="openWhatsAppDirect()" class="px-6 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-sm flex items-center gap-2 transition">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span data-i18n="whatsappBtn">تواصل واتساب</span>
+                        </button>
+                        <button onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition">
+                            <span data-i18n="requestQuoteBtn">نموذج عرض سعر</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PAGE 2: #about
+             ================================================================= -->
+        <section id="page-about" class="page-view hidden py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+                <!-- Header -->
+                <div class="max-w-3xl space-y-4">
+                    <span class="inline-block text-xs font-black px-3 py-1 rounded-full brand-badge" data-i18n="aboutTag">من نحن</span>
+                    <h1 class="text-3xl sm:text-4xl font-black text-slate-900" data-i18n="aboutTitle">شركة الاستدارة للخدمات البيئية</h1>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed" data-i18n="aboutDesc">
+                        شركة سعودية متخصصة في خدمات إدارة النفايات الصلبة ومخلفات البناء والهدم والنقل البيئي في مدينة الرياض. نعمل على رفع كفاءة النظافة البيئية في مواقع المشاريع والمنشآت التجارية والصناعية باستخدام أسطول حديث ومعتمد، وبما ينسجم مع مستهدفات رؤية المملكة 2030 للاستدامة البيئية.
+                    </p>
+                </div>
+
+                <!-- Vision & Mission Cards -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-3">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white mb-2" style="background-color: var(--brand-primary);">
+                            <i data-lucide="eye" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-xl font-black text-slate-900" data-i18n="visionTitle">رؤيتنا</h2>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base" data-i18n="visionDesc">
+                            أن نكون الخيار الأول والشريك الاستراتيجي في حلول إدارة النفايات والخدمات البيئية المستدامة في المملكة العربية السعودية، بما يدعم جودة الحياة ومستهدفات رؤية 2030.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-3">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-emerald-600 text-white mb-2">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-xl font-black text-slate-900" data-i18n="missionTitle">رسالتنا</h2>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base" data-i18n="missionDesc">
+                            تقديم خدمات نقل وتأجير حاويات موثوقة وسريعة الاستجابة وفق أعلى معايير السلامة والالتزام البيئي، مع تمكين عملائنا من الحصول على توثيق نظامي كامل للتخلص من المخلفات.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- MWAN & Compliance Highlight Card -->
+                <div class="rounded-3xl bg-slate-900 text-white p-8 sm:p-10 grid lg:grid-cols-12 gap-8 items-center shadow-xl">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 text-emerald-400 text-xs font-black uppercase">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span data-i18n="compBadge">الامتثال والاعتمادات البيئية</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black" data-i18n="compTitle">التزام كامل بأنظمة موان وأمانة منطقة الرياض</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="compDesc">
+                            تلتزم شركة الاستدارة بتفريغ جميع المخلفات والأنقاض في المرادم والمحطات المعتمدة نظامياً، مع توفير السجلات والمستندات المطلوبة لشركات المقاولات والمنشآت التجارية.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <div class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-bold">
+                                <span class="text-emerald-300" data-i18n="crLabel">السجل التجاري:</span>
+                                <span id="aboutCrNumber" class="font-mono ms-1" dir="ltr">1010XXXXXX</span>
+                            </div>
+                            <div class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-bold">
+                                <span class="text-emerald-300" data-i18n="mwanLabel">ترخيص موان:</span>
+                                <span id="aboutMwanNumber" class="font-mono ms-1" dir="ltr">MWAN-XXXX</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <i data-lucide="file-check-2" class="w-8 h-8 text-emerald-400 mx-auto mb-2"></i>
+                            <div class="text-xs font-bold" data-i18n="compItem1">سندات تفريغ معتمدة</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <i data-lucide="badge-check" class="w-8 h-8 text-emerald-400 mx-auto mb-2"></i>
+                            <div class="text-xs font-bold" data-i18n="compItem2">عقود سنوية للشركات</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why Contractors Choose Us -->
+                <div>
+                    <h2 class="text-2xl font-black text-slate-900 mb-6" data-i18n="whyTitle">لماذا يختار المقاولون شركة الاستدارة؟</h2>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <i data-lucide="clock" class="w-7 h-7 brand-text mb-3"></i>
+                            <h3 class="font-extrabold text-slate-900 mb-1" data-i18n="why1Title">استجابة سريعة</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="why1Desc">تنزيل ورفع الحاويات خلال نفس اليوم في مختلف أحياء الرياض.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <i data-lucide="truck" class="w-7 h-7 brand-text mb-3"></i>
+                            <h3 class="font-extrabold text-slate-900 mb-1" data-i18n="why2Title">أسطول حديث ومتنوع</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="why2Desc">حاويات من 12 إلى 30 ياردة وشاحنات رول أوف وضواغط جاهزة دائماً.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <i data-lucide="receipt" class="w-7 h-7 brand-text mb-3"></i>
+                            <h3 class="font-extrabold text-slate-900 mb-1" data-i18n="why3Title">أسعار تنافسية وشفافة</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="why3Desc">باقات واضحة للمشاريع الفردية وعقود مخصصة للشركات والمقاولين.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <i data-lucide="headphones" class="w-7 h-7 brand-text mb-3"></i>
+                            <h3 class="font-extrabold text-slate-900 mb-1" data-i18n="why4Title">دعم ميداني مستمر</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="why4Desc">تنسيق مباشر عبر الهاتف وواتساب لتسهيل متابعة مواقع العمل.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PAGE 3: #services
+             ================================================================= -->
+        <section id="page-services" class="page-view hidden py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+                <div class="max-w-3xl space-y-3">
+                    <span class="inline-block text-xs font-black px-3 py-1 rounded-full brand-badge" data-i18n="servTag">خدماتنا البيئية</span>
+                    <h1 class="text-3xl sm:text-4xl font-black text-slate-900" data-i18n="servTitle">حلول متخصصة لإدارة النفايات ونقل المخلفات</h1>
+                    <p class="text-slate-600 text-base leading-relaxed" data-i18n="servSubtitle">نغطي جميع احتياجات المشاريع الإنشائية، المجمعات التجارية، والمنشآت الصناعية بأسطول مجهز وفق أعلى معايير السلامة.</p>
+                </div>
+
+                <!-- Dynamic Services Grid (Editable from Admin) -->
+                <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <!-- 4-Step Workflow -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="inline-block text-xs font-black px-3 py-1 rounded-full brand-badge mb-2" data-i18n="flowTag">آلية العمل</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="flowTitle">كيف تطلب الخدمة في 4 خطوات بسيطة</h2>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="relative p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl brand-btn font-black flex items-center justify-center mb-4">1</div>
+                            <h3 class="font-extrabold text-slate-900 mb-1" data-i18n="step1Title">اختر الحاوية أو الخدمة</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="step1Desc">حدد الحجم المناسب من الكتالوج أو استخدم حاسبة الحجم الذكية.</p>
+                        </div>
+                        <div class="relative p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl brand-btn font-black flex items-center justify-center mb-4">2</div>
+                            <h3 class="font-extrabold text-slate-900 mb-1" data-i18n="step2Title">أرسل الموقع والموعد</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="step2Desc">تواصل معنا عبر واتساب أو نموذج عرض السعر لإرسال موقع المشروع.</p>
+                        </div>
+                        <div class="relative p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl brand-btn font-black flex items-center justify-center mb-4">3</div>
+                            <h3 class="font-extrabold text-slate-900 mb-1" data-i18n="step3Title">التنزيل السريع بالموقع</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="step3Desc">يصل السائق في الموعد المحدد لتنزيل الحاوية في المكان الآمن.</p>
+                        </div>
+                        <div class="relative p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center mb-4">4</div>
+                            <h3 class="font-extrabold text-slate-900 mb-1" data-i18n="step4Title">الرفع والتخلص النظامي</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="step4Desc">عند الامتلاء نرفع الحاوية وننقل المخلفات للمرادم المعتمدة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PAGE 4: #fleet
+             ================================================================= -->
+        <section id="page-fleet" class="page-view hidden py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="space-y-2">
+                        <span class="inline-block text-xs font-black px-3 py-1 rounded-full brand-badge" data-i18n="fleetTag">الأسطول والحاويات</span>
+                        <h1 class="text-3xl sm:text-4xl font-black text-slate-900" data-i18n="fleetTitle">كتالوج الحاويات والشاحنات</h1>
+                        <p class="text-slate-600 text-sm sm:text-base" data-i18n="fleetSubtitle">تصفح جميع المعدات المتوفرة لدينا واطلب عرض سعر فوري عبر واتساب.</p>
+                    </div>
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="fleetFilterBar">
+                        <button onclick="setFleetFilter('all')" data-filter="all" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition" data-i18n="filterAll">الكل</button>
+                        <button onclick="setFleetFilter('skip')" data-filter="skip" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition" data-i18n="filterSkip">حاويات الأنقاض</button>
+                        <button onclick="setFleetFilter('rolloff')" data-filter="rolloff" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition" data-i18n="filterRolloff">شاحنات رول أوف</button>
+                        <button onclick="setFleetFilter('compactor')" data-filter="compactor" class="fleet-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition" data-i18n="filterCompactor">الشاحنات الضاغطة</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Fleet Grid -->
+                <div id="fleetGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PAGE 5: #estimator
+             ================================================================= -->
+        <section id="page-estimator" class="page-view hidden py-14">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="text-center space-y-3">
+                    <span class="inline-block text-xs font-black px-3 py-1 rounded-full brand-badge" data-i18n="estTag">حاسبة الحجم الذكية</span>
+                    <h1 class="text-3xl sm:text-4xl font-black text-slate-900" data-i18n="estTitle">اختر الحاوية المناسبة لمشروعك</h1>
+                    <p class="text-slate-600 text-sm sm:text-base" data-i18n="estSubtitle">حدد نوع المشروع وحجم المخلفات التقريبي للحصول على التوصية المثالية فوراً.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
+                    <!-- Step 1: Project Type -->
+                    <div>
+                        <h2 class="text-sm font-black text-slate-800 mb-3 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full brand-btn text-xs flex items-center justify-center">1</span>
+                            <span data-i18n="estStep1">نوع المشروع</span>
+                        </h2>
+                        <div class="grid sm:grid-cols-3 gap-3" id="estProjectButtons">
+                            <button onclick="selectEstProject('renovation')" data-proj="renovation" class="est-proj-btn p-4 rounded-2xl border-2 text-start transition">
+                                <i data-lucide="hammer" class="w-5 h-5 mb-2 brand-text"></i>
+                                <div class="font-extrabold text-sm text-slate-900" data-i18n="estProj1">ترميم وتشطيب</div>
+                                <div class="text-xs text-slate-500 mt-0.5" data-i18n="estProj1Sub">فلل، شقق، مكاتب</div>
+                            </button>
+                            <button onclick="selectEstProject('construction')" data-proj="construction" class="est-proj-btn p-4 rounded-2xl border-2 text-start transition">
+                                <i data-lucide="building-2" class="w-5 h-5 mb-2 brand-text"></i>
+                                <div class="font-extrabold text-sm text-slate-900" data-i18n="estProj2">بناء وهدم</div>
+                                <div class="text-xs text-slate-500 mt-0.5" data-i18n="estProj2Sub">خرسانة، أنقاض ثقيلة</div>
+                            </button>
+                            <button onclick="selectEstProject('commercial')" data-proj="commercial" class="est-proj-btn p-4 rounded-2xl border-2 text-start transition">
+                                <i data-lucide="factory" class="w-5 h-5 mb-2 brand-text"></i>
+                                <div class="font-extrabold text-sm text-slate-900" data-i18n="estProj3">تجاري وصناعي</div>
+                                <div class="text-xs text-slate-500 mt-0.5" data-i18n="estProj3Sub">مجمعات، مستودعات، مصانع</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Volume -->
+                    <div>
+                        <h2 class="text-sm font-black text-slate-800 mb-3 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full brand-btn text-xs flex items-center justify-center">2</span>
+                            <span data-i18n="estStep2">حجم المخلفات التقريبي</span>
+                        </h2>
+                        <div class="grid sm:grid-cols-3 gap-3" id="estVolumeButtons">
+                            <button onclick="selectEstVolume('small')" data-vol="small" class="est-vol-btn p-4 rounded-2xl border-2 text-start transition">
+                                <div class="font-extrabold text-sm text-slate-900" data-i18n="estVol1">متوسط / محدود</div>
+                                <div class="text-xs text-slate-500 mt-0.5" data-i18n="estVol1Sub">غرفتين إلى دور واحد</div>
+                            </button>
+                            <button onclick="selectEstVolume('medium')" data-vol="medium" class="est-vol-btn p-4 rounded-2xl border-2 text-start transition">
+                                <div class="font-extrabold text-sm text-slate-900" data-i18n="estVol2">كبير / مستمر</div>
+                                <div class="text-xs text-slate-500 mt-0.5" data-i18n="estVol2Sub">مبنى كامل أو موقع إنشائي</div>
+                            </button>
+                            <button onclick="selectEstVolume('large')" data-vol="large" class="est-vol-btn p-4 rounded-2xl border-2 text-start transition">
+                                <div class="font-extrabold text-sm text-slate-900" data-i18n="estVol3">ضخم / عقد دوري</div>
+                                <div class="text-xs text-slate-500 mt-0.5" data-i18n="estVol3Sub">مشاريع كبرى أو رفع يومي</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recommendation Box -->
+                    <div id="estResultBox" class="rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6" style="background: linear-gradient(135deg, #0f5132 0%, #0f172a 100%);">
+                        <div class="space-y-2 text-center md:text-start">
+                            <span class="text-xs font-bold text-emerald-300 uppercase" data-i18n="estRecLabel">التوصية المثالية لك</span>
+                            <h3 id="estRecTitle" class="text-2xl font-black">حاوية أنقاض 12 ياردة</h3>
+                            <p id="estRecDesc" class="text-sm text-emerald-50/90 max-w-xl">مثالية لأعمال الترميم والتشطيب والمخلفات المتوسطة مع سهولة التنزيل في الأحياء السكنية.</p>
+                        </div>
+                        <button onclick="bookEstimatorResult()" class="shrink-0 px-6 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-sm flex items-center gap-2 transition">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span data-i18n="estBookBtn">احجز هذه الحاوية</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PAGE 6: #contact
+             ================================================================= -->
+        <section id="page-contact" class="page-view hidden py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="max-w-3xl space-y-2">
+                    <span class="inline-block text-xs font-black px-3 py-1 rounded-full brand-badge" data-i18n="contactTag">تواصل معنا</span>
+                    <h1 class="text-3xl sm:text-4xl font-black text-slate-900" data-i18n="contactTitle">اطلب عرض سعر أو نسّق تنزيل حاوية</h1>
+                    <p class="text-slate-600 text-sm sm:text-base" data-i18n="contactSubtitle">أرسل تفاصيل مشروعك وسيصل طلبك مباشرة إلى فريق التشغيل لدينا (ومركز الإدارة).</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Quote Form -->
+                    <form id="contactQuoteForm" onsubmit="submitContactQuote(event)" class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1.5" data-i18n="formName">الاسم / اسم الشركة *</label>
+                                <input id="qName" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1.5" data-i18n="formPhone">رقم الجوال *</label>
+                                <input id="qPhone" required dir="ltr" placeholder="05XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm font-mono">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1.5" data-i18n="formLocation">الحي / موقع المشروع *</label>
+                                <input id="qLocation" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1.5" data-i18n="formItem">المعدة أو الخدمة المطلوبة</label>
+                                <select id="qItem" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm bg-white"></select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1.5" data-i18n="formNotes">ملاحظات إضافية (نوع المخلفات / عدد الحاويات / الموعد)</label>
+                            <textarea id="qNotes" rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl brand-btn font-black text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span data-i18n="formSubmit">إرسال طلب عرض السعر</span>
+                        </button>
+                    </form>
+
+                    <!-- Contact Cards & Riyadh Service Card -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4 shadow-sm">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-2xl brand-badge flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-500" data-i18n="infoPhoneLabel">الاتصال المباشر</div>
+                                    <a id="contactPhoneLink" href="tel:0580401010" dir="ltr" class="text-xl font-black text-slate-900 hover:text-emerald-700 font-mono">0580401010</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-500" data-i18n="infoWaLabel">واتساب المبيعات والتشغيل</div>
+                                    <button onclick="openWhatsAppDirect()" class="text-sm font-black text-emerald-700 hover:underline" data-i18n="infoWaAction">ابدأ محادثة فورية عبر واتساب</button>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-500" data-i18n="infoHoursLabel">ساعات العمل</div>
+                                    <div class="text-sm font-extrabold text-slate-900" data-i18n="infoHoursVal">السبت – الخميس: 6:00 صباحاً – 10:00 مساءً</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stylized Riyadh Location Card -->
+                        <div class="rounded-3xl bg-slate-900 text-white p-6 relative overflow-hidden shadow-lg">
+                            <div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(#10b981 1px, transparent 1px), linear-gradient(90deg, #10b981 1px, transparent 1px); background-size: 24px 24px;"></div>
+                            <div class="relative z-10 space-y-3">
+                                <div class="inline-flex items-center gap-1.5 text-xs font-black text-emerald-400">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    <span data-i18n="mapTag">نطاق التغطية</span>
+                                </div>
+                                <h3 class="text-xl font-black" data-i18n="mapTitle">مدينة الرياض والمناطق المجاورة</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed" data-i18n="mapDesc">نخدم جميع أحياء شمال، شرق، جنوب، وغرب الرياض والمناطق الصناعية مع سرعة وصول للفرق الميدانية.</p>
+                                <div class="flex flex-wrap gap-2 pt-2 text-xs font-bold">
+                                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15" data-i18n="area1">شمال الرياض</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15" data-i18n="area2">الصناعية الأولى والثانية</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15" data-i18n="area3">شرق وغرب الرياض</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PAGE 7: #admin (PIN-PROTECTED EXECUTIVE CONTROL CENTER)
+             ================================================================= -->
+        <section id="page-admin" class="page-view hidden py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                <!-- Admin Header -->
+                <div class="bg-slate-900 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-black" data-i18n="adminTitle">مركز التحكم والإدارة</h1>
+                            <p class="text-xs text-slate-300" data-i18n="adminSubtitle">تحكم كامل وفوري في المحتوى، الأسطول، الطلبات، الهوية، والأمان</p>
+                        </div>
+                    </div>
+                    <div id="adminSessionControls" class="hidden flex-wrap items-center gap-2">
+                        <button onclick="openPreviewDrawer()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
+                            <i data-lucide="monitor-smartphone" class="w-4 h-4"></i>
+                            <span data-i18n="adminPreviewBtn">معاينة متعددة الأجهزة</span>
+                        </button>
+                        <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition" data-i18n="adminViewSite">عرض الموقع</button>
+                        <button onclick="lockAdmin()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition" data-i18n="adminLock">قفل / خروج</button>
+                    </div>
+                </div>
+
+                <!-- PIN Gate -->
+                <div id="adminLoginGate" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-lg p-8 text-center space-y-5 my-8">
+                    <div class="w-14 h-14 rounded-2xl brand-badge flex items-center justify-center mx-auto">
+                        <i data-lucide="key-round" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900" data-i18n="pinGateTitle">تسجيل دخول الإدارة</h2>
+                        <p class="text-xs text-slate-500 mt-1" data-i18n="pinGateHint">الرمز الافتراضي: 2026 أو admin123</p>
+                    </div>
+                    <form onsubmit="unlockAdmin(event)" class="space-y-4">
+                        <input id="adminPinInput" type="password" dir="ltr" placeholder="••••" class="w-full text-center tracking-widest font-mono text-lg px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <div id="adminPinError" class="hidden text-xs font-bold text-rose-600"></div>
+                        <button type="submit" class="w-full py-3 rounded-xl brand-btn font-black text-sm" data-i18n="pinGateBtn">دخول للوحة التحكم</button>
+                    </form>
+                </div>
+
+                <!-- Admin Dashboard -->
+                <div id="adminDashboard" class="hidden space-y-6">
+                    <!-- Tab Navigation -->
+                    <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-1.5">
+                        <button onclick="switchAdminTab('brand')" data-admintab="brand" class="admin-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition" data-i18n="tabBrand">الهوية والثيم</button>
+                        <button onclick="switchAdminTab('fleet')" data-admintab="fleet" class="admin-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition" data-i18n="tabFleet">الأسطول والصور</button>
+                        <button onclick="switchAdminTab('services')" data-admintab="services" class="admin-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition" data-i18n="tabServices">الخدمات والإحصائيات</button>
+                        <button onclick="switchAdminTab('inbox')" data-admintab="inbox" class="admin-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                            <span data-i18n="tabInbox">الطلبات (CRM)</span>
+                            <span id="inboxBadgeCount" class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800 font-black">0</span>
+                        </button>
+                        <button onclick="switchAdminTab('security')" data-admintab="security" class="admin-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition" data-i18n="tabSecurity">التراخيص وSEO والأمان</button>
+                    </div>
+
+                    <!-- TAB 1: Brand & Theme Studio -->
+                    <div id="admintab-brand" class="admin-panel bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6">
+                        <h3 class="text-lg font-black text-slate-900" data-i18n="brandStudioTitle">استوديو الهوية والمظهر</h3>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblNameAr">اسم الشركة (عربي)</label>
+                                <input id="admNameAr" class="w-full px-3.5 py-2.5 rounded-xl border text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblNameEn">Company Name (EN)</label>
+                                <input id="admNameEn" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblPhone">رقم الهاتف</label>
+                                <input id="admPhone" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblWa">رقم واتساب (دولي بدون +)</label>
+                                <input id="admWhatsapp" dir="ltr" placeholder="966580401010" class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblPrimary">اللون الأساسي</label>
+                                <input id="admPrimaryColor" type="color" class="w-full h-11 rounded-xl border cursor-pointer">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblAccent">اللون الثانوي (Accent)</label>
+                                <input id="admAccentColor" type="color" class="w-full h-11 rounded-xl border cursor-pointer">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblHeroAr">العنوان الرئيسي (عربي)</label>
+                                <input id="admHeroAr" class="w-full px-3.5 py-2.5 rounded-xl border text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblHeroEn">Hero Headline (EN)</label>
+                                <input id="admHeroEn" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border text-sm">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                            <label class="flex items-center gap-2.5 font-bold text-sm text-amber-900 cursor-pointer">
+                                <input id="admMaintToggle" type="checkbox" class="w-4 h-4 accent-amber-600">
+                                <span data-i18n="lblMaintToggle">تفعيل شريط التنبيه / الصيانة أعلى الموقع</span>
+                            </label>
+                            <input id="admMaintText" placeholder="نص التنبيه..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border bg-white text-xs">
+                        </div>
+                        <div class="flex justify-end">
+                            <button onclick="saveBrandFromAdmin()" class="px-6 py-3 rounded-xl brand-btn font-black text-sm" data-i18n="btnSaveChanges">حفظ التغييرات فوراً</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: Fleet & Operations Manager -->
+                    <div id="admintab-fleet" class="admin-panel hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6">
+                        <h3 class="text-lg font-black text-slate-900" data-i18n="fleetMgrTitle">إدارة الأسطول والحاويات ورفع الصور</h3>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <input id="fTitleAr" placeholder="اسم المعدة (عربي)" class="px-3.5 py-2.5 rounded-xl border text-sm bg-white">
+                                <input id="fTitleEn" placeholder="Item Name (EN)" dir="ltr" class="px-3.5 py-2.5 rounded-xl border text-sm bg-white">
+                                <select id="fCategory" class="px-3.5 py-2.5 rounded-xl border text-sm bg-white">
+                                    <option value="skip">Skip Bin / حاوية أنقاض</option>
+                                    <option value="rolloff">Roll-Off Truck / شاحنة رول أوف</option>
+                                    <option value="compactor">Compactor / شاحنة ضاغطة</option>
+                                </select>
+                                <select id="fVisual" class="px-3.5 py-2.5 rounded-xl border text-sm bg-white">
+                                    <option value="bin-12">SVG: Skip Bin 12yd</option>
+                                    <option value="bin-20">SVG: Skip Bin 20yd</option>
+                                    <option value="truck-green">SVG: Mercedes Roll-Off</option>
+                                    <option value="truck-compactor">SVG: Rear-Loader Compactor</option>
+                                </select>
+                                <input id="fSpecsAr" placeholder="المواصفات (عربي)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border text-sm bg-white">
+                                <input id="fSpecsEn" placeholder="Specs (EN)" dir="ltr" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border text-sm bg-white">
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <label class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold cursor-pointer flex items-center gap-2">
+                                    <i data-lucide="upload" class="w-4 h-4 brand-text"></i>
+                                    <span data-i18n="lblUploadPhoto">رفع صورة حقيقية (Base64)</span>
+                                    <input type="file" id="fPhotoInput" accept="image/*" onchange="handleFleetPhotoUpload(event)" class="hidden">
+                                </label>
+                                <div id="fPhotoPreviewWrap" class="hidden flex items-center gap-2 bg-white p-1.5 rounded-xl border">
+                                    <img id="fPhotoPreview" class="w-12 h-9 object-cover rounded-lg" alt="preview">
+                                    <button type="button" onclick="clearFleetPhotoPending()" class="text-xs text-rose-600 font-bold px-2">×</button>
+                                </div>
+                                <div class="flex-1"></div>
+                                <button type="button" onclick="cancelEditFleet()" id="fCancelEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">إلغاء التعديل</button>
+                                <button type="button" onclick="saveFleetItemFromAdmin()" id="fSaveBtn" class="px-5 py-2.5 rounded-xl brand-btn font-black text-sm">+ إضافة / حفظ</button>
+                            </div>
+                        </div>
+                        <div id="adminFleetList" class="space-y-3"></div>
+                    </div>
+
+                    <!-- TAB 3: Services & Stats Editor -->
+                    <div id="admintab-services" class="admin-panel hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-8">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-black text-slate-900" data-i18n="statsEditorTitle">إحصائيات الصفحة الرئيسية</h3>
+                            <div id="adminStatsList" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                            <button onclick="saveStatsFromAdmin()" class="px-5 py-2.5 rounded-xl brand-btn font-black text-xs" data-i18n="btnSaveStats">حفظ الإحصائيات</button>
+                        </div>
+                        <hr class="border-slate-200">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-black text-slate-900" data-i18n="servicesEditorTitle">إدارة الخدمات (عربي / إنجليزي)</h3>
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border">
+                                <input id="sTitleAr" placeholder="عنوان الخدمة (عربي)" class="px-3 py-2 rounded-xl border text-sm bg-white">
+                                <input id="sTitleEn" placeholder="Service Title (EN)" dir="ltr" class="px-3 py-2 rounded-xl border text-sm bg-white">
+                                <input id="sDescAr" placeholder="وصف مختصر (عربي)" class="px-3 py-2 rounded-xl border text-sm bg-white">
+                                <input id="sDescEn" placeholder="Short Desc (EN)" dir="ltr" class="px-3 py-2 rounded-xl border text-sm bg-white">
+                                <button onclick="addServiceFromAdmin()" class="sm:col-span-2 lg:col-span-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">+ إضافة خدمة جديدة</button>
+                            </div>
+                            <div id="adminServicesList" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: Quotes & Dispatch CRM -->
+                    <div id="admintab-inbox" class="admin-panel hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="text-lg font-black text-slate-900" data-i18n="crmTitle">صندوق الطلبات والترحيل الميداني</h3>
+                            <select id="crmFilter" onchange="renderAdminInbox()" class="px-3.5 py-2 rounded-xl border text-xs font-bold bg-white">
+                                <option value="all">الكل / All</option>
+                                <option value="New">جديد / New</option>
+                                <option value="Quoted">تم التسعير / Quoted</option>
+                                <option value="Dispatched">تم الترحيل / Dispatched</option>
+                                <option value="Completed">مكتمل / Completed</option>
+                            </select>
+                        </div>
+                        <div id="adminInboxList" class="space-y-3"></div>
+                    </div>
+
+                    <!-- TAB 5: Legal, SEO, Security & Backup -->
+                    <div id="admintab-security" class="admin-panel hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-8">
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblCr">السجل التجاري (CR)</label>
+                                <input id="secCr" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="lblMwan">ترخيص موان (MWAN)</label>
+                                <input id="secMwan" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1">Meta Title (SEO)</label>
+                                <input id="secMetaTitle" class="w-full px-3.5 py-2.5 rounded-xl border text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1">Meta Description (SEO)</label>
+                                <input id="secMetaDesc" class="w-full px-3.5 py-2.5 rounded-xl border text-sm">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-end gap-3">
+                            <button onclick="saveLegalSeo()" class="px-5 py-2.5 rounded-xl brand-btn font-black text-sm" data-i18n="btnSaveLegal">حفظ التراخيص وSEO</button>
+                            <div class="border-s border-slate-200 ps-4 flex flex-wrap items-end gap-2">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1" data-i18n="lblNewPin">تغيير رمز PIN المدير</label>
+                                    <input id="secNewPin" type="password" dir="ltr" placeholder="4+ chars" class="px-3.5 py-2 rounded-xl border text-sm font-mono">
+                                </div>
+                                <button onclick="rotateAdminPin()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm" data-i18n="btnRotatePin">تحديث PIN</button>
+                            </div>
+                        </div>
+                        <hr class="border-slate-200">
+                        <!-- Backup & Restore -->
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-black text-sm text-slate-900" data-i18n="backupTitle">النسخ الاحتياطي والاستعادة (JSON)</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="exportJsonBackup()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">تصدير JSON</button>
+                                    <button onclick="importJsonBackup()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">استيراد JSON</button>
+                                    <button onclick="resetAllDefaults()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">استعادة الافتراضي</button>
+                                </div>
+                            </div>
+                            <textarea id="backupJsonArea" rows="6" dir="ltr" class="w-full font-mono text-xs p-3.5 rounded-2xl border bg-slate-50 outline-none"></textarea>
+                        </div>
+                        <!-- Audit Log -->
+                        <div class="space-y-2">
+                            <h4 class="font-black text-sm text-slate-900" data-i18n="auditTitle">سجل التدقيق (Audit Log)</h4>
+                            <div id="adminAuditLog" class="max-h-56 overflow-y-auto space-y-2 bg-slate-50 p-3 rounded-2xl border text-xs font-mono"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Persistent Corporate Footer -->
+    <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="space-y-3">
+                <div id="footerBrandName" class="text-lg font-black text-white">شركة الاستدارة للخدمات البيئية</div>
+                <p class="text-xs text-slate-400 leading-relaxed" data-i18n="footerDesc">خدمات إدارة النفايات، تأجير حاويات الأنقاض، والنقل البيئي المعتمد في مدينة الرياض.</p>
+                <div class="text-xs text-emerald-400 font-mono" dir="ltr">
+                    CR: <span id="footerCr">1010XXXXXX</span> | MWAN: <span id="footerMwan">MWAN-XXXX</span>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm font-black text-white mb-3" data-i18n="footerLinks">روابط سريعة</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#home" class="hover:text-emerald-400 transition" data-i18n="navHome">الرئيسية</a></li>
+                    <li><a href="#about" class="hover:text-emerald-400 transition" data-i18n="navAbout">عن الشركة</a></li>
+                    <li><a href="#services" class="hover:text-emerald-400 transition" data-i18n="navServices">خدماتنا</a></li>
+                    <li><a href="#fleet" class="hover:text-emerald-400 transition" data-i18n="navFleet">الأسطول والحاويات</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-black text-white mb-3" data-i18n="footerTools">الأدوات والطلب</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#estimator" class="hover:text-emerald-400 transition" data-i18n="navEstimator">حاسبة الحجم</a></li>
+                    <li><a href="#contact" class="hover:text-emerald-400 transition" data-i18n="navContact">اطلب عرض سعر</a></li>
+                    <li><a href="#admin" class="hover:text-emerald-400 transition" data-i18n="navAdmin">بوابة الإدارة</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-sm font-black text-white" data-i18n="footerContact">اتصل بنا</h4>
+                <a id="footerPhoneLink" href="tel:0580401010" dir="ltr" class="block text-lg font-black text-emerald-400 font-mono">0580401010</a>
+                <button onclick="openWhatsAppDirect()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span data-i18n="whatsappBtn">تواصل واتساب</span>
+                </button>
+            </div>
+        </div>
+        <div class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+            © 2026 <span id="footerCopyrightBrand">شركة الاستدارة للخدمات البيئية</span> — <span data-i18n="footerRights">جميع الحقوق محفوظة</span>
+        </div>
+    </footer>
+
+    <!-- Multi-Viewport Live Preview Drawer -->
+    <div id="previewDrawer" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-6xl h-[86vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="font-black text-sm me-2">Live Preview</span>
+                    <button onclick="setPreviewWidth('100%')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Desktop</button>
+                    <button onclick="setPreviewWidth('768px')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Tablet</button>
+                    <button onclick="setPreviewWidth('390px')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Mobile</button>
+                </div>
+                <button onclick="closePreviewDrawer()" class="px-4 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">إغلاق / Close</button>
+            </div>
+            <div class="flex-1 bg-slate-200 p-4 overflow-auto flex justify-center">
+                <div id="previewFrame" class="w-full h-full bg-white rounded-2xl shadow-lg overflow-auto transition-all duration-300 p-6 space-y-6">
+                    <div class="flex items-center justify-between border-b pb-4">
+                        <div>
+                            <div id="pvTitle" class="text-xl font-black text-slate-900"></div>
+                            <div id="pvPhone" class="text-xs font-mono brand-text" dir="ltr"></div>
+                        </div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full brand-badge">LIVE</span>
+                    </div>
+                    <div id="pvHero" class="rounded-2xl p-6 text-white font-black text-lg" style="background-color: var(--brand-primary);"></div>
+                    <div id="pvFleet" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-5 start-5 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-2xl border border-emerald-500/40"></div>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        const STORAGE_KEY = 'alestedarh_exec_state_v2';
+        const ROUTES = ['home', 'about', 'services', 'fleet', 'estimator', 'contact', 'admin'];
+
+        function escapeHTML(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Custom SVG Technical Illustrations modeled after Al-Estedarh Skip Bins & Trucks
+        const VISUAL_SVGS = {
+            'bin-12': `<svg viewBox="0 0 280 150" class="w-full h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="132" width="260" height="8" rx="4" fill="#cbd5e1"/>
+                <path d="M40 50H240L220 130H60L40 50Z" fill="#e5e7eb" stroke="#0f172a" stroke-width="3"/>
+                <path d="M36 46H244V56H36V46Z" fill="#0f5132"/>
+                <path d="M44 120H236L232 130H48L44 120Z" fill="#475569"/>
+                <path d="M46 66L60 80M52 92L66 106M234 66L220 80M228 92L214 106" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+                <text x="140" y="88" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-weight="900" font-size="16">الاستدارة</text>
+                <text x="140" y="108" text-anchor="middle" fill="#0f5132" font-family="monospace" font-weight="800" font-size="12">0580401010</text>
+            </svg>`,
+            'bin-20': `<svg viewBox="0 0 280 150" class="w-full h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="132" width="260" height="8" rx="4" fill="#cbd5e1"/>
+                <path d="M24 38H256V128H24V38Z" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+                <rect x="20" y="34" width="240" height="10" fill="#0f5132"/>
+                <rect x="24" y="114" width="232" height="14" fill="#475569"/>
+                <path d="M24 58V110M70 58V110M116 58V110M162 58V110M208 58V110M254 58V110" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="140" y="82" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-weight="900" font-size="17">20 ياردة • رول أوف</text>
+                <text x="140" y="103" text-anchor="middle" fill="#0f5132" font-family="monospace" font-weight="800" font-size="12">0580401010</text>
+            </svg>`,
+            'truck-green': `<svg viewBox="0 0 280 150" class="w-full h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="130" width="264" height="8" rx="4" fill="#cbd5e1"/>
+                <!-- Mercedes Green Cab -->
+                <path d="M20 112V62C20 55 26 50 33 50H68V112H20Z" fill="#0f5132" stroke="#0f172a" stroke-width="2.5"/>
+                <rect x="28" y="59" width="28" height="22" rx="4" fill="#bfdbfe" stroke="#0f172a" stroke-width="2"/>
+                <!-- Roll-off Container -->
+                <rect x="78" y="52" width="178" height="58" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+                <rect x="78" y="52" width="178" height="10" fill="#475569"/>
+                <rect x="68" y="108" width="194" height="10" fill="#f59e0b"/>
+                <text x="167" y="87" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-weight="900" font-size="15">الاستدارة للخدمات البيئية</text>
+                <!-- Wheels -->
+                <circle cx="48" cy="120" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="48" cy="120" r="5" fill="#94a3b8"/>
+                <circle cx="192" cy="120" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="192" cy="120" r="5" fill="#94a3b8"/>
+                <circle cx="228" cy="120" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="228" cy="120" r="5" fill="#94a3b8"/>
+            </svg>`,
+            'truck-compactor': `<svg viewBox="0 0 280 150" class="w-full h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="130" width="264" height="8" rx="4" fill="#cbd5e1"/>
+                <path d="M22 112V64C22 57 27 52 34 52H66V112H22Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+                <rect x="30" y="60" width="26" height="20" rx="3" fill="#bae6fd" stroke="#0f172a" stroke-width="2"/>
+                <path d="M74 44H226L252 72V112H74V44Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+                <rect x="74" y="44" width="152" height="9" fill="#0f5132"/>
+                <text x="150" y="82" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-weight="900" font-size="14">ضاغطة نفايات</text>
+                <text x="150" y="100" text-anchor="middle" fill="#0f5132" font-family="monospace" font-weight="800" font-size="11">0580401010</text>
+                <circle cx="48" cy="120" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="48" cy="120" r="5" fill="#94a3b8"/>
+                <circle cx="182" cy="120" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="182" cy="120" r="5" fill="#94a3b8"/>
+                <circle cx="218" cy="120" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="218" cy="120" r="5" fill="#94a3b8"/>
+            </svg>`
+        };
+
+        const DEFAULT_STATE = {
+            brand: {
+                nameAr: 'شركة الاستدارة للخدمات البيئية',
+                nameEn: 'Al-Estedarh For Environmental Services',
+                subAr: 'للخدمات البيئية',
+                subEn: 'Environmental Services',
+                phone: '0580401010',
+                whatsapp: '966580401010',
+                primaryColor: '#0f5132',
+                accentColor: '#10b981',
+                heroAr: 'شريكك الموثوق في إدارة النفايات والخدمات البيئية في الرياض',
+                heroEn: 'Your Trusted Partner for Waste Management & Environmental Services in Riyadh',
+                maintenanceEnabled: false,
+                maintenanceText: 'تنبيه: الموقع قيد التحديث المجدول. للاستفسار العاجل اتصل على 0580401010'
+            },
+            stats: [
+                { id: 'st1', value: '+850', labelAr: 'مشروع وموقع تمت خدمته', labelEn: 'Projects Served' },
+                { id: 'st2', value: '24/7', labelAr: 'جاهزية وتنسيق فوري', labelEn: 'Dispatch Readiness' },
+                { id: 'st3', value: '100%', labelAr: 'التزام بالمرادم المعتمدة', labelEn: 'Compliant Disposal' },
+                { id: 'st4', value: '+15', labelAr: 'شاحنة وحاوية جاهزة', labelEn: 'Active Fleet Units' }
+            ],
+            services: [
+                { id: 's1', icon: 'hard-hat', titleAr: 'رفع مخلفات البناء والأنقاض', titleEn: 'Construction Debris Removal', descAr: 'حاويات مخصصة للخرسانة ومخلفات الهدم والترميم مع توصيل ورفع فوري للمواقع.', descEn: 'Dedicated bins for concrete, demolition, and renovation debris with rapid dispatch.' },
+                { id: 's2', icon: 'building-2', titleAr: 'إدارة النفايات التجارية', titleEn: 'Commercial Waste Management', descAr: 'عقود دورية للمجمعات التجارية والفنادق والمكاتب بجدولة مرنة وموثوقة.', descEn: 'Scheduled contracts for malls, hotels, and offices with reliable pickups.' },
+                { id: 's3', icon: 'truck', titleAr: 'تأجير حاويات رول أوف', titleEn: 'Roll-Off Container Rentals', descAr: 'حاويات سعة 20 و30 ياردة مناسبة للمشاريع الكبرى والمواقع الإنشائية المستمرة.', descEn: '20 & 30 yd roll-off containers built for major construction sites.' },
+                { id: 's4', icon: 'recycle', titleAr: 'شاحنات ضاغطة (Rear-Loader)', titleEn: 'Rear-Loader Compactors', descAr: 'جمع وضغط النفايات التجارية والبلدية بكفاءة عالية وتكلفة تشغيلية أقل.', descEn: 'High-efficiency waste collection and compaction for commercial hubs.' },
+                { id: 's5', icon: 'factory', titleAr: 'عقود المصانع والمستودعات', titleEn: 'Scheduled Industrial Pickups', descAr: 'خطط نقل بيئي منتظمة للمصانع والمنشآت اللوجستية وفق أنظمة موان.', descEn: 'Regular environmental transport schedules for factories and warehouses.' }
+            ],
+            fleet: [
+                { id: 'f1', category: 'skip', visual: 'bin-12', available: true, photoDataUrl: '', titleAr: 'حاوية أنقاض 12 ياردة', titleEn: '12 yd³ Skip Bin', specsAr: 'مثالية للترميم والفلل والأعمال الإنشائية المتوسطة', specsEn: 'Ideal for villas, renovations, and medium construction' },
+                { id: 'f2', category: 'skip', visual: 'bin-20', available: true, photoDataUrl: '', titleAr: 'حاوية رول أوف 20 ياردة', titleEn: '20 yd³ Roll-Off Container', specsAr: 'مناسبة لمشاريع البناء الكبيرة والهدم التجاري', specsEn: 'Built for heavy construction and commercial demolition' },
+                { id: 'f3', category: 'rolloff', visual: 'truck-green', available: true, photoDataUrl: '', titleAr: 'شاحنة مرسيدس رول أوف', titleEn: 'Mercedes Roll-Off Truck', specsAr: 'نقل سريع للحاويات الكبيرة مع أنظمة هيدروليك متطورة', specsEn: 'Heavy-duty hydraulic hook-lift transport for large bins' },
+                { id: 'f4', category: 'compactor', visual: 'truck-compactor', available: true, photoDataUrl: '', titleAr: 'شاحنة ضاغطة خلفية', titleEn: 'Rear-Loader Compactor Truck', specsAr: 'مخصصة للمجمعات التجارية والمدارس والمستودعات', specsEn: 'Designed for malls, schools, and warehouse districts' }
+            ],
+            inbox: [
+                { id: 'Q-1001', name: 'شركة البنيان للمقاولات', phone: '0551234567', location: 'الرياض - حي الياسمين', item: 'حاوية رول أوف 20 ياردة', notes: 'مطلوب تنزيل حاويتين غداً الساعة 7 صباحاً', dispatchNote: '', status: 'New', createdAt: '2026-12-25' },
+                { id: 'Q-1002', name: 'مجمع النخيل التجاري', phone: '0509876543', location: 'الرياض - طريق الملك فهد', item: 'شاحنة ضاغطة خلفية', notes: 'طلب عرض سعر لعقد سنوي', dispatchNote: 'تم إرسال العرض عبر واتساب', status: 'Quoted', createdAt: '2026-12-24' }
+            ],
+            security: {
+                crNumber: '1010XXXXXX',
+                mwanLicense: 'MWAN-XXXX',
+                metaTitle: 'شركة الاستدارة للخدمات البيئية | Al-Estedarh For Environmental Services',
+                metaDesc: 'شريكك الموثوق في إدارة النفايات والخدمات البيئية في الرياض.',
+                pins: ['2026', 'admin123'],
+                auditLog: [
+                    { at: new Date().toLocaleString('ar-SA'), action: 'System initialized' }
+                ]
+            }
+        };
+
+        const I18N = {
+            ar: {
+                topLocation: 'الرياض، المملكة العربية السعودية',
+                topLicense: 'مرخص من موان وأمانة الرياض',
+                navHome: 'الرئيسية', navAbout: 'عن الشركة', navServices: 'خدماتنا', navFleet: 'الأسطول والحاويات',
+                navEstimator: 'حاسبة الحجم', navContact: 'اتصل بنا', navAdmin: 'الإدارة',
+                ctaOrderNow: 'اطلب حاوية الآن',
+                heroBadge: 'حلول بيئية متكاملة متوافقة مع رؤية السعودية 2030',
+                heroBtnFleet: 'تصفح الأسطول والحاويات', heroBtnCalc: 'احسب الحجم المناسب', heroBtnQuote: 'اطلب عرض سعر',
+                heroCardTag: 'جاهزية فورية 24/7', heroFastDispatch: 'توصيل سريع', heroSameDay: 'خلال نفس اليوم',
+                heroCertified: 'تخلص نظامي', heroLandfill: 'مرادم معتمدة',
+                homeServTag: 'حلولنا البيئية', homeServTitle: 'خدمات متكاملة لجميع القطاعات', viewAllServices: 'عرض جميع الخدمات',
+                homeFleetTag: 'الأسطول والمعدات', homeFleetTitle: 'معدات حديثة جاهزة لمشروعك', viewAllFleet: 'تصفح الكتالوج الكامل',
+                ctaBannerTitle: 'هل تحتاج إلى حاوية أنقاض أو عقد بيئي لمشروعك؟',
+                ctaBannerSub: 'فريقنا جاهز لتنسيق التنزيل والرفع الفوري داخل مدينة الرياض.',
+                whatsappBtn: 'تواصل واتساب', requestQuoteBtn: 'نموذج عرض سعر',
+                aboutTag: 'من نحن', aboutTitle: 'شركة الاستدارة للخدمات البيئية',
+                aboutDesc: 'شركة سعودية متخصصة في خدمات إدارة النفايات الصلبة ومخلفات البناء والهدم والنقل البيئي في مدينة الرياض. نعمل على رفع كفاءة النظافة البيئية في مواقع المشاريع والمنشآت التجارية والصناعية باستخدام أسطول حديث ومعتمد، وبما ينسجم مع مستهدفات رؤية المملكة 2030 للاستدامة البيئية.',
+                visionTitle: 'رؤيتنا', visionDesc: 'أن نكون الخيار الأول والشريك الاستراتيجي في حلول إدارة النفايات والخدمات البيئية المستدامة في المملكة العربية السعودية.',
+                missionTitle: 'رسالتنا', missionDesc: 'تقديم خدمات نقل وتأجير حاويات موثوقة وسريعة الاستجابة وفق أعلى معايير السلامة والالتزام البيئي.',
+                compBadge: 'الامتثال والاعتمادات البيئية', compTitle: 'التزام كامل بأنظمة موان وأمانة منطقة الرياض',
+                compDesc: 'تلتزم شركة الاستدارة بتفريغ جميع المخلفات والأنقاض في المرادم والمحطات المعتمدة نظامياً مع توفير السجلات المطلوبة للمقاولين.',
+                crLabel: 'السجل التجاري:', mwanLabel: 'ترخيص موان:', compItem1: 'سندات تفريغ معتمدة', compItem2: 'عقود سنوية للشركات',
+                whyTitle: 'لماذا يختار المقاولون شركة الاستدارة؟',
+                why1Title: 'استجابة سريعة', why1Desc: 'تنزيل ورفع الحاويات خلال نفس اليوم في مختلف أحياء الرياض.',
+                why2Title: 'أسطول حديث ومتنوع', why2Desc: 'حاويات من 12 إلى 30 ياردة وشاحنات رول أوف وضواغط جاهزة دائماً.',
+                why3Title: 'أسعار تنافسية وشفافة', why3Desc: 'باقات واضحة للمشاريع الفردية وعقود مخصصة للشركات والمقاولين.',
+                why4Title: 'دعم ميداني مستمر', why4Desc: 'تنسيق مباشر عبر الهاتف وواتساب لتسهيل متابعة مواقع العمل.',
+                servTag: 'خدماتنا البيئية', servTitle: 'حلول متخصصة لإدارة النفايات ونقل المخلفات',
+                servSubtitle: 'نغطي جميع احتياجات المشاريع الإنشائية، المجمعات التجارية، والمنشآت الصناعية بأسطول مجهز وفق أعلى معايير السلامة.',
+                flowTag: 'آلية العمل', flowTitle: 'كيف تطلب الخدمة في 4 خطوات بسيطة',
+                step1Title: 'اختر الحاوية أو الخدمة', step1Desc: 'حدد الحجم المناسب من الكتالوج أو استخدم حاسبة الحجم الذكية.',
+                step2Title: 'أرسل الموقع والموعد', step2Desc: 'تواصل معنا عبر واتساب أو نموذج عرض السعر لإرسال موقع المشروع.',
+                step3Title: 'التنزيل السريع بالموقع', step3Desc: 'يصل السائق في الموعد المحدد لتنزيل الحاوية في المكان الآمن.',
+                step4Title: 'الرفع والتخلص النظامي', step4Desc: 'عند الامتلاء نرفع الحاوية وننقل المخلفات للمرادم المعتمدة.',
+                fleetTag: 'الأسطول والحاويات', fleetTitle: 'كتالوج الحاويات والشاحنات',
+                fleetSubtitle: 'تصفح جميع المعدات المتوفرة لدينا واطلب عرض سعر فوري عبر واتساب.',
+                filterAll: 'الكل', filterSkip: 'حاويات الأنقاض', filterRolloff: 'شاحنات رول أوف', filterCompactor: 'الشاحنات الضاغطة',
+                estTag: 'حاسبة الحجم الذكية', estTitle: 'اختر الحاوية المناسبة لمشروعك',
+                estSubtitle: 'حدد نوع المشروع وحجم المخلفات التقريبي للحصول على التوصية المثالية فوراً.',
+                estStep1: 'نوع المشروع', estStep2: 'حجم المخلفات التقريبي',
+                estProj1: 'ترميم وتشطيب', estProj1Sub: 'فلل، شقق، مكاتب',
+                estProj2: 'بناء وهدم', estProj2Sub: 'خرسانة، أنقاض ثقيلة',
+                estProj3: 'تجاري وصناعي', estProj3Sub: 'مجمعات، مستودعات، مصانع',
+                estVol1: 'متوسط / محدود', estVol1Sub: 'غرفتين إلى دور واحد',
+                estVol2: 'كبير / مستمر', estVol2Sub: 'مبنى كامل أو موقع إنشائي',
+                estVol3: 'ضخم / عقد دوري', estVol3Sub: 'مشاريع كبرى أو رفع يومي',
+                estRecLabel: 'التوصية المثالية لك', estBookBtn: 'احجز هذه الحاوية',
+                contactTag: 'تواصل معنا', contactTitle: 'اطلب عرض سعر أو نسّق تنزيل حاوية',
+                contactSubtitle: 'أرسل تفاصيل مشروعك وسيصل طلبك مباشرة إلى فريق التشغيل لدينا.',
+                formName: 'الاسم / اسم الشركة *', formPhone: 'رقم الجوال *', formLocation: 'الحي / موقع المشروع *',
+                formItem: 'المعدة أو الخدمة المطلوبة', formNotes: 'ملاحظات إضافية', formSubmit: 'إرسال طلب عرض السعر',
+                infoPhoneLabel: 'الاتصال المباشر', infoWaLabel: 'واتساب المبيعات والتشغيل', infoWaAction: 'ابدأ محادثة فورية عبر واتساب',
+                infoHoursLabel: 'ساعات العمل', infoHoursVal: 'السبت – الخميس: 6:00 صباحاً – 10:00 مساءً',
+                mapTag: 'نطاق التغطية', mapTitle: 'مدينة الرياض والمناطق المجاورة',
+                mapDesc: 'نخدم جميع أحياء شمال، شرق، جنوب، وغرب الرياض والمناطق الصناعية.',
+                area1: 'شمال الرياض', area2: 'الصناعية الأولى والثانية', area3: 'شرق وغرب الرياض',
+                adminTitle: 'مركز التحكم والإدارة', adminSubtitle: 'تحكم كامل وفوري في المحتوى، الأسطول، الطلبات، الهوية، والأمان',
+                adminPreviewBtn: 'معاينة متعددة الأجهزة', adminViewSite: 'عرض الموقع', adminLock: 'قفل / خروج',
+                pinGateTitle: 'تسجيل دخول الإدارة', pinGateHint: 'الرمز الافتراضي: 2026 أو admin123', pinGateBtn: 'دخول للوحة التحكم',
+                tabBrand: 'الهوية والثيم', tabFleet: 'الأسطول والصور', tabServices: 'الخدمات والإحصائيات', tabInbox: 'الطلبات (CRM)', tabSecurity: 'التراخيص وSEO والأمان',
+                brandStudioTitle: 'استوديو الهوية والمظهر', fleetMgrTitle: 'إدارة الأسطول والحاويات ورفع الصور',
+                statsEditorTitle: 'إحصائيات الصفحة الرئيسية', servicesEditorTitle: 'إدارة الخدمات (عربي / إنجليزي)',
+                crmTitle: 'صندوق الطلبات والترحيل الميداني', backupTitle: 'النسخ الاحتياطي والاستعادة (JSON)', auditTitle: 'سجل التدقيق (Audit Log)',
+                footerDesc: 'خدمات إدارة النفايات، تأجير حاويات الأنقاض، والنقل البيئي المعتمد في مدينة الرياض.',
+                footerLinks: 'روابط سريعة', footerTools: 'الأدوات والطلب', footerContact: 'اتصل بنا', footerRights: 'جميع الحقوق محفوظة'
+            },
+            en: {
+                topLocation: 'Riyadh, Saudi Arabia',
+                topLicense: 'MWAN & Riyadh Municipality Compliant',
+                navHome: 'Home', navAbout: 'About Us', navServices: 'Services', navFleet: 'Fleet & Bins',
+                navEstimator: 'Size Guide', navContact: 'Contact', navAdmin: 'Admin',
+                ctaOrderNow: 'Order a Bin',
+                heroBadge: 'Integrated Environmental Solutions Aligned with Vision 2030',
+                heroBtnFleet: 'Browse Fleet & Bins', heroBtnCalc: 'Calculate Size', heroBtnQuote: 'Request a Quote',
+                heroCardTag: '24/7 Ready Dispatch', heroFastDispatch: 'Fast Delivery', heroSameDay: 'Same-Day Service',
+                heroCertified: 'Compliant Disposal', heroLandfill: 'Approved Landfills',
+                homeServTag: 'Environmental Solutions', homeServTitle: 'Comprehensive Services for Every Sector', viewAllServices: 'View All Services',
+                homeFleetTag: 'Fleet & Equipment', homeFleetTitle: 'Modern Equipment Ready for Your Site', viewAllFleet: 'Browse Full Catalog',
+                ctaBannerTitle: 'Need a Skip Bin or Environmental Contract?',
+                ctaBannerSub: 'Our dispatch team is ready for immediate delivery and pickup across Riyadh.',
+                whatsappBtn: 'WhatsApp Us', requestQuoteBtn: 'Quote Request Form',
+                aboutTag: 'About Us', aboutTitle: 'Al-Estedarh For Environmental Services',
+                aboutDesc: 'A Saudi environmental services company specializing in solid waste management, construction & demolition debris removal, and compliant waste transport in Riyadh. Aligned with Saudi Vision 2030 sustainability goals.',
+                visionTitle: 'Our Vision', visionDesc: 'To be the premier strategic partner for sustainable waste management and environmental services in Saudi Arabia.',
+                missionTitle: 'Our Mission', missionDesc: 'Delivering reliable, fast-response container rentals and waste transport under the highest safety and compliance standards.',
+                compBadge: 'Compliance & Licensing', compTitle: 'Full Compliance with MWAN & Riyadh Municipality',
+                compDesc: 'We dispose of all debris strictly at approved landfills and transfer stations, providing required documentation for contractors.',
+                crLabel: 'CR Number:', mwanLabel: 'MWAN License:', compItem1: 'Verified Disposal Tickets', compItem2: 'Annual B2B Contracts',
+                whyTitle: 'Why Contractors Choose Al-Estedarh',
+                why1Title: 'Rapid Response', why1Desc: 'Same-day drop-off and pickup across all Riyadh districts.',
+                why2Title: 'Modern Diverse Fleet', why2Desc: '12 to 30 yd³ containers, roll-off trucks, and compactors ready anytime.',
+                why3Title: 'Transparent Pricing', why3Desc: 'Clear rates for single projects and tailored contracts for enterprises.',
+                why4Title: 'Direct Field Support', why4Desc: 'Instant coordination via phone and WhatsApp for job sites.',
+                servTag: 'Our Services', servTitle: 'Specialized Waste Management & Transport',
+                servSubtitle: 'Covering construction sites, commercial complexes, and industrial facilities with certified equipment.',
+                flowTag: 'Workflow', flowTitle: 'How to Book in 4 Simple Steps',
+                step1Title: 'Select Bin or Service', step1Desc: 'Pick the right size from our catalog or use the smart estimator.',
+                step2Title: 'Share Location & Time', step2Desc: 'Send your site pin via WhatsApp or our quote form.',
+                step3Title: 'Fast Site Drop-Off', step3Desc: 'Our driver delivers the container safely on schedule.',
+                step4Title: 'Pickup & Disposal', step4Desc: 'Once full, we haul it to licensed disposal facilities.',
+                fleetTag: 'Fleet & Containers', fleetTitle: 'Containers & Trucks Catalog',
+                fleetSubtitle: 'Browse our available equipment and request an instant WhatsApp quote.',
+                filterAll: 'All', filterSkip: 'Skip Bins', filterRolloff: 'Roll-Off Trucks', filterCompactor: 'Compactors',
+                estTag: 'Smart Size Guide', estTitle: 'Find the Right Container for Your Project',
+                estSubtitle: 'Select your project type and estimated volume for an instant recommendation.',
+                estStep1: 'Project Type', estStep2: 'Estimated Waste Volume',
+                estProj1: 'Renovation & Fit-Out', estProj1Sub: 'Villas, apartments, offices',
+                estProj2: 'Construction & Demolition', estProj2Sub: 'Concrete, heavy debris',
+                estProj3: 'Commercial & Industrial', estProj3Sub: 'Malls, warehouses, factories',
+                estVol1: 'Moderate / Limited', estVol1Sub: '2 rooms to 1 floor',
+                estVol2: 'Large / Continuous', estVol2Sub: 'Full building or job site',
+                estVol3: 'Heavy / Recurring', estVol3Sub: 'Major sites or daily pickup',
+                estRecLabel: 'Recommended For You', estBookBtn: 'Book This Container',
+                contactTag: 'Contact Us', contactTitle: 'Request a Quote or Schedule a Drop-Off',
+                contactSubtitle: 'Submit your project details directly to our dispatch team.',
+                formName: 'Name / Company *', formPhone: 'Mobile Number *', formLocation: 'District / Site Location *',
+                formItem: 'Required Equipment / Service', formNotes: 'Additional Notes', formSubmit: 'Submit Quote Request',
+                infoPhoneLabel: 'Direct Phone', infoWaLabel: 'Sales & Dispatch WhatsApp', infoWaAction: 'Start Instant WhatsApp Chat',
+                infoHoursLabel: 'Working Hours', infoHoursVal: 'Sat – Thu: 6:00 AM – 10:00 PM',
+                mapTag: 'Service Area', mapTitle: 'Riyadh & Surrounding Areas',
+                mapDesc: 'Serving North, East, South, and West Riyadh plus industrial zones.',
+                area1: 'North Riyadh', area2: '1st & 2nd Industrial Cities', area3: 'East & West Riyadh',
+                adminTitle: 'Admin Control Center', adminSubtitle: 'Live control over content, fleet, CRM quotes, branding & security',
+                adminPreviewBtn: 'Multi-Viewport Preview', adminViewSite: 'View Site', adminLock: 'Lock / Exit',
+                pinGateTitle: 'Admin Sign In', pinGateHint: 'Default PIN: 2026 or admin123', pinGateBtn: 'Unlock Dashboard',
+                tabBrand: 'Brand & Theme', tabFleet: 'Fleet & Photos', tabServices: 'Services & Stats', tabInbox: 'Quotes CRM', tabSecurity: 'Legal, SEO & Security',
+                brandStudioTitle: 'Brand & Theme Studio', fleetMgrTitle: 'Fleet & Photo Upload Manager',
+                statsEditorTitle: 'Homepage Key Stats', servicesEditorTitle: 'Services Editor (AR / EN)',
+                crmTitle: 'Quotes & Dispatch CRM', backupTitle: 'JSON Backup & Restore', auditTitle: 'Audit Log',
+                footerDesc: 'Certified waste management, skip bin rentals, and environmental transport in Riyadh.',
+                footerLinks: 'Quick Links', footerTools: 'Tools & Booking', footerContact: 'Contact Us', footerRights: 'All rights reserved'
+            }
+        };
+
+        let state = loadState();
+        let currentLang = 'ar';
+        let currentFilter = 'all';
+        let estProject = 'renovation';
+        let estVolume = 'small';
+        let adminUnlocked = false;
+        let pendingFleetPhoto = '';
+        let editingFleetId = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                const parsed = JSON.parse(raw);
+                return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+            } catch {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                showToast('Storage limit reached (try smaller image)');
+            }
+            applyAll();
+        }
+
+        function addAudit(msg) {
+            state.security.auditLog = state.security.auditLog || [];
+            state.security.auditLog.unshift({ at: new Date().toLocaleString('ar-SA'), action: msg });
+            state.security.auditLog = state.security.auditLog.slice(0, 50);
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastT);
+            window._toastT = setTimeout(() => box.classList.add('hidden'), 2800);
+        }
+
+        function navigateTo(route) {
+            if (!ROUTES.includes(route)) route = 'home';
+            window.location.hash = '#' + route;
+            ROUTES.forEach(r => {
+                const el = document.getElementById('page-' + r);
+                if (el) el.classList.toggle('hidden', r !== route);
+            });
+            document.querySelectorAll('.nav-link').forEach(a => {
+                const active = a.dataset.route === route;
+                a.className = `nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition ${active ? 'bg-emerald-50 text-emerald-900' : 'text-slate-700 hover:bg-slate-100'}`;
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(a => {
+                const active = a.dataset.route === route;
+                a.className = `mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-bold ${active ? 'bg-emerald-50 text-emerald-900' : 'text-slate-700'}`;
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const isAr = currentLang === 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+            document.getElementById('langToggleBtn').textContent = isAr ? 'EN' : 'عربي';
+            applyAll();
+        }
+
+        function openWhatsAppDirect(itemTitle = '') {
+            const wa = (state.brand.whatsapp || '966580401010').replace(/\D/g, '');
+            const text = currentLang === 'ar'
+                ? `السلام عليكم، أرغب في الاستفسار وطلب عرض سعر من ${state.brand.nameAr}${itemTitle ? ' بخصوص: ' + itemTitle : ''}.`
+                : `Hello, I would like to request a quote from ${state.brand.nameEn}${itemTitle ? ' for: ' + itemTitle : ''}.`;
+            window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function applyAll() {
+            const isAr = currentLang === 'ar';
+            const dict = I18N[currentLang];
+
+            // Theme CSS vars
+            document.documentElement.style.setProperty('--brand-primary', state.brand.primaryColor || '#0f5132');
+            document.documentElement.style.setProperty('--brand-accent', state.brand.accentColor || '#10b981');
+            document.title = state.security.metaTitle || (isAr ? state.brand.nameAr : state.brand.nameEn);
+
+            // Maintenance Banner
+            const mb = document.getElementById('maintenanceBanner');
+            mb.classList.toggle('hidden', !state.brand.maintenanceEnabled);
+            document.getElementById('maintenanceBannerText').textContent = state.brand.maintenanceText || '';
+
+            // Static i18n text
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (dict[k]) el.textContent = dict[k];
+            });
+
+            // Dynamic Brand strings
+            document.getElementById('headerBrandName').textContent = isAr ? state.brand.nameAr.replace(' للخدمات البيئية', '') : state.brand.nameEn.split(' For ')[0];
+            document.getElementById('headerBrandSub').textContent = isAr ? state.brand.subAr : state.brand.subEn;
+            document.getElementById('topPhoneText').textContent = state.brand.phone;
+            document.getElementById('topPhoneLink').href = 'tel:' + state.brand.phone;
+            document.getElementById('heroCardPhone').textContent = state.brand.phone;
+            document.getElementById('contactPhoneLink').textContent = state.brand.phone;
+            document.getElementById('contactPhoneLink').href = 'tel:' + state.brand.phone;
+            document.getElementById('footerPhoneLink').textContent = state.brand.phone;
+            document.getElementById('footerPhoneLink').href = 'tel:' + state.brand.phone;
+            document.getElementById('footerBrandName').textContent = isAr ? state.brand.nameAr : state.brand.nameEn;
+            document.getElementById('footerCopyrightBrand').textContent = isAr ? state.brand.nameAr : state.brand.nameEn;
+            document.getElementById('heroHeadline').textContent = isAr ? state.brand.heroAr : state.brand.heroEn;
+            document.getElementById('aboutCrNumber').textContent = state.security.crNumber;
+            document.getElementById('aboutMwanNumber').textContent = state.security.mwanLicense;
+            document.getElementById('footerCr').textContent = state.security.crNumber;
+            document.getElementById('footerMwan').textContent = state.security.mwanLicense;
+
+            // Hero SVG Showcase
+            document.getElementById('heroSvgShowcase').innerHTML = VISUAL_SVGS['truck-green'];
+
+            // Stats Strip
+            document.getElementById('homeStatsGrid').innerHTML = state.stats.map(st => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-5 text-center">
+                    <div class="text-2xl sm:text-3xl font-black brand-text font-mono">${escapeHTML(st.value)}</div>
+                    <div class="text-xs font-bold text-slate-600 mt-1">${escapeHTML(isAr ? st.labelAr : st.labelEn)}</div>
+                </div>
+            `).join('');
+
+            // Services (Home preview + Full page)
+            const renderServiceCard = s => `
+                <div class="card-hover bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-2xl brand-badge flex items-center justify-center">
+                        <i data-lucide="${escapeHTML(s.icon || 'leaf')}" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-slate-900">${escapeHTML(isAr ? s.titleAr : s.titleEn)}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHTML(isAr ? s.descAr : s.descEn)}</p>
+                </div>`;
+            document.getElementById('homeServicesPreview').innerHTML = state.services.slice(0, 3).map(renderServiceCard).join('');
+            document.getElementById('servicesGrid').innerHTML = state.services.map(renderServiceCard).join('');
+
+            // Fleet Preview & Full Filterable Catalog
+            renderFleet();
+            renderEstimator();
+            populateContactSelect();
+            updateInboxBadge();
+            lucide.createIcons();
+        }
+
+        function setFleetFilter(cat) {
+            currentFilter = cat;
+            renderFleet();
+        }
+
+        function renderFleet() {
+            const isAr = currentLang === 'ar';
+            document.querySelectorAll('.fleet-filter-btn').forEach(btn => {
+                const active = btn.dataset.filter === currentFilter;
+                btn.className = `fleet-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${active ? 'brand-btn shadow' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`;
+            });
+            const cardHTML = item => `
+                <div class="card-hover bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between ${item.available ? '' : 'opacity-70'}">
+                    <div>
+                        <div class="bg-slate-50 border-b border-slate-100 p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-black px-2.5 py-1 rounded-full brand-badge">${escapeHTML(item.category.toUpperCase())}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${item.available ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${item.available ? (isAr ? 'متاح' : 'Available') : (isAr ? 'محجوز' : 'Unavailable')}</span>
+                            </div>
+                            ${item.photoDataUrl ? `<img src="${escapeHTML(item.photoDataUrl)}" alt="${escapeHTML(isAr ? item.titleAr : item.titleEn)}" class="w-full h-36 object-cover rounded-xl border border-slate-200">` : (VISUAL_SVGS[item.visual] || VISUAL_SVGS['bin-12'])}
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-black text-slate-900">${escapeHTML(isAr ? item.titleAr : item.titleEn)}</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHTML(isAr ? item.specsAr : item.specsEn)}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openWhatsAppDirect('${escapeHTML(isAr ? item.titleAr : item.titleEn)}')" class="w-full py-2.5 rounded-xl brand-btn font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>${isAr ? 'اطلب عرض سعر / واتساب' : 'Quote / WhatsApp'}</span>
+                        </button>
+                    </div>
+                </div>`;
+            document.getElementById('homeFleetPreview').innerHTML = state.fleet.slice(0, 3).map(cardHTML).join('');
+            const filtered = currentFilter === 'all' ? state.fleet : state.fleet.filter(f => f.category === currentFilter);
+            document.getElementById('fleetGrid').innerHTML = filtered.map(cardHTML).join('');
+            lucide.createIcons();
+        }
+
+        // Estimator Logic
+        function selectEstProject(p) { estProject = p; renderEstimator(); }
+        function selectEstVolume(v) { estVolume = v; renderEstimator(); }
+        function renderEstimator() {
+            const isAr = currentLang === 'ar';
+            document.querySelectorAll('.est-proj-btn').forEach(b => {
+                b.className = `est-proj-btn p-4 rounded-2xl border-2 text-start transition ${b.dataset.proj === estProject ? 'border-emerald-600 bg-emerald-50/70' : 'border-slate-200 hover:border-slate-300 bg-white'}`;
+            });
+            document.querySelectorAll('.est-vol-btn').forEach(b => {
+                b.className = `est-vol-btn p-4 rounded-2xl border-2 text-start transition ${b.dataset.vol === estVolume ? 'border-emerald-600 bg-emerald-50/70' : 'border-slate-200 hover:border-slate-300 bg-white'}`;
+            });
+            let recTitleAr = 'حاوية أنقاض 12 ياردة', recTitleEn = '12 yd³ Skip Bin',
+                recDescAr = 'مثالية لأعمال الترميم والتشطيب والمخلفات المتوسطة.',
+                recDescEn = 'Ideal for renovations, fit-outs, and moderate debris.';
+            if (estProject === 'commercial' && estVolume !== 'small') {
+                recTitleAr = 'عقد شاحنة ضاغطة خلفية'; recTitleEn = 'Rear-Loader Compactor Contract';
+                recDescAr = 'أفضل حل اقتصادي للنفايات التجارية والصناعية المتكررة يومياً أو أسبوعياً.';
+                recDescEn = 'Best cost-efficient option for recurring commercial & industrial waste.';
+            } else if (estVolume === 'large' || (estProject === 'construction' && estVolume === 'medium')) {
+                recTitleAr = 'حاوية رول أوف 20–30 ياردة'; recTitleEn = '20–30 yd³ Roll-Off Container';
+                recDescAr = 'سعة كبيرة ومناسبة للأنقاض الثقيلة ومشاريع البناء والهدم الكبرى.';
+                recDescEn = 'High capacity designed for heavy debris and major demolition sites.';
+            }
+            document.getElementById('estRecTitle').textContent = isAr ? recTitleAr : recTitleEn;
+            document.getElementById('estRecDesc').textContent = isAr ? recDescAr : recDescEn;
+        }
+        function bookEstimatorResult() {
+            openWhatsAppDirect(document.getElementById('estRecTitle').textContent);
+        }
+
+        function populateContactSelect() {
+            const isAr = currentLang === 'ar';
+            const sel = document.getElementById('qItem');
+            sel.innerHTML = state.fleet.map(f => `<option value="${escapeHTML(isAr ? f.titleAr : f.titleEn)}">${escapeHTML(isAr ? f.titleAr : f.titleEn)}</option>`).join('');
+        }
+
+        function submitContactQuote(e) {
+            e.preventDefault();
+            const entry = {
+                id: 'Q-' + Math.floor(1000 + Math.random() * 9000),
+                name: document.getElementById('qName').value.trim(),
+                phone: document.getElementById('qPhone').value.trim(),
+                location: document.getElementById('qLocation').value.trim(),
+                item: document.getElementById('qItem').value,
+                notes: document.getElementById('qNotes').value.trim(),
+                dispatchNote: '',
+                status: 'New',
+                createdAt: new Date().toISOString().slice(0, 10)
+            };
+            state.inbox.unshift(entry);
+            addAudit(`New quote received: ${entry.id} (${entry.name})`);
+            saveState();
+            e.target.reset();
+            showToast(currentLang === 'ar' ? 'تم استلام طلبك بنجاح! سيتواصل معك فريقنا قريباً.' : 'Quote request received! Our team will contact you shortly.');
+        }
+
+        function updateInboxBadge() {
+            const openCount = state.inbox.filter(q => q.status === 'New').length;
+            document.getElementById('inboxBadgeCount').textContent = openCount;
+        }
+
+        // ==================== ADMIN PANEL ====================
+        function unlockAdmin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            const validPins = (state.security && state.security.pins) || ['2026', 'admin123'];
+            if (!validPins.includes(pin)) {
+                const err = document.getElementById('adminPinError');
+                err.textContent = currentLang === 'ar' ? 'رمز الدخول غير صحيح' : 'Invalid PIN';
+                err.classList.remove('hidden');
+                return;
+            }
+            adminUnlocked = true;
+            document.getElementById('adminPinError').classList.add('hidden');
+            document.getElementById('adminLoginGate').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            document.getElementById('adminSessionControls').classList.remove('hidden');
+            document.getElementById('adminSessionControls').classList.add('flex');
+            addAudit('Admin unlocked dashboard');
+            saveState();
+            syncAdminBrandInputs();
+            switchAdminTab('brand');
+        }
+
+        function lockAdmin() {
+            adminUnlocked = false;
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('adminSessionControls').classList.add('hidden');
+            document.getElementById('adminLoginGate').classList.remove('hidden');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(b => {
+                const active = b.dataset.admintab === tab;
+                b.className = `admin-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${active ? 'brand-btn shadow' : 'text-slate-700 hover:bg-slate-100'}`;
+            });
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('admintab-' + tab).classList.remove('hidden');
+            if (tab === 'fleet') renderAdminFleet();
+            if (tab === 'services') renderAdminServicesStats();
+            if (tab === 'inbox') renderAdminInbox();
+            if (tab === 'security') renderAdminSecurity();
+            lucide.createIcons();
+        }
+
+        function syncAdminBrandInputs() {
+            admNameAr.value = state.brand.nameAr;
+            admNameEn.value = state.brand.nameEn;
+            admPhone.value = state.brand.phone;
+            admWhatsapp.value = state.brand.whatsapp;
+            admPrimaryColor.value = state.brand.primaryColor;
+            admAccentColor.value = state.brand.accentColor;
+            admHeroAr.value = state.brand.heroAr;
+            admHeroEn.value = state.brand.heroEn;
+            admMaintToggle.checked = !!state.brand.maintenanceEnabled;
+            admMaintText.value = state.brand.maintenanceText || '';
+        }
+
+        function saveBrandFromAdmin() {
+            state.brand.nameAr = admNameAr.value.trim();
+            state.brand.nameEn = admNameEn.value.trim();
+            state.brand.phone = admPhone.value.trim();
+            state.brand.whatsapp = admWhatsapp.value.trim();
+            state.brand.primaryColor = admPrimaryColor.value;
+            state.brand.accentColor = admAccentColor.value;
+            state.brand.heroAr = admHeroAr.value.trim();
+            state.brand.heroEn = admHeroEn.value.trim();
+            state.brand.maintenanceEnabled = admMaintToggle.checked;
+            state.brand.maintenanceText = admMaintText.value.trim();
+            addAudit('Updated Brand & Theme settings');
+            saveState();
+            showToast('تم حفظ الهوية والمظهر بنجاح');
+        }
+
+        // Fleet CRUD + FileReader Base64 Upload
+        function handleFleetPhotoUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                pendingFleetPhoto = reader.result;
+                document.getElementById('fPhotoPreview').src = pendingFleetPhoto;
+                document.getElementById('fPhotoPreviewWrap').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearFleetPhotoPending() {
+            pendingFleetPhoto = '';
+            document.getElementById('fPhotoInput').value = '';
+            document.getElementById('fPhotoPreviewWrap').classList.add('hidden');
+        }
+
+        function saveFleetItemFromAdmin() {
+            const titleAr = fTitleAr.value.trim();
+            if (!titleAr) return showToast('أدخل اسم المعدة');
+            if (editingFleetId) {
+                const it = state.fleet.find(x => x.id === editingFleetId);
+                if (it) {
+                    it.titleAr = titleAr;
+                    it.titleEn = fTitleEn.value.trim() || titleAr;
+                    it.category = fCategory.value;
+                    it.visual = fVisual.value;
+                    it.specsAr = fSpecsAr.value.trim();
+                    it.specsEn = fSpecsEn.value.trim() || it.specsAr;
+                    if (pendingFleetPhoto) it.photoDataUrl = pendingFleetPhoto;
+                    addAudit('Edited fleet item: ' + titleAr);
+                }
+            } else {
+                state.fleet.push({
+                    id: 'f-' + Date.now(),
+                    category: fCategory.value,
+                    visual: fVisual.value,
+                    available: true,
+                    photoDataUrl: pendingFleetPhoto || '',
+                    titleAr,
+                    titleEn: fTitleEn.value.trim() || titleAr,
+                    specsAr: fSpecsAr.value.trim(),
+                    specsEn: fSpecsEn.value.trim() || fSpecsAr.value.trim()
+                });
+                addAudit('Added fleet item: ' + titleAr);
+            }
+            cancelEditFleet();
+            saveState();
+            renderAdminFleet();
+            showToast('تم حفظ بيانات المعدة');
+        }
+
+        function editFleetAdmin(id) {
+            const f = state.fleet.find(x => x.id === id);
+            if (!f) return;
+            editingFleetId = f.id;
+            fTitleAr.value = f.titleAr;
+            fTitleEn.value = f.titleEn;
+            fCategory.value = f.category;
+            fVisual.value = f.visual;
+            fSpecsAr.value = f.specsAr;
+            fSpecsEn.value = f.specsEn;
+            if (f.photoDataUrl) {
+                pendingFleetPhoto = f.photoDataUrl;
+                fPhotoPreview.src = f.photoDataUrl;
+                fPhotoPreviewWrap.classList.remove('hidden');
+            }
+            fCancelEditBtn.classList.remove('hidden');
+            fSaveBtn.textContent = 'تحديث المعدة';
+        }
+
+        function cancelEditFleet() {
+            editingFleetId = null;
+            fTitleAr.value = fTitleEn.value = fSpecsAr.value = fSpecsEn.value = '';
+            clearFleetPhotoPending();
+            fCancelEditBtn.classList.add('hidden');
+            fSaveBtn.textContent = '+ إضافة / حفظ';
+        }
+
+        function toggleFleetAvail(id) {
+            const f = state.fleet.find(x => x.id === id);
+            if (!f) return;
+            f.available = !f.available;
+            addAudit(`Toggled availability: ${f.titleAr} -> ${f.available}`);
+            saveState();
+            renderAdminFleet();
+        }
+
+        function deleteFleetItem(id) {
+            state.fleet = state.fleet.filter(x => x.id !== id);
+            addAudit('Deleted fleet item ' + id);
+            saveState();
+            renderAdminFleet();
+        }
+
+        function renderAdminFleet() {
+            document.getElementById('adminFleetList').innerHTML = state.fleet.map(f => `
+                <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border bg-slate-50">
+                    <div class="flex items-center gap-3">
+                        ${f.photoDataUrl ? `<img src="${escapeHTML(f.photoDataUrl)}" class="w-16 h-12 object-cover rounded-xl border" alt="">` : `<div class="w-16 h-12 rounded-xl bg-white border flex items-center justify-center text-[10px] font-mono">${escapeHTML(f.visual)}</div>`}
+                        <div>
+                            <div class="font-black text-sm text-slate-900">${escapeHTML(f.titleAr)} <span class="text-xs font-mono text-emerald-700">[${escapeHTML(f.category)}]</span></div>
+                            <div class="text-xs text-slate-600">${escapeHTML(f.specsAr)}</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="editFleetAdmin('${escapeHTML(f.id)}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">تعديل</button>
+                        <button onclick="toggleFleetAvail('${escapeHTML(f.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${f.available ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${f.available ? 'متاح' : 'محجوز'}</button>
+                        <button onclick="deleteFleetItem('${escapeHTML(f.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Services & Stats Editor
+        function renderAdminServicesStats() {
+            document.getElementById('adminStatsList').innerHTML = state.stats.map((st, i) => `
+                <div class="p-3 rounded-2xl border bg-slate-50 space-y-2">
+                    <input id="stVal_${i}" value="${escapeHTML(st.value)}" class="w-full px-3 py-1.5 rounded-lg border bg-white text-sm font-mono font-bold">
+                    <input id="stAr_${i}" value="${escapeHTML(st.labelAr)}" class="w-full px-3 py-1.5 rounded-lg border bg-white text-xs">
+                    <input id="stEn_${i}" value="${escapeHTML(st.labelEn)}" dir="ltr" class="w-full px-3 py-1.5 rounded-lg border bg-white text-xs">
+                </div>
+            `).join('');
+
+            document.getElementById('adminServicesList').innerHTML = state.services.map(s => `
+                <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border bg-slate-50">
+                    <div>
+                        <div class="font-bold text-sm text-slate-900">${escapeHTML(s.titleAr)} / <span dir="ltr">${escapeHTML(s.titleEn)}</span></div>
+                        <div class="text-xs text-slate-600">${escapeHTML(s.descAr)}</div>
+                    </div>
+                    <button onclick="deleteServiceAdmin('${escapeHTML(s.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">حذف</button>
+                </div>
+            `).join('');
+        }
+
+        function saveStatsFromAdmin() {
+            state.stats.forEach((st, i) => {
+                st.value = document.getElementById('stVal_' + i).value.trim();
+                st.labelAr = document.getElementById('stAr_' + i).value.trim();
+                st.labelEn = document.getElementById('stEn_' + i).value.trim();
+            });
+            addAudit('Updated homepage stats');
+            saveState();
+            showToast('تم حفظ الإحصائيات');
+        }
+
+        function addServiceFromAdmin() {
+            if (!sTitleAr.value.trim()) return;
+            state.services.push({
+                id: 's-' + Date.now(),
+                icon: 'check-circle',
+                titleAr: sTitleAr.value.trim(),
+                titleEn: sTitleEn.value.trim() || sTitleAr.value.trim(),
+                descAr: sDescAr.value.trim(),
+                descEn: sDescEn.value.trim() || sDescAr.value.trim()
+            });
+            sTitleAr.value = sTitleEn.value = sDescAr.value = sDescEn.value = '';
+            addAudit('Added new service');
+            saveState();
+            renderAdminServicesStats();
+        }
+
+        function deleteServiceAdmin(id) {
+            state.services = state.services.filter(x => x.id !== id);
+            addAudit('Deleted service ' + id);
+            saveState();
+            renderAdminServicesStats();
+        }
+
+        // Quotes & Dispatch CRM
+        function renderAdminInbox() {
+            const filter = document.getElementById('crmFilter').value;
+            const rows = state.inbox.filter(q => filter === 'all' ? true : q.status === filter);
+            document.getElementById('adminInboxList').innerHTML = rows.length ? rows.map(q => `
+                <div class="p-4 rounded-2xl border bg-slate-50 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="font-black text-sm text-slate-900">${escapeHTML(q.name)} <span class="text-xs font-mono text-slate-500">(${escapeHTML(q.id)})</span></div>
+                            <div class="text-xs text-slate-600 mt-0.5"><span dir="ltr" class="font-mono">${escapeHTML(q.phone)}</span> • ${escapeHTML(q.location)} • <strong>${escapeHTML(q.item)}</strong></div>
+                            ${q.notes ? `<div class="text-xs text-slate-500 mt-1">${escapeHTML(q.notes)}</div>` : ''}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <select onchange="updateQuoteStatus('${escapeHTML(q.id)}', this.value)" class="px-2.5 py-1.5 rounded-lg border bg-white text-xs font-bold">
+                                ${['New', 'Quoted', 'Dispatched', 'Completed'].map(st => `<option value="${st}" ${q.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                            </select>
+                            <button onclick="waFollowUp('${escapeHTML(q.phone)}','${escapeHTML(q.item)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">WhatsApp</button>
+                            <button onclick="deleteQuote('${escapeHTML(q.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">حذف</button>
+                        </div>
+                    </div>
+                    <input value="${escapeHTML(q.dispatchNote || '')}" onchange="updateQuoteNote('${escapeHTML(q.id)}', this.value)" placeholder="ملاحظة الترحيل الداخلية / رقم السائق..." class="w-full px-3 py-2 rounded-xl border bg-white text-xs">
+                </div>
+            `).join('') : '<p class="text-sm text-slate-500">لا توجد طلبات مطابقة.</p>';
+        }
+
+        function updateQuoteStatus(id, status) {
+            const q = state.inbox.find(x => x.id === id);
+            if (!q) return;
+            q.status = status;
+            addAudit(`Quote ${id} status -> ${status}`);
+            saveState();
+            renderAdminInbox();
+        }
+
+        function updateQuoteNote(id, note) {
+            const q = state.inbox.find(x => x.id === id);
+            if (q) { q.dispatchNote = note; saveState(); showToast('تم حفظ الملاحظة'); }
+        }
+
+        function deleteQuote(id) {
+            state.inbox = state.inbox.filter(x => x.id !== id);
+            addAudit(`Deleted quote ${id}`);
+            saveState();
+            renderAdminInbox();
+        }
+
+        function waFollowUp(phone, item) {
+            const clean = String(phone).replace(/\D/g, '').replace(/^0/, '966');
+            window.open(`https://wa.me/${clean}?text=${encodeURIComponent('مرحباً، نتواصل معكم من شركة الاستدارة للخدمات البيئية بخصوص طلبكم: ' + item)}`, '_blank');
+        }
+
+        // Legal, SEO, Security & Backup
+        function renderAdminSecurity() {
+            secCr.value = state.security.crNumber || '';
+            secMwan.value = state.security.mwanLicense || '';
+            secMetaTitle.value = state.security.metaTitle || '';
+            secMetaDesc.value = state.security.metaDesc || '';
+            backupJsonArea.value = JSON.stringify(state, null, 2);
+            document.getElementById('adminAuditLog').innerHTML = (state.security.auditLog || []).map(l =>
+                `<div class="p-2 rounded-lg bg-white border flex justify-between gap-2"><span>${escapeHTML(l.action)}</span><span class="text-slate-400 shrink-0">${escapeHTML(l.at)}</span></div>`
+            ).join('');
+        }
+
+        function saveLegalSeo() {
+            state.security.crNumber = secCr.value.trim();
+            state.security.mwanLicense = secMwan.value.trim();
+            state.security.metaTitle = secMetaTitle.value.trim();
+            state.security.metaDesc = secMetaDesc.value.trim();
+            addAudit('Updated CR/MWAN & SEO metadata');
+            saveState();
+            renderAdminSecurity();
+            showToast('تم حفظ التراخيص وSEO');
+        }
+
+        function rotateAdminPin() {
+            const pin = secNewPin.value.trim();
+            if (pin.length < 4) return showToast('PIN must be 4+ characters');
+            state.security.pins = [pin];
+            secNewPin.value = '';
+            addAudit('Rotated Admin PIN');
+            saveState();
+            renderAdminSecurity();
+            showToast('تم تحديث رمز PIN بنجاح');
+        }
+
+        function exportJsonBackup() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'alestedarh-backup.json';
+            a.click();
+            showToast('تم تصدير ملف JSON');
+        }
+
+        function importJsonBackup() {
+            try {
+                const parsed = JSON.parse(backupJsonArea.value);
+                if (!parsed || typeof parsed !== 'object' || !parsed.brand || !Array.isArray(parsed.fleet)) {
+                    return showToast('مخطط JSON غير صالح');
+                }
+                state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+                addAudit('Imported JSON backup');
+                saveState();
+                syncAdminBrandInputs();
+                renderAdminSecurity();
+                showToast('تم استيراد النسخة الاحتياطية');
+            } catch {
+                showToast('خطأ في قراءة JSON');
+            }
+        }
+
+        function resetAllDefaults() {
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState();
+            syncAdminBrandInputs();
+            renderAdminSecurity();
+            showToast('تمت استعادة الإعدادات الافتراضية');
+        }
+
+        // Multi-Viewport Live Preview Drawer
+        function openPreviewDrawer() {
+            document.getElementById('pvTitle').textContent = state.brand.nameAr + ' | ' + state.brand.nameEn;
+            document.getElementById('pvPhone').textContent = state.brand.phone;
+            document.getElementById('pvHero').textContent = currentLang === 'ar' ? state.brand.heroAr : state.brand.heroEn;
+            document.getElementById('pvFleet').innerHTML = state.fleet.map(f => `
+                <div class="p-3 rounded-xl border bg-slate-50">
+                    <div class="font-bold text-sm text-slate-900">${escapeHTML(f.titleAr)}</div>
+                    <div class="text-xs text-slate-500">${escapeHTML(f.category)} • ${f.available ? 'متاح' : 'محجوز'}</div>
+                </div>`).join('');
+            document.getElementById('previewDrawer').classList.remove('hidden');
+        }
+        function closePreviewDrawer() { document.getElementById('previewDrawer').classList.add('hidden'); }
+        function setPreviewWidth(w) { document.getElementById('previewFrame').style.maxWidth = w; }
+
+        // Boot
+        window.addEventListener('hashchange', () => {
+            const h = (window.location.hash || '#home').replace('#', '');
+            navigateTo(h);
+        });
+        window.addEventListener('load', () => {
+            applyAll();
+            const initialRoute = (window.location.hash || '#home').replace('#', '');
+            navigateTo(initialRoute);
+        });
+    </script>
+</body>
+</html>
