@@ -1,0 +1,658 @@
+<!-- ... existing code ... -->
+                    <span id="erpOrdersBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-500 text-slate-950 font-black">0</span>
+                </button>
+                <button onclick="switchErpModule('tracking')" data-erp="tracking" class="erp-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition">
+                    <span class="flex items-center gap-3"><i data-lucide="navigation" class="w-4 h-4"></i><span data-i18n="erpTracking">تتبع الشاحنات</span></span>
+                    <span id="erpLiveDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </button>
+                <button onclick="switchErpModule('fleet')" data-erp="fleet" class="erp-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition">
+<!-- ... existing code ... -->
+                <!-- MODULE 1: OVERVIEW DASHBOARD -->
+                <div id="erp-overview" class="erp-module space-y-6">
+                    <div id="erpKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+                    <!-- Compact Live Truck Follow-Up Bar -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 border border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            <div>
+                                <div class="text-xs font-black text-emerald-300" data-i18n="liveBarTitle">متابعة الشاحنات المباشرة (الرياض)</div>
+                                <div id="overviewTrackingSummary" class="text-xs text-slate-300"></div>
+                            </div>
+                        </div>
+                        <button onclick="switchErpModule('tracking')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black flex items-center gap-1.5 transition">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="openTrackerBtn">فتح خريطة التتبع</span>
+                        </button>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-6">
+<!-- ... existing code ... -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto" id="erpOrdersTable"></div>
+                    </div>
+                </div>
+
+                <!-- MODULE 2B: LIVE TRUCK & FLEET GPS TRACKING -->
+                <div id="erp-tracking" class="erp-module hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="simToggleBtn" onclick="toggleTrackingSim()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1.5">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                                <span id="simToggleLabel">تشغيل البث المباشر</span>
+                            </button>
+                            <button onclick="pingAllTrucksNow()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5">
+                                <i data-lucide="radio" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span>تحديث فوري (Ping)</span>
+                            </button>
+                            <select id="simSpeedSelect" onchange="updateSimSpeed()" class="px-3 py-2 rounded-xl border text-xs font-bold bg-slate-50">
+                                <option value="3000">1x (3s)</option>
+                                <option value="1500">2x (1.5s)</option>
+                                <option value="800">4x (0.8s)</option>
+                            </select>
+                            <label class="px-3 py-2 rounded-xl border bg-slate-50 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                <input id="followTruckToggle" type="checkbox" checked class="accent-emerald-600">
+                                <span>متابعة الشاحنة المحددة</span>
+                            </label>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="zoomTracker(1.2)" class="px-3 py-2 rounded-xl border bg-white hover:bg-slate-50 text-xs font-black">+</button>
+                            <button onclick="zoomTracker(0.83)" class="px-3 py-2 rounded-xl border bg-white hover:bg-slate-50 text-xs font-black">−</button>
+                            <button onclick="resetTrackerView()" class="px-3 py-2 rounded-xl border bg-white hover:bg-slate-50 text-xs font-bold">إعادة الضبط</button>
+                            <button onclick="exportTrackingExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-black">Excel (.xls)</button>
+                            <button onclick="exportTrackingCsv()" class="px-3.5 py-2 rounded-xl bg-slate-700 text-white text-xs font-black">CSV</button>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-5">
+                        <!-- Interactive Riyadh Operational Map Canvas -->
+                        <div class="lg:col-span-8 bg-slate-950 rounded-2xl border border-slate-800 shadow-lg overflow-hidden relative">
+                            <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                                <span class="font-black text-emerald-400 flex items-center gap-1.5">
+                                    <i data-lucide="compass" class="w-4 h-4"></i>
+                                    خريطة الرياض التشغيلية • المنصورة، العليا، الصناعية، الملز، السلي
+                                </span>
+                                <span id="trackerCoordsReadout" class="font-mono text-[11px] text-slate-400" dir="ltr">24.64°N, 46.72°E</span>
+                            </div>
+                            <canvas id="truckMapCanvas" class="w-full h-[410px] block cursor-grab active:cursor-grabbing"></canvas>
+                        </div>
+
+                        <!-- Telemetry Drawer -->
+                        <div id="truckTelemetryPanel" class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4"></div>
+                    </div>
+
+                    <!-- Follow-Up Log & Trip History -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-black text-sm text-slate-900">سجل متابعة الرحلات ونقاط التفتيش (Trip & Ping Log)</h3>
+                            <select id="logTruckFilter" onchange="renderTrackingLog()" class="px-3 py-1.5 rounded-xl border text-xs font-bold bg-white"></select>
+                        </div>
+                        <div class="overflow-x-auto" id="trackingLogTable"></div>
+                    </div>
+                </div>
+
+                <!-- MODULE 3: FLEET & CONTAINERS -->
+<!-- ... existing code ... -->
+                <!-- MODULE 5: INVOICES & FINANCE (15% SAUDI VAT / ZATCA) -->
+                <div id="erp-finance" class="erp-module hidden space-y-5">
+                    <div id="erpFinanceSummary" class="grid sm:grid-cols-3 gap-4"></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h2 class="font-black text-slate-900" data-i18n="invCreateTitle">إنشاء فاتورة ضريبية / إيصال (15% ضريبة القيمة المضافة)</h2>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="exportInvoicesExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-black flex items-center gap-1.5">
+                                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> تصدير Excel (.xls)
+                                </button>
+                                <button onclick="exportInvoicesCsv()" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-black flex items-center gap-1.5">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> تصدير CSV
+                                </button>
+                                <button onclick="exportInvoicesPdfReport()" class="px-3.5 py-2 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-xs font-black flex items-center gap-1.5">
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i> تقرير PDF
+                                </button>
+                            </div>
+                        </div>
+                        <form onsubmit="addErpInvoice(event)" class="grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <input id="invClient" required placeholder="اسم العميل / الشركة" class="px-3 py-2.5 rounded-xl border text-xs bg-slate-50">
+                            <input id="invDesc" required placeholder="الوصف / الخدمة" class="px-3 py-2.5 rounded-xl border text-xs bg-slate-50">
+                            <input id="invSubtotal" required type="number" min="1" step="0.01" placeholder="المبلغ قبل الضريبة (ر.س)" class="px-3 py-2.5 rounded-xl border text-xs font-mono bg-slate-50">
+                            <select id="invPaymentMethod" class="px-3 py-2.5 rounded-xl border text-xs bg-slate-50">
+                                <option value="Mada / POS">مدى / POS</option>
+                                <option value="Bank Transfer">تحويل بنكي</option>
+                                <option value="Cash">نقدي / Cash</option>
+                            </select>
+                            <select id="invStatus" class="px-3 py-2.5 rounded-xl border text-xs bg-slate-50">
+                                <option value="Pending">معلقة / Pending</option>
+                                <option value="Paid">مدفوعة / Paid</option>
+                                <option value="Overdue">متأخرة / Overdue</option>
+                            </select>
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">+ إصدار إيصال</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto" id="erpInvoicesTable"></div>
+                    </div>
+                </div>
+
+                <!-- MODULE 6: WEBSITE CMS & BRANDING -->
+<!-- ... existing code ... -->
+    <!-- PRINTABLE INVOICE / RECEIPT MODAL (ZATCA 15% VAT + EXCEL + PDF) -->
+    <div id="invoiceModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200">
+            <div id="invoicePrintArea" class="p-8 space-y-6">
+                <div class="flex items-start justify-between border-b pb-5">
+                    <div>
+                        <div class="text-2xl font-black text-emerald-900" id="invModalBrand">شركة الاستدارة للخدمات البيئية</div>
+                        <div class="text-xs text-slate-500 mt-1" dir="ltr">CR: <span id="invModalCr"></span> | MWAN: <span id="invModalMwan"></span></div>
+                        <div class="text-xs text-slate-500 mt-0.5">الرياض، المملكة العربية السعودية • 0580401010</div>
+                    </div>
+                    <div class="text-end">
+                        <div class="text-sm font-black text-slate-900">إيصال / فاتورة ضريبية مبسطة</div>
+                        <div class="text-xs font-mono text-slate-500" id="invModalNo"></div>
+                        <div class="text-xs font-mono text-slate-500" id="invModalDate"></div>
+                        <div class="text-xs font-bold text-emerald-700 mt-0.5" id="invModalPayMethod"></div>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs">
+                    <div><span class="text-slate-500">العميل:</span> <strong id="invModalClient" class="text-slate-900"></strong></div>
+                    <div><span class="text-slate-500">الحالة:</span> <strong id="invModalStatus"></strong></div>
+                </div>
+                <table class="w-full text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-3 text-start">البيان / الخدمة</th>
+                            <th class="p-3 text-end">المبلغ قبل الضريبة</th>
+                            <th class="p-3 text-end">الضريبة (15%)</th>
+                            <th class="p-3 text-end">الإجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3 font-bold" id="invModalDesc"></td>
+                            <td class="p-3 text-end font-mono" id="invModalSub"></td>
+                            <td class="p-3 text-end font-mono" id="invModalVat"></td>
+                            <td class="p-3 text-end font-mono font-black text-emerald-900" id="invModalTotal"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="flex items-center justify-between gap-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-[11px] text-emerald-950">
+                    <div>
+                        <div class="font-black">ZATCA Phase-1 Summary Block</div>
+                        <div class="font-mono text-[10px] text-emerald-800" id="invModalQrSummary" dir="ltr"></div>
+                    </div>
+                    <div class="w-14 h-14 rounded-xl bg-slate-900 text-emerald-400 font-mono text-[9px] flex items-center justify-center text-center p-1 shrink-0">VAT 15%<br>VERIFIED</div>
+                </div>
+                <div class="text-center text-[11px] text-slate-400 pt-3 border-t">شكراً لتعاملكم مع شركة الاستدارة للخدمات البيئية • متوافقة مع متطلبات هيئة الزكاة والضريبة والجمارك (15% VAT)</div>
+            </div>
+            <div class="no-print px-6 py-4 bg-slate-50 border-t flex flex-wrap justify-end gap-2">
+                <button onclick="downloadSingleReceiptExcel()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Excel (.xls)
+                </button>
+                <button onclick="downloadSingleReceiptPdf()" class="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-black flex items-center gap-1.5">
+                    <i data-lucide="file-down" class="w-4 h-4"></i> PDF
+                </button>
+                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-black flex items-center gap-1.5">
+                    <i data-lucide="printer" class="w-4 h-4"></i> طباعة
+                </button>
+                <button onclick="closeInvoiceModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">إغلاق</button>
+            </div>
+        </div>
+    </div>
+<!-- ... existing code ... -->
+            invoices: [
+                { id: 'INV-1001', client: 'مصنع الأفق للحديد', desc: 'عقد نقل مخلفات صناعية - ديسمبر', subtotal: 14000, paymentMethod: 'Bank Transfer', status: 'Paid', date: '2026-12-20' },
+                { id: 'INV-1002', client: 'مجمع النخيل التجاري', desc: 'خدمة شاحنة ضاغطة شهرية', subtotal: 8500, paymentMethod: 'Mada / POS', status: 'Pending', date: '2026-12-23' },
+                { id: 'INV-1003', client: 'شركة البنيان للمقاولات', desc: 'تأجير 4 حاويات أنقاض 20 ياردة', subtotal: 3800, paymentMethod: 'Cash', status: 'Overdue', date: '2026-12-10' }
+            ],
+            tracking: {
+                selectedTruckId: 'TRK-01',
+                simRunning: false,
+                simSpeedMs: 3000,
+                trucks: [
+                    { id: 'TRK-01', nameAr: 'مرسيدس رول أوف #1', nameEn: 'Mercedes Roll-Off #1', driver: 'خالد العتيبي', phone: '0551112233', orderId: 'ORD-2403', districtAr: 'حي المنصورة', districtEn: 'Al Mansourah', x: 0.46, y: 0.66, heading: 35, speed: 44, fuel: 82, hydraulic: 'Nominal', status: 'En Route', lastPing: '18:01:12' },
+                    { id: 'TRK-02', nameAr: 'شاحنة رول أوف #2', nameEn: 'Roll-Off Truck #2', driver: 'فهد الدوسري', phone: '0562223344', orderId: 'ORD-2404', districtAr: 'الصناعية الثانية', districtEn: 'Industrial City 2', x: 0.68, y: 0.72, heading: 120, speed: 0, fuel: 64, hydraulic: 'Idle', status: 'On Site', lastPing: '18:00:50' },
+                    { id: 'TRK-03', nameAr: 'ضاغطة نفايات خلفية', nameEn: 'Rear-Loader Compactor', driver: 'محمد السالم', phone: '0547778899', orderId: 'ORD-2402', districtAr: 'العليا', districtEn: 'Olaya', x: 0.44, y: 0.34, heading: 275, speed: 29, fuel: 73, hydraulic: 'Compacting', status: 'En Route', lastPing: '18:01:25' },
+                    { id: 'TRK-04', nameAr: 'شاحنة حاويات أنقاض #4', nameEn: 'Skip Truck #4', driver: 'أحمد منصور', phone: '0504445566', orderId: 'ORD-2401', districtAr: 'السلي', districtEn: 'Al Sulay', x: 0.80, y: 0.54, heading: 195, speed: 52, fuel: 91, hydraulic: 'Nominal', status: 'En Route', lastPing: '18:01:30' }
+                ],
+                logs: [
+                    { time: '2026-12-25 18:01', truckId: 'TRK-01', district: 'حي المنصورة', event: 'GPS Ping • En Route to Site', speed: 44 },
+                    { time: '2026-12-25 17:45', truckId: 'TRK-02', district: 'الصناعية الثانية', event: 'Container Drop-Off Verified', speed: 0 },
+                    { time: '2026-12-25 17:30', truckId: 'TRK-03', district: 'العليا', event: 'Compactor Cycle Completed', speed: 29 }
+                ]
+            },
+            security: {
+<!-- ... existing code ... -->
+                erpSub:'نظام إدارة الشركة', erpOverview:'لوحة القيادة', erpOrders:'الطلبات والتوزيع', erpTracking:'تتبع الشاحنات', erpFleet:'الأسطول والحاويات', erpHr:'السائقون والموظفون', erpFinance:'المالية والفواتير', erpGroupSite:'الموقع والنظام', erpCms:'إدارة الموقع والهوية', erpSecurity:'التراخيص والأمان',
+                liveBarTitle:'متابعة الشاحنات المباشرة (الرياض)', openTrackerBtn:'فتح خريطة التتبع',
+                erpStatusLive:'النظام متصل ويعمل', erpCommandSub:'إدارة شاملة للعمليات، الأسطول، الموظفين، والفواتير', erpViewSite:'عرض الموقع', erpLogout:'خروج',
+<!-- ... existing code ... -->
+                erpSub:'Company ERP System', erpOverview:'Overview Dashboard', erpOrders:'Orders & Dispatch', erpTracking:'Truck Tracking', erpFleet:'Fleet & Containers', erpHr:'Drivers & HR', erpFinance:'Invoices & Finance', erpGroupSite:'Website & System', erpCms:'Website CMS & Brand', erpSecurity:'Licenses & Security',
+                liveBarTitle:'Live Truck Follow-Up (Riyadh)', openTrackerBtn:'Open Live Map',
+                erpStatusLive:'System Online', erpCommandSub:'Full control over operations, fleet, HR & finance', erpViewSite:'View Public Site', erpLogout:'Lock / Logout',
+<!-- ... existing code ... -->
+            const titles = {
+                overview: I18N[currentLang].erpOverview, orders: I18N[currentLang].erpOrders, tracking: I18N[currentLang].erpTracking, fleet: I18N[currentLang].erpFleet,
+                hr: I18N[currentLang].erpHr, finance: I18N[currentLang].erpFinance, cms: I18N[currentLang].erpCms, security: I18N[currentLang].erpSecurity
+            };
+            document.getElementById('erpModuleTitle').textContent = titles[mod] || mod;
+            renderCurrentErpModule();
+            lucide.createIcons();
+        }
+
+        function renderCurrentErpModule() {
+            document.getElementById('erpOrdersBadge').textContent = state.orders.filter(o => o.status === 'New').length;
+            document.getElementById('erpInvBadge').textContent = state.invoices.filter(i => i.status !== 'Paid').length;
+            if (currentErpModule === 'overview') renderErpOverview();
+            if (currentErpModule === 'orders') renderErpOrders();
+            if (currentErpModule === 'tracking') renderTrackingModule();
+            if (currentErpModule === 'fleet') renderErpFleet();
+            if (currentErpModule === 'hr') renderErpHr();
+            if (currentErpModule === 'finance') renderErpFinance();
+            if (currentErpModule === 'cms') syncCmsInputs();
+            if (currentErpModule === 'security') renderErpSecurity();
+            lucide.createIcons();
+        }
+<!-- ... existing code ... -->
+            document.getElementById('erpRecentOrders').innerHTML = buildOrdersTableHTML(state.orders.slice(0,5), false);
+            const tList = state.tracking?.trucks || [];
+            const enRoute = tList.filter(t => t.status === 'En Route').length;
+            const summaryEl = document.getElementById('overviewTrackingSummary');
+            if (summaryEl) {
+                summaryEl.textContent = isAr
+                    ? `${tList.length} شاحنات متصلة • ${enRoute} في الطريق الآن • آخر تحديث: ${tList[0]?.lastPing || '--:--'}`
+                    : `${tList.length} trucks online • ${enRoute} en route • Last ping: ${tList[0]?.lastPing || '--:--'}`;
+            }
+        }
+<!-- ... existing code ... -->
+        // ==================== LIVE TRUCK GPS TRACKING ====================
+        let trackerZoom = 1;
+        let trackerPan = { x: 0, y: 0 };
+        let trackerDrag = null;
+        let simTimer = null;
+        let activeReceiptId = null;
+
+        const RIYADH_DISTRICTS = [
+            { nameAr: 'العليا', nameEn: 'Olaya', x: 0.44, y: 0.34 },
+            { nameAr: 'الملز', nameEn: 'Malaz', x: 0.56, y: 0.50 },
+            { nameAr: 'المنصورة', nameEn: 'Al Mansourah', x: 0.46, y: 0.68 },
+            { nameAr: 'الصناعية الثانية', nameEn: 'Industrial 2', x: 0.68, y: 0.72 },
+            { nameAr: 'السلي', nameEn: 'Al Sulay', x: 0.80, y: 0.54 }
+        ];
+
+        function ensureTrackingState() {
+            if (!state.tracking) state.tracking = JSON.parse(JSON.stringify(DEFAULT_STATE.tracking));
+            return state.tracking;
+        }
+
+        function renderTrackingModule() {
+            const tr = ensureTrackingState();
+            const btn = document.getElementById('simToggleBtn');
+            const lbl = document.getElementById('simToggleLabel');
+            if (btn && lbl) {
+                lbl.textContent = tr.simRunning ? 'إيقاف البث المباشر' : 'تشغيل البث المباشر';
+                btn.className = `px-4 py-2 rounded-xl text-white text-xs font-black flex items-center gap-1.5 ${tr.simRunning ? 'bg-amber-600 hover:bg-amber-500' : 'bg-emerald-600 hover:bg-emerald-500'}`;
+            }
+            const spdSel = document.getElementById('simSpeedSelect');
+            if (spdSel) spdSel.value = String(tr.simSpeedMs || 3000);
+
+            const filterSel = document.getElementById('logTruckFilter');
+            if (filterSel) {
+                const prev = filterSel.value || 'all';
+                filterSel.innerHTML = `<option value="all">جميع الشاحنات / All</option>` + tr.trucks.map(t => `<option value="${escapeHTML(t.id)}">${escapeHTML(t.id)} - ${escapeHTML(t.nameAr)}</option>`).join('');
+                filterSel.value = prev;
+            }
+
+            renderTelemetryPanel();
+            renderTrackingLog();
+            initTruckCanvasEvents();
+            drawTruckMap();
+        }
+
+        function toggleTrackingSim() {
+            const tr = ensureTrackingState();
+            tr.simRunning = !tr.simRunning;
+            if (simTimer) { clearInterval(simTimer); simTimer = null; }
+            if (tr.simRunning) {
+                simTimer = setInterval(() => { pingAllTrucksNow(true); }, tr.simSpeedMs || 3000);
+                addAudit('Started live GPS truck simulation');
+            } else {
+                addAudit('Paused live GPS truck simulation');
+            }
+            saveState();
+        }
+
+        function updateSimSpeed() {
+            const tr = ensureTrackingState();
+            tr.simSpeedMs = Number(document.getElementById('simSpeedSelect').value) || 3000;
+            if (tr.simRunning) {
+                clearInterval(simTimer);
+                simTimer = setInterval(() => { pingAllTrucksNow(true); }, tr.simSpeedMs);
+            }
+            saveState();
+        }
+
+        function pingAllTrucksNow(silent = false) {
+            const tr = ensureTrackingState();
+            const now = new Date();
+            const timeStr = now.toTimeString().slice(0, 8);
+            const fullStamp = now.toISOString().slice(0, 10) + ' ' + now.toTimeString().slice(0, 5);
+
+            tr.trucks.forEach(t => {
+                if (t.status === 'On Site') {
+                    t.speed = 0;
+                } else {
+                    const rad = (t.heading * Math.PI) / 180;
+                    t.x = Math.min(0.92, Math.max(0.08, t.x + Math.cos(rad) * 0.018 + (Math.random() - 0.5) * 0.012));
+                    t.y = Math.min(0.9, Math.max(0.1, t.y + Math.sin(rad) * 0.018 + (Math.random() - 0.5) * 0.012));
+                    t.heading = (t.heading + Math.floor((Math.random() - 0.5) * 45) + 360) % 360;
+                    t.speed = Math.floor(28 + Math.random() * 34);
+                    t.fuel = Math.max(15, +(t.fuel - 0.2).toFixed(1));
+                }
+                t.lastPing = timeStr;
+                const nearest = RIYADH_DISTRICTS.reduce((best, d) => Math.hypot(d.x - t.x, d.y - t.y) < Math.hypot(best.x - t.x, best.y - t.y) ? d : best, RIYADH_DISTRICTS[0]);
+                t.districtAr = nearest.nameAr;
+                t.districtEn = nearest.nameEn;
+            });
+
+            const focus = tr.trucks.find(t => t.id === tr.selectedTruckId) || tr.trucks[0];
+            if (focus) {
+                tr.logs.unshift({ time: fullStamp, truckId: focus.id, district: focus.districtAr, event: `GPS Ping • ${focus.status}`, speed: focus.speed });
+                tr.logs = tr.logs.slice(0, 80);
+            }
+            if (document.getElementById('followTruckToggle')?.checked && focus) {
+                centerOnTruck(focus.id, false);
+            }
+            saveState();
+            if (!silent) showToast('تم تحديث مواقع الشاحنات');
+        }
+
+        function selectTruck(id) {
+            const tr = ensureTrackingState();
+            tr.selectedTruckId = id;
+            centerOnTruck(id, false);
+            saveState();
+        }
+
+        function centerOnTruck(id, redraw = true) {
+            const tr = ensureTrackingState();
+            const t = tr.trucks.find(x => x.id === id);
+            if (!t) return;
+            trackerPan.x = (0.5 - t.x) * 420 * trackerZoom;
+            trackerPan.y = (0.5 - t.y) * 260 * trackerZoom;
+            if (redraw) drawTruckMap();
+        }
+
+        function zoomTracker(factor) { trackerZoom = Math.min(2.2, Math.max(0.75, +(trackerZoom * factor).toFixed(2))); drawTruckMap(); }
+        function resetTrackerView() { trackerZoom = 1; trackerPan = { x: 0, y: 0 }; drawTruckMap(); }
+
+        function logCheckpoint(id) {
+            const tr = ensureTrackingState();
+            const t = tr.trucks.find(x => x.id === id); if (!t) return;
+            tr.logs.unshift({ time: new Date().toISOString().slice(0,16).replace('T',' '), truckId: t.id, district: t.districtAr, event: 'Manual Checkpoint Verified', speed: t.speed });
+            addAudit(`Checkpoint logged for ${t.id} (${t.districtAr})`);
+            saveState();
+            showToast(`تم تسجيل نقطة تفتيش لـ ${t.nameAr}`);
+        }
+
+        function renderTelemetryPanel() {
+            const tr = ensureTrackingState();
+            const sel = tr.trucks.find(t => t.id === tr.selectedTruckId) || tr.trucks[0];
+            const panel = document.getElementById('truckTelemetryPanel');
+            if (!panel || !sel) return;
+            panel.innerHTML = `
+                <div class="flex items-center justify-between border-b pb-3">
+                    <div>
+                        <div class="text-[11px] font-mono text-emerald-700 font-bold">${escapeHTML(sel.id)}</div>
+                        <h3 class="font-black text-slate-900">${escapeHTML(currentLang==='ar'?sel.nameAr:sel.nameEn)}</h3>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-black ${sel.status==='En Route'?'bg-emerald-100 text-emerald-800':'bg-blue-100 text-blue-800'}">${escapeHTML(sel.status)}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-50 border"><div class="text-slate-500">السرعة</div><div class="font-black font-mono text-base">${sel.speed} km/h</div></div>
+                    <div class="p-3 rounded-xl bg-slate-50 border"><div class="text-slate-500">الوقود</div><div class="font-black font-mono text-base text-emerald-700">${sel.fuel}%</div></div>
+                    <div class="p-3 rounded-xl bg-slate-50 border"><div class="text-slate-500">الحي الحالي</div><div class="font-black">${escapeHTML(sel.districtAr)}</div></div>
+                    <div class="p-3 rounded-xl bg-slate-50 border"><div class="text-slate-500">آخر إشارة</div><div class="font-black font-mono">${escapeHTML(sel.lastPing)}</div></div>
+                </div>
+                <div class="text-xs space-y-1 bg-slate-50 p-3 rounded-xl border">
+                    <div><span class="text-slate-500">السائق:</span> <strong>${escapeHTML(sel.driver)}</strong></div>
+                    <div><span class="text-slate-500">الطلب النشط:</span> <strong class="font-mono">${escapeHTML(sel.orderId || '—')}</strong></div>
+                    <div><span class="text-slate-500">الهيدروليك:</span> <strong>${escapeHTML(sel.hydraulic)}</strong></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openWhatsAppDirect('تتبع ${escapeHTML(sel.nameAr)}','${escapeHTML(sel.phone)}')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-black">واتساب السائق</button>
+                    <button onclick="logCheckpoint('${escapeHTML(sel.id)}')" class="py-2 rounded-xl bg-slate-900 text-white text-xs font-black">تسجيل نقطة تفتيش</button>
+                </div>
+                <div class="space-y-1.5 pt-2 border-t">
+                    <div class="text-[11px] font-black text-slate-500">الأسطول المتصل</div>
+                    ${tr.trucks.map(t => `<button onclick="selectTruck('${escapeHTML(t.id)}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold ${t.id===sel.id?'border-emerald-600 bg-emerald-50 text-emerald-950':'bg-white hover:bg-slate-50'}">
+                        <span>${escapeHTML(t.id)} • ${escapeHTML(t.nameAr)}</span>
+                        <span class="font-mono text-[11px]">${t.speed} km/h</span>
+                    </button>`).join('')}
+                </div>`;
+        }
+
+        function renderTrackingLog() {
+            const tr = ensureTrackingState();
+            const f = document.getElementById('logTruckFilter')?.value || 'all';
+            const rows = tr.logs.filter(l => f === 'all' || l.truckId === f);
+            document.getElementById('trackingLogTable').innerHTML = `<table class="w-full text-xs">
+                <thead class="bg-slate-50 border-b text-slate-600"><tr><th class="p-3 text-start">الوقت</th><th class="p-3 text-start">الشاحنة</th><th class="p-3 text-start">الحي</th><th class="p-3 text-start">الحدث</th><th class="p-3 text-end">السرعة</th></tr></thead>
+                <tbody class="divide-y">${rows.slice(0,25).map(l=>`<tr>
+                    <td class="p-3 font-mono text-slate-500">${escapeHTML(l.time)}</td>
+                    <td class="p-3 font-mono font-bold">${escapeHTML(l.truckId)}</td>
+                    <td class="p-3 font-bold">${escapeHTML(l.district)}</td>
+                    <td class="p-3">${escapeHTML(l.event)}</td>
+                    <td class="p-3 text-end font-mono">${escapeHTML(l.speed)} km/h</td>
+                </tr>`).join('')}</tbody></table>`;
+        }
+
+        function initTruckCanvasEvents() {
+            const c = document.getElementById('truckMapCanvas');
+            if (!c || c._bound) return;
+            c._bound = true;
+            c.addEventListener('mousedown', e => { trackerDrag = { x: e.clientX - trackerPan.x, y: e.clientY - trackerPan.y }; });
+            window.addEventListener('mousemove', e => { if (!trackerDrag) return; trackerPan.x = e.clientX - trackerDrag.x; trackerPan.y = e.clientY - trackerDrag.y; drawTruckMap(); });
+            window.addEventListener('mouseup', () => { trackerDrag = null; });
+            c.addEventListener('click', e => {
+                const rect = c.getBoundingClientRect();
+                const px = e.clientX - rect.left, py = e.clientY - rect.top;
+                const tr = ensureTrackingState();
+                for (const t of tr.trucks) {
+                    const tx = (t.x * rect.width - rect.width/2) * trackerZoom + rect.width/2 + trackerPan.x;
+                    const ty = (t.y * rect.height - rect.height/2) * trackerZoom + rect.height/2 + trackerPan.y;
+                    if (Math.hypot(px - tx, py - ty) < 22) { selectTruck(t.id); break; }
+                }
+            });
+        }
+
+        function drawTruckMap() {
+            const c = document.getElementById('truckMapCanvas');
+            if (!c) return;
+            const dpr = window.devicePixelRatio || 1;
+            const w = c.clientWidth || 720, h = c.clientHeight || 410;
+            c.width = w * dpr; c.height = h * dpr;
+            const ctx = c.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            ctx.fillStyle = '#07131f';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.save();
+            ctx.translate(w/2 + trackerPan.x, h/2 + trackerPan.y);
+            ctx.scale(trackerZoom, trackerZoom);
+            ctx.translate(-w/2, -h/2);
+
+            // Grid roads
+            ctx.strokeStyle = 'rgba(148,163,184,0.14)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x <= w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+            for (let y = 0; y <= h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+            // Riyadh Ring Road Geofence
+            ctx.strokeStyle = 'rgba(16,185,129,0.28)';
+            ctx.setLineDash([6, 6]);
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.ellipse(w*0.58, h*0.54, w*0.32, h*0.34, 0, 0, Math.PI*2); ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Districts
+            RIYADH_DISTRICTS.forEach(d => {
+                ctx.fillStyle = 'rgba(226,232,240,0.65)';
+                ctx.font = 'bold 12px Cairo, sans-serif';
+                ctx.fillText(currentLang==='ar'?d.nameAr:d.nameEn, d.x*w + 10, d.y*h - 10);
+            });
+
+            // Trucks
+            const tr = ensureTrackingState();
+            tr.trucks.forEach(t => {
+                const tx = t.x * w, ty = t.y * h;
+                const isSel = t.id === tr.selectedTruckId;
+                if (isSel) {
+                    ctx.fillStyle = 'rgba(16,185,129,0.18)';
+                    ctx.beginPath(); ctx.arc(tx, ty, 28, 0, Math.PI*2); ctx.fill();
+                }
+                ctx.fillStyle = t.status === 'On Site' ? '#3b82f6' : '#10b981';
+                ctx.beginPath(); ctx.arc(tx, ty, 11, 0, Math.PI*2); ctx.fill();
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 11px monospace';
+                ctx.fillText(`${t.id} (${t.speed}km/h)`, tx - 28, ty + 24);
+            });
+            ctx.restore();
+
+            const sel = tr.trucks.find(t => t.id === tr.selectedTruckId) || tr.trucks[0];
+            const ro = document.getElementById('trackerCoordsReadout');
+            if (ro && sel) ro.textContent = `${(24.55 + sel.y*0.25).toFixed(4)}°N, ${(46.62 + sel.x*0.25).toFixed(4)}°E`;
+        }
+
+        // ==================== EXCEL (.XLS), CSV & PDF EXPORTS ====================
+        function downloadBlob(content, mime, filename) {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function buildSpreadsheetXml(sheetName, headers, rows) {
+            const esc = v => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            const headXml = '<Row>' + headers.map(h => `<Cell><Data ss:Type="String">${esc(h)}</Data></Cell>`).join('') + '</Row>';
+            const bodyXml = rows.map(r => '<Row>' + r.map(c => {
+                const isNum = typeof c === 'number' && !Number.isNaN(c);
+                return `<Cell><Data ss:Type="${isNum?'Number':'String'}">${esc(c)}</Data></Cell>`;
+            }).join('') + '</Row>').join('');
+            return `<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="${esc(sheetName)}"><Table>${headXml}${bodyXml}</Table></Worksheet></Workbook>`;
+        }
+
+        function exportInvoicesExcel() {
+            const rows = state.invoices.map(i => {
+                const vat = +(i.subtotal * 0.15).toFixed(2);
+                return [i.id, i.date, i.client, i.desc, i.paymentMethod || 'POS', i.status, i.subtotal, vat, +(i.subtotal + vat).toFixed(2)];
+            });
+            const xml = buildSpreadsheetXml('Invoices', ['Receipt No','Date','Client','Description','Payment','Status','Subtotal','VAT 15%','Total'], rows);
+            downloadBlob(xml, 'application/vnd.ms-excel;charset=utf-8', 'al-estedarh-receipts.xls');
+            addAudit('Exported invoices to Excel (.xls)'); saveState(); showToast('تم تصدير الإيصالات إلى Excel');
+        }
+
+        function exportInvoicesCsv() {
+            const lines = ['Receipt,Date,Client,Description,Payment,Status,Subtotal,VAT_15,Total'];
+            state.invoices.forEach(i => {
+                const vat = (i.subtotal * 0.15).toFixed(2), tot = (i.subtotal * 1.15).toFixed(2);
+                lines.push([i.id,i.date,i.client,i.desc,i.paymentMethod||'POS',i.status,i.subtotal,vat,tot].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+            });
+            downloadBlob('\uFEFF' + lines.join('\n'), 'text/csv;charset=utf-8;', 'al-estedarh-receipts.csv');
+            addAudit('Exported invoices to CSV'); saveState();
+        }
+
+        function downloadSingleReceiptExcel() {
+            const inv = state.invoices.find(x => x.id === activeReceiptId); if (!inv) return;
+            const vat = +(inv.subtotal * 0.15).toFixed(2);
+            const xml = buildSpreadsheetXml('Receipt', ['Field','Value'], [
+                ['Company', state.brand.nameAr], ['CR', state.security.crNumber], ['MWAN', state.security.mwanLicense],
+                ['Receipt No', inv.id], ['Date', inv.date], ['Client', inv.client], ['Description', inv.desc],
+                ['Payment Method', inv.paymentMethod || 'POS'], ['Status', inv.status],
+                ['Subtotal (SAR)', inv.subtotal], ['VAT 15% (SAR)', vat], ['Total (SAR)', +(inv.subtotal + vat).toFixed(2)]
+            ]);
+            downloadBlob(xml, 'application/vnd.ms-excel;charset=utf-8', `${inv.id}-receipt.xls`);
+            addAudit(`Exported receipt ${inv.id} to Excel`); saveState();
+        }
+
+        function downloadSingleReceiptPdf() {
+            const inv = state.invoices.find(x => x.id === activeReceiptId); if (!inv) return;
+            const vat = (inv.subtotal * 0.15).toFixed(2), tot = (inv.subtotal * 1.15).toFixed(2);
+            const w = window.open('', '_blank', 'width=820,height=680');
+            if (w) {
+                w.document.write(`<html dir="rtl"><head><title>${escapeHTML(inv.id)}</title><style>body{font-family:Cairo,sans-serif;padding:32px;color:#0f172a}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #cbd5e1;padding:10px;text-align:start}th{background:#0f5132;color:#fff}</style></head><body><h2>${escapeHTML(state.brand.nameAr)}</h2><p>إيصال رقم: <b>${escapeHTML(inv.id)}</b> | التاريخ: ${escapeHTML(inv.date)} | العميل: ${escapeHTML(inv.client)}</p><table><tr><th>البيان</th><th>قبل الضريبة</th><th>الضريبة 15%</th><th>الإجمالي</th></tr><tr><td>${escapeHTML(inv.desc)}</td><td>${inv.subtotal.toFixed(2)}</td><td>${vat}</td><td><b>${tot} SAR</b></td></tr></table><script>window.print();<\/script></body></html>`);
+                w.document.close();
+            } else { window.print(); }
+            addAudit(`Exported receipt ${inv.id} to PDF`); saveState();
+        }
+
+        function exportInvoicesPdfReport() {
+            const w = window.open('', '_blank', 'width=900,height=700');
+            if (!w) return window.print();
+            const rowsHtml = state.invoices.map(i => `<tr><td>${escapeHTML(i.id)}</td><td>${escapeHTML(i.date)}</td><td>${escapeHTML(i.client)}</td><td>${escapeHTML(i.desc)}</td><td>${i.subtotal.toFixed(2)}</td><td>${(i.subtotal*0.15).toFixed(2)}</td><td><b>${(i.subtotal*1.15).toFixed(2)}</b></td></tr>`).join('');
+            w.document.write(`<html dir="rtl"><head><title>Receipts Report</title><style>body{font-family:Cairo,sans-serif;padding:28px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px;font-size:12px}th{background:#0f172a;color:#fff}</style></head><body><h2>تقرير الإيصالات والفواتير — ${escapeHTML(state.brand.nameAr)}</h2><table><tr><th>الرقم</th><th>التاريخ</th><th>العميل</th><th>البيان</th><th>قبل الضريبة</th><th>15% VAT</th><th>الإجمالي</th></tr>${rowsHtml}</table><script>window.print();<\/script></body></html>`);
+            w.document.close();
+            addAudit('Exported PDF financial report'); saveState();
+        }
+
+        function exportTrackingExcel() {
+            const tr = ensureTrackingState();
+            const rows = tr.trucks.map(t => [t.id, t.nameAr, t.driver, t.districtAr, t.status, t.speed, t.fuel, t.orderId, t.lastPing]);
+            const xml = buildSpreadsheetXml('TruckTracking', ['Truck ID','Name','Driver','District','Status','Speed km/h','Fuel %','Order','Last Ping'], rows);
+            downloadBlob(xml, 'application/vnd.ms-excel;charset=utf-8', 'al-estedarh-truck-tracking.xls');
+            addAudit('Exported truck tracking to Excel'); saveState();
+        }
+
+        function exportTrackingCsv() {
+            const tr = ensureTrackingState();
+            const lines = ['Time,Truck,District,Event,Speed_kmh'];
+            tr.logs.forEach(l => lines.push([l.time,l.truckId,l.district,l.event,l.speed].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')));
+            downloadBlob('\uFEFF' + lines.join('\n'), 'text/csv;charset=utf-8;', 'al-estedarh-tracking-log.csv');
+            addAudit('Exported truck logs to CSV'); saveState();
+        }
+
+        // Finance & ZATCA 15% VAT Invoices
+        function addErpInvoice(e) {
+            e.preventDefault();
+            state.invoices.unshift({ id:'INV-'+Math.floor(1000+Math.random()*9000), client:invClient.value.trim(), desc:invDesc.value.trim(), subtotal:Number(invSubtotal.value)||0, paymentMethod:invPaymentMethod?.value||'POS', status:invStatus.value, date:new Date().toISOString().slice(0,10) });
+            addAudit('Created invoice for '+invClient.value.trim()); e.target.reset(); saveState(); showToast('تم إصدار الإيصال الضريبي');
+        }
+        function updateInvStatus(id, st) { const i = state.invoices.find(x=>x.id===id); if(i){ i.status=st; addAudit(`Invoice ${id} -> ${st}`); saveState(); } }
+        function deleteInvoice(id) { state.invoices = state.invoices.filter(x=>x.id!==id); addAudit('Deleted invoice '+id); saveState(); }
+        function openInvoiceModal(id) {
+            const inv = state.invoices.find(x=>x.id===id); if(!inv) return;
+            activeReceiptId = id;
+            const vat = inv.subtotal * 0.15, total = inv.subtotal + vat;
+            invModalBrand.textContent = state.brand.nameAr; invModalCr.textContent = state.security.crNumber; invModalMwan.textContent = state.security.mwanLicense;
+            invModalNo.textContent = inv.id; invModalDate.textContent = inv.date; invModalPayMethod.textContent = inv.paymentMethod || 'POS'; invModalClient.textContent = inv.client; invModalStatus.textContent = inv.status;
+            invModalDesc.textContent = inv.desc; invModalSub.textContent = inv.subtotal.toFixed(2)+' SAR'; invModalVat.textContent = vat.toFixed(2)+' SAR'; invModalTotal.textContent = total.toFixed(2)+' SAR';
+            invModalQrSummary.textContent = `SELLER:${state.brand.nameEn}|VAT:${total.toFixed(2)}|TS:${inv.date}`;
+            document.getElementById('invoiceModal').classList.remove('hidden'); lucide.createIcons();
+        }
+        function closeInvoiceModal() { document.getElementById('invoiceModal').classList.add('hidden'); }
+        function renderErpFinance() {
+            const sum = st => state.invoices.filter(i=>i.status===st).reduce((s,i)=>s+(i.subtotal*1.15),0);
+            document.getElementById('erpFinanceSummary').innerHTML = [
+                { lbl:'المدفوعة (Paid incl. VAT)', val:sum('Paid'), cls:'bg-emerald-50 text-emerald-900 border-emerald-200' },
+                { lbl:'المعلقة (Pending incl. VAT)', val:sum('Pending'), cls:'bg-amber-50 text-amber-900 border-amber-200' },
+                { lbl:'المتأخرة (Overdue incl. VAT)', val:sum('Overdue'), cls:'bg-rose-50 text-rose-900 border-rose-200' }
+            ].map(x=>`<div class="p-5 rounded-2xl border ${x.cls}"><div class="text-xs font-bold">${x.lbl}</div><div class="text-2xl font-black font-mono mt-1">${Math.round(x.val).toLocaleString()} SAR</div></div>`).join('');
+
+            document.getElementById('erpInvoicesTable').innerHTML = `<table class="w-full text-xs">
+                <thead class="bg-slate-50 border-b text-slate-600"><tr><th class="p-3.5 text-start">رقم الإيصال</th><th class="p-3.5 text-start">العميل</th><th class="p-3.5 text-start">الدفع</th><th class="p-3.5 text-start">قبل الضريبة</th><th class="p-3.5 text-start">الضريبة 15%</th><th class="p-3.5 text-start">الإجمالي</th><th class="p-3.5 text-start">الحالة</th><th class="p-3.5 text-end">إجراءات</th></tr></thead>
+                <tbody class="divide-y">${state.invoices.map(i=>{
+                    const vat = i.subtotal*0.15, tot = i.subtotal+vat;
+                    return `<tr class="hover:bg-slate-50">
+                        <td class="p-3.5 font-mono font-bold">${escapeHTML(i.id)}</td>
+                        <td class="p-3.5"><div class="font-black text-slate-900">${escapeHTML(i.client)}</div><div class="text-slate-500">${escapeHTML(i.desc)}</div></td>
+                        <td class="p-3.5 text-slate-600 font-bold">${escapeHTML(i.paymentMethod||'POS')}</td>
+                        <td class="p-3.5 font-mono">${i.subtotal.toFixed(0)}</td>
+                        <td class="p-3.5 font-mono text-slate-500">${vat.toFixed(0)}</td>
+                        <td class="p-3.5 font-mono font-black text-emerald-800">${tot.toFixed(0)} SAR</td>
+                        <td class="p-3.5"><select onchange="updateInvStatus('${escapeHTML(i.id)}',this.value)" class="px-2 py-1 rounded-lg border text-[11px] font-bold bg-white">${['Paid','Pending','Overdue'].map(s=>`<option value="${s}" ${i.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+                        <td class="p-3.5 text-end space-x-1 space-x-reverse"><button onclick="openInvoiceModal('${escapeHTML(i.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold">إيصال / PDF</button><button onclick="deleteInvoice('${escapeHTML(i.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold">حذف</button></td>
+                    </tr>`;
+                }).join('')}</tbody></table>`;
+        }
+<!-- ... existing code ... -->
